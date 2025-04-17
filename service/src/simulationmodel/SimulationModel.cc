@@ -6,6 +6,7 @@
 #include "PackageFactory.h"
 #include "RobotFactory.h"
 #include "PackageEncryptionDecorator.h"
+#include "SkyReaperFactory.h"
 
 SimulationModel::SimulationModel(IController& controller)
     : controller(controller) {
@@ -14,6 +15,7 @@ SimulationModel::SimulationModel(IController& controller)
   entityFactory.addFactory(new RobotFactory());
   entityFactory.addFactory(new HumanFactory());
   entityFactory.addFactory(new HelicopterFactory());
+  entityFactory.addFactory(new SkyReaperFactory());
 }
 
 SimulationModel::~SimulationModel() {
@@ -37,6 +39,13 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
     entities[myNewEntity->getId()] = myNewEntity;
     // Add the simulation model as a observer to myNewEntity
     myNewEntity->addObserver(this);
+
+    // if (Drone* d = dynamic_cast<Drone*>(myNewEntity)){
+    //   for (auto& [id, entity] : entities) {
+    //     if (SkyReaper* d = dynamic_cast<Drone*>(myNewEntity))
+    //   }
+    //   d->addObserver()
+    // }
   }
 
   return myNewEntity;

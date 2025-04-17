@@ -77,5 +77,19 @@
       "speed": 50.0,
       "offset": [0, 1.5, 0]
     }
+  },
+  {
+    "command": "CreateEntity",
+    "params": {
+      "type": "skyreaper",
+      "name": "SkyReaper",
+      "mesh": "assets/model/skyreaper.glb",
+      "position": [498.292, 320, -228.623],
+      "scale": [1.0, 1.0, 1.0],
+      "rotation": [0, 0, 0, 0],
+      "direction": [1, 0, 0],
+      "speed": 10.0,
+      "offset": [0, 1.5, 0]
+    }
   }
 ]
