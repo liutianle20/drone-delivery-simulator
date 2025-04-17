@@ -78,6 +78,7 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
   }
 
   if (receiver && package) {
+    // decorate package w/ encryption decorator
     Package* encryptedPackage = new PackageEncryptionDecorator(package);
     encryptedPackage->initDelivery(receiver);
     std::string strategyName = details["search"];

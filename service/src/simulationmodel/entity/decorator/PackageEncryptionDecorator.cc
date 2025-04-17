@@ -19,6 +19,13 @@ void PackageEncryptionDecorator::setEncryptionType(std::string name) {
     }
 }
 
+std::string PackageEncryptionDecorator::getEncryptionName() const{
+    return encryptionName;
+}
+int PackageEncryptionDecorator::getCrackChance() const{
+    return crackChance;
+}
+
 std::string PackageEncryptionDecorator::getStrategyName() const {
     return sub->getStrategyName();  
 }

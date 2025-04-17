@@ -11,6 +11,7 @@
 #include "DijkstraStrategy.h"
 #include "Package.h"
 #include "SimulationModel.h"
+#include "PackageEncryptionDecorator.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -25,7 +26,15 @@ void Drone::getNextDelivery() {
     model->scheduledDeliveries.pop_front();
 
     if (package) {
-      std::string message = getName() + " heading to: " + package->getName();
+      std::string message = "";
+      // check for encrypted package 
+      if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(package)) {
+        std::string encryption = encrypted->getEncryptionName();
+        // display additional encryption information
+        message = getName() + " heading to: " + package->getName() + " with " + encryption;
+      } else {
+        message = getName() + " heading to: " + package->getName();
+      }
       notifyObservers(message);
       available = false;
       pickedUp = false;
