@@ -5,6 +5,7 @@
 #include "HumanFactory.h"
 #include "PackageFactory.h"
 #include "RobotFactory.h"
+#include "PackageEncryptionDecorator.h"
 
 SimulationModel::SimulationModel(IController& controller)
     : controller(controller) {
@@ -77,10 +78,16 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
   }
 
   if (receiver && package) {
-    package->initDelivery(receiver);
+    Package* encryptedPackage = new PackageEncryptionDecorator(package);
+    encryptedPackage->initDelivery(receiver);
     std::string strategyName = details["search"];
-    package->setStrategyName(strategyName);
-    scheduledDeliveries.push_back(package);
+    std::string encryptionType = details["encryptionType"];
+    encryptedPackage->setStrategyName(strategyName);
+    if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(encryptedPackage)) {
+      encrypted->setEncryptionType(encryptionType);
+    }
+
+    scheduledDeliveries.push_back(encryptedPackage);
     controller.sendEventToView("DeliveryScheduled", details);
   }
 }
