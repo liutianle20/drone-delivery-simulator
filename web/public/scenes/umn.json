@@ -36,11 +36,11 @@
       "type": "skyreaper",
       "name": "SkyReaper",
       "mesh": "assets/model/skyreaper.glb",
-      "position": [498.292, 320, -228.623],
+      "position": [498.292, 300, -228.623],
       "scale": [1.0, 1.0, 1.0],
       "rotation": [0, 0, 0, 0],
       "direction": [1, 0, 0],
-      "speed": 10.0,
+      "speed": 35.0,
       "offset": [0, 1.5, 0]
     }
   },
@@ -54,7 +54,7 @@
       "scale": [0.1, 0.1, 0.1],
       "rotation": [0, 0, 0, 0],
       "direction": [1, 0, 0],
-      "speed": 30.0,
+      "speed": 20.0,
       "radius": 1.0,
       "start": 2.0,
       "duration": 2.0,

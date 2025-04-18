@@ -17,6 +17,15 @@ void SkyReaper::update(double dt) {
     if (homePosition.x == -1){
         homePosition = Vector3(position.x,position.y,position.z);
     }
+    if (movement && !movement->isCompleted()){
+        movement->move(this, dt); 
+    }
+    else{
+        chasing = false;
+    }
+    // if (movement){
+    //     movement->move(this, dt); 
+    // }
 }
 
 void SkyReaper::notify(const std::string& message) const {
@@ -35,11 +44,20 @@ void SkyReaper::notify(const std::string& message) const {
 
     Vector3 droneTargetCoords = Vector3(x, y, z);
     // adjust for drone height so SkyReaper is above it because that looks cool
-    Vector3 equalYHomePosition = Vector3(homePosition.x, y, homePosition.z);
+    Vector3 equalYHomePosition = Vector3(position.x, y, position.z);
 
     if (droneTargetCoords.dist(equalYHomePosition) <= radius){
         //set target
-        
+        // if (movement) {
+        //     delete movement;
+        //     movement = nullptr;
+        // }
+        if (!chasing) {
+            droneTargetCoords.y = homePosition.y;
+            if (movement) delete movement;
+            movement = new BeelineStrategy(position, droneTargetCoords);
+            chasing = true; 
+        }
     }
 
     

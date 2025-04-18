@@ -16,10 +16,11 @@ class SkyReaper : public IEntity, public IObserver {
 
  private:
   Vector3 homePosition = Vector3(-1,-1,-1);
-  IStrategy* movement = nullptr;
+  mutable IStrategy* movement = nullptr;
   IStrategy* toDrone = nullptr;
   bool engaged = false;
-  double radius = 150.0;
+  double radius = 125.0;
+  mutable bool chasing = false;
 };
 
 #endif
