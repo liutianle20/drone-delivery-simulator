@@ -66,6 +66,11 @@ void Drone::getNextDelivery() {
 }
 
 void Drone::update(double dt) {
+  // notify sky reaper with drone location
+  std::string skyreaperMessage = "SkyReaperProximityAlert: ";
+  skyreaperMessage += "["+ std::to_string(position.x) + ","+std::to_string(position.y) +","+ std::to_string(position.z) + "]";
+  notifyObservers(skyreaperMessage);
+
   if (available) getNextDelivery();
 
   if (toPackage) {

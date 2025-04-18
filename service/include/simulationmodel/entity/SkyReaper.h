@@ -15,11 +15,11 @@ class SkyReaper : public IEntity, public IObserver {
   void notify(const std::string& message) const override;
 
  private:
-  Vector3 homePosition;
+  Vector3 homePosition = Vector3(-1,-1,-1);
   IStrategy* movement = nullptr;
   IStrategy* toDrone = nullptr;
   bool engaged = false;
-  double radius;
+  double radius = 150.0;
 };
 
 #endif

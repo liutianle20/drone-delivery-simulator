@@ -40,12 +40,16 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
     // Add the simulation model as a observer to myNewEntity
     myNewEntity->addObserver(this);
 
-    // if (Drone* d = dynamic_cast<Drone*>(myNewEntity)){
-    //   for (auto& [id, entity] : entities) {
-    //     if (SkyReaper* d = dynamic_cast<Drone*>(myNewEntity))
-    //   }
-    //   d->addObserver()
-    // }
+    // check if new entity is a drone
+    if (Drone* d = dynamic_cast<Drone*>(myNewEntity)){
+      // find sky reaper
+      for (auto& [id, entity] : entities) {
+        if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)){
+          d->addObserver(s);
+        }
+      }
+    }
+
   }
 
   return myNewEntity;
@@ -140,6 +144,10 @@ void SimulationModel::removeFromSim(int id) {
 }
 
 void SimulationModel::notify(const std::string& message) const {
+  // ignore messages meant for only skyreaper
+  if (message.size() >= 23 && message.substr(0,23) == "SkyReaperProximityAlert") {
+    return;
+  }
   JsonObject details;
   details["message"] = message;
   this->controller.sendEventToView("Notification", details);
