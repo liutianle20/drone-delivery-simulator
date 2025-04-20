@@ -59,7 +59,11 @@ class Drone : public IEntity{
    */
   Drone& operator=(const Drone& drone) = delete;
 
+
   bool engaged = false;
+  bool losePackage = false;
+  bool conflictEnded = false;
+
   bool available = false;
   bool pickedUp = false;
 

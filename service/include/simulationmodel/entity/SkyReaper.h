@@ -10,6 +10,7 @@
 
 
 class Drone;
+class Package;
 
 class SkyReaper : public IEntity, public IObserver, public IEntityObserver {
  public:

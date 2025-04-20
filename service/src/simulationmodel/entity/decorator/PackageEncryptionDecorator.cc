@@ -29,3 +29,8 @@ int PackageEncryptionDecorator::getCrackChance() const{
 std::string PackageEncryptionDecorator::getStrategyName() const {
     return sub->getStrategyName();  
 }
+
+
+Package* PackageEncryptionDecorator::getWrapped() const { 
+    return sub; 
+}

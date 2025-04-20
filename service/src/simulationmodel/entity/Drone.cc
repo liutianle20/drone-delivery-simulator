@@ -70,9 +70,32 @@ void Drone::update(double dt) {
   std::string skyreaperMessage = "SkyReaperProximityAlert: ";
   notifyIEntityObservers(skyreaperMessage, this);
   if (engaged){
+    if (conflictEnded && !losePackage){
+      std::string message = getName() + " kept this safe: " + package->getName();
+      notifyObservers(message);
+      engaged = false;
+      conflictEnded = false;
+      losePackage = false;
+    }
+    if (conflictEnded && losePackage){
+      std::string message = getName() + " lost package: " + package->getName();
+      notifyObservers(message);
+      delete toFinalDestination;
+      toFinalDestination = nullptr;
+      engaged = false;
+      conflictEnded = false;
+      losePackage = false;
+      // tell simulation model the package should be deleted
+      
+      auto *encrypted = dynamic_cast<PackageEncryptionDecorator *>(getPackage());
+      encrypted->confiscated = true;
+      package = nullptr;
+      available = true;
+      pickedUp = false;
+    }
     return;
   }
-  
+
   if (available) getNextDelivery();
 
   if (toPackage) {

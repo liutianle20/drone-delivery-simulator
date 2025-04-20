@@ -9,13 +9,14 @@
 
 class Robot;
 
-class Package : public IEntity {
- public:
+class Package : public IEntity
+{
+public:
   /**
    * @brief Constructor
    * @param obj JSON object containing the package's information
    */
-  Package(const JsonObject& obj);
+  Package(const JsonObject &obj);
 
   /**
    * @brief Gets the Package's destination
@@ -35,7 +36,7 @@ class Package : public IEntity {
    *
    * @return pointer to Robot owning the package
    */
-  virtual Robot* getOwner() const;
+  virtual Robot *getOwner() const;
 
   /**
    * @brief Returns whether or not the package needs to be delivered
@@ -63,18 +64,18 @@ class Package : public IEntity {
    *
    * @param owner Robot for the package to be delivered to
    */
-  virtual void initDelivery(Robot* owner);
+  virtual void initDelivery(Robot *owner);
 
   /**
    * @brief Gives the robot/owner this package
    */
   virtual void handOff();
 
- protected:
+protected:
   bool requiresDelivery_ = true;
   Vector3 destination;
   std::string strategyName;
-  Robot* owner = nullptr;
+  Robot *owner = nullptr;
 };
 
-#endif  // PACKAGE_H
+#endif // PACKAGE_H

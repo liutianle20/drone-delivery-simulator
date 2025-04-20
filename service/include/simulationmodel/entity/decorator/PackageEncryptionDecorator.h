@@ -17,7 +17,9 @@ class PackageEncryptionDecorator : public PackageDecorator {
     void setEncryptionType(std::string name);
 
     std::string getStrategyName() const override;
+    Package *getWrapped() const;
 
+    bool confiscated = false;
 };
 
 #endif  // PACKAGE_ENCRYPTION_DECORATOR_H

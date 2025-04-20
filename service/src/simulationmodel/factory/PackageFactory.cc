@@ -5,7 +5,7 @@ IEntity* PackageFactory::createEntity(const JsonObject& entity) {
   if (type.compare("package") == 0) {
     Package* p = new Package(entity);
     std::cout << "Package Created" << std::endl;
-    return p;
+    return new PackageEncryptionDecorator(p);
   }
   return nullptr;
 }

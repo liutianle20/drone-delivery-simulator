@@ -83,11 +83,11 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
     }
   }
 
-  Package* package = nullptr;
+  PackageEncryptionDecorator* package = nullptr;
 
   for (auto& [id, entity] : entities) {
     if (name + "_package" == entity->getName()) {
-      if (Package* p = dynamic_cast<Package*>(entity)) {
+      if (PackageEncryptionDecorator* p = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
         if (p->requiresDelivery()) {
           package = p;
           break;
@@ -98,16 +98,15 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
 
   if (receiver && package) {
     // decorate package w/ encryption decorator
-    Package* encryptedPackage = new PackageEncryptionDecorator(package);
-    encryptedPackage->initDelivery(receiver);
+    package->initDelivery(receiver);
     std::string strategyName = details["search"];
     std::string encryptionType = details["encryptionType"];
-    encryptedPackage->setStrategyName(strategyName);
-    if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(encryptedPackage)) {
-      encrypted->setEncryptionType(encryptionType);
-    }
+    package->setStrategyName(strategyName);
+    package->setEncryptionType(details["encryptionType"]);
+  
 
-    scheduledDeliveries.push_back(encryptedPackage);
+
+    scheduledDeliveries.push_back(package);
     controller.sendEventToView("DeliveryScheduled", details);
   }
 }
@@ -122,6 +121,12 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 /// Updates the simulation
 void SimulationModel::update(double dt) {
   for (auto& [id, entity] : entities) {
+    if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
+      if (encrypted->confiscated) {
+        removed.insert(id);
+        continue;
+      }
+    }
     entity->update(dt);
     controller.updateEntity(*entity);
   }
