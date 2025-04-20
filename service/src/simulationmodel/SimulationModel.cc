@@ -45,11 +45,17 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
       // find sky reaper
       for (auto& [id, entity] : entities) {
         if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)){
-          d->addObserver(s);
+          d->addIEntityObserver(s);
         }
       }
     }
-
+    // if (IEntityPublisher* publisher = dynamic_cast<IEntityPublisher*>(myNewEntity)) {
+    //   for (auto& [id, entity] : entities) {
+    //       if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)) {
+    //           publisher->addIEntityObserver(s);
+    //       }
+    //   }
+    // }
   }
 
   return myNewEntity;

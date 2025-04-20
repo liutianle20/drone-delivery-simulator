@@ -60,3 +60,16 @@ void DroneColorDecorator::update(double dt) {
 
   sub->update(dt);
 }
+
+
+void DroneColorDecorator::addIEntityObserver(const IEntityObserver* o) {
+  sub->addIEntityObserver(o);
+}
+
+void DroneColorDecorator::removeIEntityObserver(const IEntityObserver* o) {
+  sub->removeIEntityObserver(o);
+}
+
+void DroneColorDecorator::notifyIEntityObservers(const std::string& msg, IEntity* sender) {
+  sub->notifyIEntityObservers(msg, sender);
+}
