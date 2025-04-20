@@ -32,7 +32,7 @@ void Helicopter::update(double dt) {
       // Format a message and send to observers
       std::string message = this->getName() + " has traveled " +
                             std::to_string(++mileCounter) + " miles";
-      this->notifyObservers(message);
+      // this->notifyObservers(message);
 
       // Reset distance traveled this mile
       this->distanceTraveled = 0;

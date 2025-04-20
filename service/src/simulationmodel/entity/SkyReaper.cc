@@ -29,20 +29,17 @@ void SkyReaper::update(double dt) {
             conflictTimer += .1;
             return;
         }
-        //rand
-        std::cout << "First it\n";
         if (!(targetDrone->getPackage())){
             std::cout << "No, package listed\n";
+            return;
         }
         auto *encrypted = dynamic_cast<PackageEncryptionDecorator *>(targetDrone->getPackage());
-        // Package *p = targetDrone->getPackage();
-        // PackageEncryptionDecorator* encrypted = dynamic_cast<PackageEncryptionDecorator*>(targetDrone->getPackage());
         if (!encrypted) {
             std::cout << "SkyReaper failed to cast Package to EncryptedPackage\n";
+            return;
         }
         int crackChance = 0;
         crackChance = encrypted->getCrackChance();
-        std::cout << crackChance << "\n";
         bool cracked = (rand() % 100) < crackChance;
         // either remove package or add package to escaped packages and notify system
         if (cracked){
@@ -53,7 +50,7 @@ void SkyReaper::update(double dt) {
         else{
             // add to escaped
             targetDrone->conflictEnded = true;
-            targetDrone->losePackage = true;
+            targetDrone->losePackage = false;
             escapedPackages.push_back(encrypted);
         }
         conflictTimer = 0.0;
@@ -65,6 +62,11 @@ void SkyReaper::update(double dt) {
     }
     else{
         chasing = false;
+        // return to home after done chasing
+        if (abs(position.x - homePosition.x) > 10.0){
+            if (movement) delete movement;
+            movement = new BeelineStrategy(position, homePosition);
+        }
     }
 }
 
@@ -76,20 +78,22 @@ void SkyReaper::notifyWithSender(const std::string& message, IEntity* sender) co
 
     Vector3 droneTargetCoords = Vector3(publisherDrone->getPosition());
     // adjust for drone height so SkyReaper is above it because that looks cool
-    // std::cout << std::to_string(droneTargetCoords.x) << "\n";
     Vector3 equalYHomePosition = Vector3(position.x, droneTargetCoords.y, position.z);
     Package* publisherPackage = publisherDrone->getPackage();
 
-    // check to make sure the drone doesn't carry a package that failed to be decrypted
+    // check to make sure the drone doesn't carry a package that failed to be decrypted (i.g. its safe)
     for (Package* p : escapedPackages){
         if (publisherPackage == p){
             return;
         }
     }
-    // if drone has a package, is within radius, is either the target drone or there is no target drone
-    if (publisherDrone->pickedUp && droneTargetCoords.dist(equalYHomePosition) <= radius && 
-    (!targetDrone|| publisherDrone->getName() == targetDrone->getName())){
-
+    // if within range
+    bool inRange = droneTargetCoords.dist(equalYHomePosition) <= radius;
+    // if no current target drone or matching target drone and notifier
+    bool sameTarget = !targetDrone || publisherDrone->getName() == targetDrone->getName();
+    // if skyreaper isn't currently engaged, the drone has a package and other conditionals 
+    bool validToEngage = !engaged && publisherDrone->pickedUp && inRange && sameTarget;
+    if (validToEngage){
         // set target drone
         if (!targetDrone){
             targetDrone = publisherDrone;
@@ -106,6 +110,7 @@ void SkyReaper::notifyWithSender(const std::string& message, IEntity* sender) co
             //caught drone
             engaged = true;
             publisherDrone->engaged = true;
+            conflictTimer = 0.0;
         }
     }
 }

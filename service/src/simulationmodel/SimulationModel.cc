@@ -8,8 +8,14 @@
 #include "PackageEncryptionDecorator.h"
 #include "SkyReaperFactory.h"
 
+#include <cstdlib> 
+#include <ctime>
+
+
+
 SimulationModel::SimulationModel(IController& controller)
     : controller(controller) {
+  srand(time(NULL));
   entityFactory.addFactory(new DroneFactory());
   entityFactory.addFactory(new PackageFactory());
   entityFactory.addFactory(new RobotFactory());
@@ -49,13 +55,6 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
         }
       }
     }
-    // if (IEntityPublisher* publisher = dynamic_cast<IEntityPublisher*>(myNewEntity)) {
-    //   for (auto& [id, entity] : entities) {
-    //       if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)) {
-    //           publisher->addIEntityObserver(s);
-    //       }
-    //   }
-    // }
   }
 
   return myNewEntity;
