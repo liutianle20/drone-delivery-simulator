@@ -6,6 +6,7 @@
 #include <set>
 
 #include "CompositeFactory.h"
+#include "datacollection/DataCollection.h"
 #include "Drone.h"
 #include "Graph.h"
 #include "IController.h"
@@ -85,6 +86,7 @@ class SimulationModel : public IObserver {
 
  protected:
   IController& controller;
+  DataCollection* dcm;
   std::map<int, IEntity*> entities;
   std::set<int> removed;
   void removeFromSim(int id);

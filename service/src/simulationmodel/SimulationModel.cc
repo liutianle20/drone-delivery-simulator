@@ -7,7 +7,7 @@
 #include "RobotFactory.h"
 
 SimulationModel::SimulationModel(IController& controller)
-    : controller(controller) {
+    : controller(controller), dcm(DataCollection::GetInstance()) {
   entityFactory.addFactory(new DroneFactory());
   entityFactory.addFactory(new PackageFactory());
   entityFactory.addFactory(new RobotFactory());
@@ -97,6 +97,7 @@ void SimulationModel::update(double dt) {
   for (auto& [id, entity] : entities) {
     entity->update(dt);
     controller.updateEntity(*entity);
+    dcm->UpdateDistance(*entity);
   }
   for (int id : removed) {
     removeFromSim(id);

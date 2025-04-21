@@ -11,6 +11,7 @@
 #include "DijkstraStrategy.h"
 #include "Package.h"
 #include "SimulationModel.h"
+#include "../../../include/simulationmodel/datacollection/DataCollection.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -86,6 +87,8 @@ void Drone::update(double dt) {
       package = nullptr;
       available = true;
       pickedUp = false;
+
+      DataCollection::GetInstance()->UpdateDelivery(*this);
     }
   }
 }

@@ -6,7 +6,6 @@ Search string on Google: timestamp in C++
 https://www.w3schools.com/cpp/cpp_date.asp
 */
 
-#include <chrono>
 #include <ctime>
 
 DataCollection* DataCollection::dataCollection_ = nullptr;
@@ -71,10 +70,10 @@ void DataCollection::UpdateDistance(const IEntity& entity) {
     cumulativeDist[entityID] += (pos - lastPos).magnitude();
     positions[entityID] = pos;
 
-    updateCSV(entityID);
+    UpdateCSV(entityID);
 }
 
-void DataCollection::updateDelivery(const IEntity& entity) {
+void DataCollection::UpdateDelivery(const IEntity& entity) {
     int entityID = entity.getId();
 
     auto it = positions.find(entityID);
@@ -85,15 +84,15 @@ void DataCollection::updateDelivery(const IEntity& entity) {
 
     packagesDelivered[entityID] += 1;
 
-    updateCSV(entityID);
+    UpdateCSV(entityID);
 }
 
 
-void DataCollection::updateCSV(int entityID) {
+void DataCollection::UpdateCSV(int entityID) {
     Vector3 &pos = positions[entityID];
     std::time_t now = std::time(nullptr);
     std::string timestamp  = std::ctime(&now);  
-    timestamp.pop_back(); // '\n' was causing issues in CSV
+    timestamp.pop_back(); // '\n' removed
 
     csvFile << entityID << ',' << timestamp << ',' << pos.x << ',' 
             << pos.y << ',' << pos.z << ',' << cumulativeDist[entityID] << ',' 

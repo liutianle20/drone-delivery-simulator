@@ -8,7 +8,7 @@
 #include "../entity/IEntity.h"
 #include "../math/vector3.h"
 
-class DataCollection {
+class DataCollection : public IPublisher{
     public:
         ~DataCollection();
 
@@ -22,12 +22,12 @@ class DataCollection {
 
         void UpdateDistance(const IEntity& entity);
 
-        void updateDelivery(const IEntity& entity);
+        void UpdateDelivery(const IEntity& entity);
 
     private:
         DataCollection();
         int OpenCSV(const std::string &path);
-        void updateCSV(int entityID);
+        void UpdateCSV(int entityID);
 
         static DataCollection* dataCollection_;
         std::ofstream csvFile;
