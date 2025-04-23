@@ -7,23 +7,27 @@ https://www.w3schools.com/cpp/cpp_date.asp
 */
 
 #include <ctime>
+#include <filesystem>
 
 DataCollection* DataCollection::dataCollection_ = nullptr;
 
 DataCollection::DataCollection() {
-    int err = OpenCSV("simulation_log.csv");
+    int err = OpenCSV("sim_log.csv");
 
     if (!err) {
-        csvPath = "simulation_log.csv";
+        csvPath = "sim_log.csv";
         // TODO Write to front end that opening the CSV succeeded
     } else {
         // TODO Write to front end that opening the CSV failed
     }
 }
 
-DataCollection::~DataCollection() {
+void DataCollection::Shutdown() {
     if (csvFile.is_open()) {
         csvFile.close();
+    }
+    if (std::filesystem::exists(csvPath)) {
+        std::filesystem::remove(csvPath);
     }
 }
 
@@ -41,7 +45,7 @@ int DataCollection::OpenCSV(const std::string &path) {
         return -1;
     }
 
-    csvFile << "EntityID,TimeStamp,X Pos,Y Pos, Z Pos,Total Distance Traveled,Packages Delivered\n";
+    csvFile << "EntityID,Entity Name,TimeStamp,X Pos,Y Pos, Z Pos,Total Distance Traveled,Packages Delivered\n";
     return 0;
 }
 
@@ -70,7 +74,7 @@ void DataCollection::UpdateDistance(const IEntity& entity) {
     cumulativeDist[entityID] += (pos - lastPos).magnitude();
     positions[entityID] = pos;
 
-    UpdateCSV(entityID);
+    UpdateCSV(entity);
 }
 
 void DataCollection::UpdateDelivery(const IEntity& entity) {
@@ -84,19 +88,36 @@ void DataCollection::UpdateDelivery(const IEntity& entity) {
 
     packagesDelivered[entityID] += 1;
 
-    UpdateCSV(entityID);
+    UpdateCSV(entity);
 }
 
 
-void DataCollection::UpdateCSV(int entityID) {
-    Vector3 &pos = positions[entityID];
+void DataCollection::UpdateCSV(const IEntity& entity) {
+    int id = entity.getId();
+    Vector3 &pos = positions[entity.getId()];
     std::time_t now = std::time(nullptr);
     std::string timestamp  = std::ctime(&now);  
     timestamp.pop_back(); // '\n' removed
 
-    csvFile << entityID << ',' << timestamp << ',' << pos.x << ',' 
-            << pos.y << ',' << pos.z << ',' << cumulativeDist[entityID] << ',' 
-            << packagesDelivered[entityID] << '\n';
+    csvFile << id << ',' << entity.getName() << ',' << timestamp << ',' << pos.x << ',' 
+            << pos.y << ',' << pos.z << ',' << cumulativeDist[id] << ',' 
+            << packagesDelivered[id] << '\n';
+}
 
-    csvFile.flush();
+void DataCollection::DownloadCSV(const std::string& path) {
+    if (csvFile.is_open()) {
+        csvFile.flush();
+    }
+
+    std::ifstream src(csvPath, std::ios::binary);
+    std::ofstream dst(path, std::ios::binary);
+
+    if (!src || !dst) {
+        std::cerr << "Failed to copy " << csvPath << " to " << path << "\n";
+        return;
+    }
+
+    dst << src.rdbuf();
+
+    std::cout << "CSV log copied to " << path << "\n";
 }

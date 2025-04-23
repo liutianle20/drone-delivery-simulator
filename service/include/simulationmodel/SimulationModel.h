@@ -82,6 +82,8 @@ class SimulationModel : public IObserver {
 
   void notify(const std::string& message) const;
 
+  DataCollection* getDataCollection() { return dcm; };
+
   std::deque<Package*> scheduledDeliveries;
 
  protected:

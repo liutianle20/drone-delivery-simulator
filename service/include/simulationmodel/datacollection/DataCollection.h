@@ -12,7 +12,7 @@ class DataCollection : public IPublisher{
     public:
         ~DataCollection();
 
-        DataCollection(DataCollection &other) = delete;
+        DataCollection(DataCollection& other) = delete;
 
         void operator=(const DataCollection &) = delete;
 
@@ -24,10 +24,14 @@ class DataCollection : public IPublisher{
 
         void UpdateDelivery(const IEntity& entity);
 
+        void DownloadCSV(const std::string& path);
+
+        void Shutdown();
+
     private:
         DataCollection();
-        int OpenCSV(const std::string &path);
-        void UpdateCSV(int entityID);
+        int OpenCSV(const std::string& path);
+        void UpdateCSV(const IEntity& entity);
 
         static DataCollection* dataCollection_;
         std::ofstream csvFile;
