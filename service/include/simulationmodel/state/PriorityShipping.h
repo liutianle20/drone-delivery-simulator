@@ -1,8 +1,6 @@
 #ifndef PRIORITYSHIPPING_H
 #define PRIORITYSHIPPING_H
 
-#include "Package.h"
-
 class Package;
 
 class PriorityShipping {

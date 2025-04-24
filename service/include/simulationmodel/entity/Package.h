@@ -75,6 +75,13 @@ class Package : public IEntity {
 
   virtual void changePriority(PriorityShipping* newPriority);
 
+  virtual int getPriority() {
+    if (priority) {
+      return priority->getLevel();
+    }
+    return 0;
+  }
+
  protected:
   bool requiresDelivery_ = true;
   Vector3 destination;
