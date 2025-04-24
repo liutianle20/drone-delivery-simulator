@@ -6,6 +6,7 @@
 #include "IEntity.h"
 #include "math/vector3.h"
 #include "util/json.h"
+#include "state/PriorityShipping.h"
 
 class Robot;
 
@@ -70,11 +71,16 @@ class Package : public IEntity {
    */
   virtual void handOff();
 
+  virtual void setPriority(PriorityShipping* priority);
+
+  virtual void changePriority(PriorityShipping* newPriority);
+
  protected:
   bool requiresDelivery_ = true;
   Vector3 destination;
   std::string strategyName;
   Robot* owner = nullptr;
+  PriorityShipping* priority = nullptr;
 };
 
 #endif  // PACKAGE_H

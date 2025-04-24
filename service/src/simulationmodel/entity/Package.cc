@@ -30,3 +30,21 @@ void Package::handOff() {
     owner->receive(this);
   }
 }
+
+void Package::setPriority(PriorityShipping* priority) {
+  if (this->priority) {
+    delete this->priority;
+  }
+  this->priority = priority;
+  this->priority->set_context(this);
+}
+
+void Package::changePriority(PriorityShipping* newPriority) {
+  if (this->priority) {
+    if (this->priority->getLevel() == newPriority->getLevel()) {
+      // No need to change priority
+      return;
+    }
+    setPriority(newPriority);
+  }
+}

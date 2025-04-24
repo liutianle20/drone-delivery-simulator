@@ -3,13 +3,15 @@
 
 #include "Package.h"
 
-class PriorityShipping : public Shipping {
+class Package;
+
+class PriorityShipping {
  public:
-  PriorityShipping : public Shipping(/* args */);
-  ~PriorityShipping : public Shipping();
+  PriorityShipping(Package* p) : package(p) {}
+  virtual int getLevel() = 0;
+  void set_context(Package* p) { package = p; }
 
  protected:
-  int level;
   Package* package;
 };
 
