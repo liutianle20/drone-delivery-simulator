@@ -29,6 +29,8 @@ class TransitService : public JsonSession, public IController {
       if (data.contains("message"))
         std::cout << std::string(data["message"]) << std::endl;
       returnValue["response"] = data;
+    } else if (cmd == "ChangePriority") {
+      model.changePriority(data);
     } else if (cmd == "Update") {
       updateEntites.clear();
 

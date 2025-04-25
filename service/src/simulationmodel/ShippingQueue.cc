@@ -1,22 +1,29 @@
 #include "ShippingQueue.h"
+#include <iostream>
 
 void ShippingQueue::addPackage(Package* package) {
   if (package->getPriority() == 1) {
     noRush.push_back(package);
+    notifyObservers(package->getName() + " is added to No Rush Queue");
   } else if (package->getPriority() == 2) {
     standard.push_back(package);
+    notifyObservers(package->getName() + " is added to Standard Queue");
   } else if (package->getPriority() == 3) {
     expedited.push_back(package);
+    notifyObservers(package->getName() + " is added to Expedited Queue");
   }
 }
 
 void ShippingQueue::removePackage(Package* package) {
   if (package->getPriority() == 1) {
     noRush.erase(std::remove(noRush.begin(), noRush.end(), package), noRush.end());
+    notifyObservers(package->getName() + " is removed from No Rush Queue");
   } else if (package->getPriority() == 2) {
     standard.erase(std::remove(standard.begin(), standard.end(), package), standard.end());
+    notifyObservers(package->getName() + " is removed from Standard Queue");
   } else if (package->getPriority() == 3) {
     expedited.erase(std::remove(expedited.begin(), expedited.end(), package), expedited.end());
+    notifyObservers(package->getName() + " is removed from Expedited Queue");
   }
 }
 
@@ -34,40 +41,46 @@ Package* ShippingQueue::getNextDelivery() {
 	Package* nextDelivery = nullptr;
   if (!expedited.empty()) {
     nextDelivery = expedited.front();
-    expedited.erase(expedited.begin());
   } else if (!standard.empty()) {
     nextDelivery = standard.front();
-    standard.erase(standard.begin());
   } else if (!noRush.empty()) {
     nextDelivery = noRush.front();
-    noRush.erase(noRush.begin());
   }
   return nextDelivery;
 }
 
-std::string ShippingQueue::getNoRush() {
-  std::string result = "No Rush: ";
+JsonArray ShippingQueue::getNoRush() const {
+  JsonArray packages;
   for (const auto& package : noRush) {
-    result += package->getName() + " ";
+    JsonObject packageDetails;
+    packageDetails["name"] = package->getName();
+    packageDetails["id"] = package->getId();
+    JsonValue jsonValue(packageDetails);
+    packages.push(jsonValue);
   }
-  result += "\n";
-  return result;
+  return packages;
 }
 
-std::string ShippingQueue::getStandard() {
-  std::string result = "Standard: ";
+JsonArray ShippingQueue::getStandard() const {
+  JsonArray packages;
   for (const auto& package : standard) {
-    result += package->getName() + " ";
+    JsonObject packageDetails;
+    packageDetails["name"] = package->getName();
+    packageDetails["id"] = package->getId();
+    JsonValue jsonValue(packageDetails);
+    packages.push(jsonValue);
   }
-  result += "\n";
-  return result;
+  return packages;
 }
 
-std::string ShippingQueue::getExpedited() {
-  std::string result = "Expedited: ";
+JsonArray ShippingQueue::getExpedited() const {
+  JsonArray packages;
   for (const auto& package : expedited) {
-    result += package->getName() + " ";
+    JsonObject packageDetails;
+    packageDetails["name"] = package->getName();
+    packageDetails["id"] = package->getId();
+    JsonValue jsonValue(packageDetails);
+    packages.push(jsonValue);
   }
-  result += "\n";
-  return result;
+  return packages;
 }

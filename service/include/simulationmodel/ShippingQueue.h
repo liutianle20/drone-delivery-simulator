@@ -2,10 +2,10 @@
 #define SHIIPPINGQUEUE_H
 
 #include <vector>
-#include <string>
 #include "observer/IPublisher.h"
 #include "PriorityShipping.h"
 #include "Package.h"
+#include "util/json.h"
 
 class ShippingQueue : public IPublisher {
  public:
@@ -14,9 +14,9 @@ class ShippingQueue : public IPublisher {
   void addPackage(Package* package);
   void removePackage(Package* package);
   Package* getNextDelivery();
-  std::string getNoRush();
-  std::string getStandard();
-  std::string getExpedited();
+  JsonArray getNoRush() const;
+  JsonArray getStandard() const;
+  JsonArray getExpedited() const;
 
  private:
   std::vector<Package*> noRush;

@@ -4,6 +4,12 @@
 
 Package::Package(const JsonObject& obj) : IEntity(obj) {}
 
+Package::~Package() {
+  if (priority) {
+    delete priority;
+  }
+}
+
 Vector3 Package::getDestination() const { return destination; }
 
 std::string Package::getStrategyName() const { return strategyName; }
@@ -37,6 +43,13 @@ void Package::setPriority(PriorityShipping* priority) {
   }
   this->priority = priority;
   this->priority->set_context(this);
+  if (priority->getLevel() == 1) {
+    notifyObservers(getName() + " is  set to No Rush");
+  } else if (priority->getLevel() == 2) {
+    notifyObservers(getName() + " is set to Standard");
+  } else if (priority->getLevel() == 3) {
+    notifyObservers(getName() + " is set to Expedited");
+  } 
 }
 
 void Package::changePriority(PriorityShipping* newPriority) {

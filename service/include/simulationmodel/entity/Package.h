@@ -19,6 +19,11 @@ class Package : public IEntity {
   Package(const JsonObject& obj);
 
   /**
+   * @brief Destructor
+   */
+  ~Package() override;
+
+  /**
    * @brief Gets the Package's destination
    * @return The Package's destination
    */
@@ -81,6 +86,10 @@ class Package : public IEntity {
     }
     return 0;
   }
+
+  bool pickedUp = false;
+
+  bool headingTo = false;
 
  protected:
   bool requiresDelivery_ = true;

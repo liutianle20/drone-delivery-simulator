@@ -12,6 +12,8 @@
 #include "IEntity.h"
 #include "IObserver.h"
 #include "Robot.h"
+#include "ShippingQueue.h"
+#include "PriorityShipping.h"
 
 //--------------------  Model ----------------------------
 
@@ -81,7 +83,11 @@ class SimulationModel : public IObserver {
 
   void notify(const std::string& message) const;
 
-  std::deque<Package*> scheduledDeliveries;
+  void getShippingQueue() const;
+
+  void changePriority(const JsonObject& details);
+
+  ShippingQueue scheduledDeliveries;
 
  protected:
   IController& controller;
