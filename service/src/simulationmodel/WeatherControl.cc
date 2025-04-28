@@ -1,3 +1,4 @@
+#include <random>
 #include "WeatherControl.h"
 
 WeatherControl* WeatherControl::getInstance() {
@@ -6,4 +7,25 @@ WeatherControl* WeatherControl::getInstance() {
     }
 
     return instance;
+}
+
+void WeatherControl::update(double dt) {
+    timeSinceUpdate += dt;
+
+    if (timeSinceUpdate >= updateInterval) {
+        timeSinceUpdate = 0;
+
+        double sigma = 0.1;
+
+        // Random number generator
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::normal_distribution<double> dist(0.0, sigma);
+
+        double deltaX = dist(gen);
+        double deltaZ = dist(gen);
+
+        // Update the wind vector
+        windVector = windVector + Vector3(deltaX, 0, deltaZ);
+    }
 }
