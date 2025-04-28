@@ -32,7 +32,7 @@ class WeatherControl {
         /**
          * @brief Gets the current wind vector of the simulation.
          */
-        Vector3 getWindVector();
+        Vector3 getWindVector() { return windVector; };
     private:
         WeatherControl();
         static WeatherControl* instance;
