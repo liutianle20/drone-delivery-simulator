@@ -24,7 +24,7 @@ class WeatherControl {
 
         /**
          * @brief Update the wind in the simulation. Only runs
-         * the update once the time accumulator has hit 1 second.
+         * the update once the time accumulator has hit the interval.
          * @param dt Time since the last time update was called.
          */
         void update(double dt);
@@ -37,6 +37,7 @@ class WeatherControl {
         WeatherControl();
         static WeatherControl* instance;
         double timeSinceUpdate;
+        double updateInterval = 1;
         Vector3 windVector;
 };
 
