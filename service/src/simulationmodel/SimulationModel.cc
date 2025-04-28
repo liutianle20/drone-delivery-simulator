@@ -5,6 +5,7 @@
 #include "HumanFactory.h"
 #include "PackageFactory.h"
 #include "RobotFactory.h"
+#include "WeatherControl.h"
 
 SimulationModel::SimulationModel(IController& controller)
     : controller(controller) {
@@ -94,6 +95,9 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 
 /// Updates the simulation
 void SimulationModel::update(double dt) {
+  // Pass time difference onto weather
+  WeatherControl::getInstance().update(dt);
+
   for (auto& [id, entity] : entities) {
     entity->update(dt);
     controller.updateEntity(*entity);
