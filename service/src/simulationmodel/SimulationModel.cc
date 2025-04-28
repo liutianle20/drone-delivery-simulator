@@ -96,7 +96,7 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 /// Updates the simulation
 void SimulationModel::update(double dt) {
   // Pass time difference onto weather
-  WeatherControl::getInstance().update(dt);
+  WeatherControl::getInstance()->update(dt);
 
   for (auto& [id, entity] : entities) {
     entity->update(dt);

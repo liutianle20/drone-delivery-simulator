@@ -20,7 +20,7 @@ class WeatherControl {
          * class. Creates the instance if it does not already
          * exist. 
          */
-        static WeatherControl getInstance();
+        static WeatherControl* getInstance();
 
         /**
          * @brief Update the wind in the simulation. Only runs
