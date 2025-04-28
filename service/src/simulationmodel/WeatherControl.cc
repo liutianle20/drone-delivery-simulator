@@ -1,6 +1,12 @@
 #include <random>
 #include "WeatherControl.h"
 
+WeatherControl::WeatherControl()
+  : timeSinceUpdate(0)
+{}
+
+WeatherControl* WeatherControl::instance = nullptr;
+
 WeatherControl* WeatherControl::getInstance() {
     if (instance == nullptr) {
         instance = new WeatherControl();
