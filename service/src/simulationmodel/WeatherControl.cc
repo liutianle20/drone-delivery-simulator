@@ -21,7 +21,7 @@ void WeatherControl::update(double dt) {
     if (timeSinceUpdate >= updateInterval) {
         timeSinceUpdate = 0;
 
-        double sigma = 0.1;
+        double sigma = 10;
 
         // Random number generator
         std::random_device rd;
@@ -33,5 +33,10 @@ void WeatherControl::update(double dt) {
 
         // Update the wind vector
         windVector = windVector + Vector3(deltaX, 0, deltaZ);
+
+        // Bound wind vector
+        if (windVector.magnitude() > 200) {
+            windVector = windVector * (200 / windVector.magnitude());
+        }
     }
 }
