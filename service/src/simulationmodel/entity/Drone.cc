@@ -11,6 +11,7 @@
 #include "DijkstraStrategy.h"
 #include "Package.h"
 #include "SimulationModel.h"
+#include "WeatherControl.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -57,6 +58,11 @@ void Drone::getNextDelivery() {
 }
 
 void Drone::update(double dt) {
+  // Move drone with wind
+  Vector3 wind = WeatherControl::getInstance()->getWindVector();
+  Vector3 drone_position = this->getPosition() + (wind * dt);
+  this->setPosition(drone_position);
+
   if (available) getNextDelivery();
 
   if (toPackage) {
