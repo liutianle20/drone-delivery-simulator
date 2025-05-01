@@ -1,6 +1,9 @@
 #include <random>
 #include "WeatherControl.h"
 
+#define SIGMA 5
+#define WIND_BOUND 100
+
 WeatherControl::WeatherControl()
   : timeSinceUpdate(0)
 {}
@@ -21,12 +24,10 @@ void WeatherControl::update(double dt) {
     if (timeSinceUpdate >= updateInterval) {
         timeSinceUpdate = 0;
 
-        double sigma = 10;
-
         // Random number generator
         std::random_device rd;
         std::mt19937 gen(rd());
-        std::normal_distribution<double> dist(0.0, sigma);
+        std::normal_distribution<double> dist(0.0, SIGMA);
 
         double deltaX = dist(gen);
         double deltaZ = dist(gen);
@@ -35,8 +36,8 @@ void WeatherControl::update(double dt) {
         windVector = windVector + Vector3(deltaX, 0, deltaZ);
 
         // Bound wind vector
-        if (windVector.magnitude() > 200) {
-            windVector = windVector * (200 / windVector.magnitude());
+        if (windVector.magnitude() > WIND_BOUND) {
+            windVector = windVector * (WIND_BOUND / windVector.magnitude());
         }
     }
 }
