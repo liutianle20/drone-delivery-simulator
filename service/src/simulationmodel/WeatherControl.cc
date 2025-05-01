@@ -2,7 +2,11 @@
 #include "WeatherControl.h"
 
 #define SIGMA 5
-#define WIND_BOUND 100
+#define WIND_BOUND 20
+
+std::random_device rd;
+std::mt19937 gen(rd());
+std::normal_distribution<double> dist(0.0, SIGMA);
 
 WeatherControl::WeatherControl()
   : timeSinceUpdate(0)
@@ -25,10 +29,6 @@ void WeatherControl::update(double dt) {
         timeSinceUpdate = 0;
 
         // Random number generator
-        std::random_device rd;
-        std::mt19937 gen(rd());
-        std::normal_distribution<double> dist(0.0, SIGMA);
-
         double deltaX = dist(gen);
         double deltaZ = dist(gen);
 
