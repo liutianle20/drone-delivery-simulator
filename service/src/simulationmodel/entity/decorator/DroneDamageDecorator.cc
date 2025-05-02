@@ -8,5 +8,5 @@ void DroneDamageDecorator::update(double dt) {
 }
 
 double DroneDamageDecorator::getSpeed() const { 
-    return sub->getSpeed(); 
+    return sub->getSpeed() * (durability / 100.);
 }
