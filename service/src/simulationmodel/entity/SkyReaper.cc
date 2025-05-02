@@ -24,7 +24,6 @@ void SkyReaper::update(double dt) {
     }
 
     if (engaged){
-        // if (movement) delete movement;
         if (conflictTimer < 50.0){
             conflictTimer += .1;
             return;

@@ -15,7 +15,9 @@ void PackageEncryptionDecorator::setEncryptionType(std::string name) {
         encryptionName = "Obelisk-9 Mesh Lock";
         crackChance = 2;
     }else{
-        //add in error handling
+        std::cout << "Package setEncryptionType was given bad name, setting to default Helix-Vortex\n";
+        encryptionName = "Helix-Vortex Encoding";
+        crackChance = 55;
     }
 }
 
