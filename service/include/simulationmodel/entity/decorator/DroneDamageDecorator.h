@@ -16,7 +16,6 @@
 class DroneDamageDecorator : public DroneDecorator {
  private:
   double timeSinceUpdate = 0;
-  double maxSpeed;
   double durability = 100;
 
  public:
