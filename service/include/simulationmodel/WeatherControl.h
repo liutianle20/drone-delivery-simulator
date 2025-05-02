@@ -36,7 +36,7 @@ class WeatherControl {
     private:
         WeatherControl();
         static WeatherControl* instance;
-        double timeSinceUpdate;
+        double timeSinceUpdate = 0;
         double updateInterval = 1;
         Vector3 windVector = {0, 0, 0};
 };
