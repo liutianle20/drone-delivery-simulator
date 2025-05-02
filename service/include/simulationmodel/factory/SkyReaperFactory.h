@@ -7,12 +7,12 @@
 #include "IEntityFactory.h"
 
 /**
- *@brief Helicopter Factory to produce Helicopter class.
+ *@brief SkyReaper Factory to produce SkyReaper class.
  **/
 class SkyReaperFactory : public IEntityFactory {
  public:
   /**
-   * @brief Destructor for HelicopterFactory class.
+   * @brief Destructor for SkyReaperFactory class.
    **/
   virtual ~SkyReaperFactory() {}
 
