@@ -23,8 +23,8 @@ void DroneDamageDecorator::update(double dt) {
             if (durability < 0) {
                 std::string message = getName() + " crashed!";
                 notifyObservers(message);
-                if (model != nullptr) {
-                    model->removeEntity(this->getId());
+                if (removeModel != nullptr) {
+                    removeModel->removeEntity(this->getId());
                 } else {
                     std::string message = getName() + " failed to remove from sim!";
                     notifyObservers(message);

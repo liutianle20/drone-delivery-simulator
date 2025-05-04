@@ -7,7 +7,7 @@
 #define UPDATE_INTERVAL 1
 // For every unit of wind, how many units of damage
 // should be dealt every update
-#define DAMAGE_MULTIPLIER 0.1
+#define DAMAGE_MULTIPLIER 1000
 
 /**
  * @class DroneDamageDecorator
@@ -22,6 +22,7 @@ class DroneDamageDecorator : public DroneDecorator {
  private:
   double timeSinceUpdate = 0;
   double durability = 100;
+  SimulationModel* removeModel = nullptr;
 
  public:
   /**
@@ -41,6 +42,8 @@ class DroneDamageDecorator : public DroneDecorator {
    * @return The speed of the Drone.
    */
   double getSpeed() const override;
+
+  void linkModel(SimulationModel* model) override { removeModel = model; DroneDecorator::linkModel(model); };
 };
 
 #endif
