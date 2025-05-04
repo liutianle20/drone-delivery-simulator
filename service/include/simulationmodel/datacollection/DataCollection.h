@@ -28,12 +28,17 @@ class DataCollection : public IPublisher{
 
         void Shutdown();
 
+        void IncrementUpdateCount() {
+            updateCount++;
+        }
+
     private:
         DataCollection();
         int OpenCSV(const std::string& path);
         void UpdateCSV(const IEntity& entity);
 
         static DataCollection* dataCollection_;
+        int updateCount;
         std::ofstream csvFile;
         std::string csvPath;
         std::unordered_map<int, Vector3> positions;

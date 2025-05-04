@@ -94,6 +94,8 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 
 /// Updates the simulation
 void SimulationModel::update(double dt) {
+  dcm->IncrementUpdateCount();
+  
   for (auto& [id, entity] : entities) {
     entity->update(dt);
     controller.updateEntity(*entity);

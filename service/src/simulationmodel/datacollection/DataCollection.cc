@@ -4,10 +4,14 @@
 Citation:
 Search string on Google: timestamp in C++
 https://www.w3schools.com/cpp/cpp_date.asp
+
+ChatGPT 4 prompt: how to strip surrounding quotes from a string in C++.
 */
 
 #include <ctime>
+#include <iostream>
 #include <filesystem>
+#include <string>
 
 DataCollection* DataCollection::dataCollection_ = nullptr;
 
@@ -93,11 +97,27 @@ void DataCollection::UpdateDelivery(const IEntity& entity) {
 
 
 void DataCollection::UpdateCSV(const IEntity& entity) {
+    JsonObject details = entity.getDetails();
+    std::string type = details["type"].toString();
+
+    if (!type.empty() && type.front() == '"' && type.back() == '"') {
+        type = type.substr(1, type.size() - 2);
+    }
+
+    if (type == "package" || type == "robot") {
+        std::cout << type << std::endl;
+        return; // package/robot stats not very interesting
+    }
+
+    if (updateCount % 100 != 0) {
+        return;
+    }
+
     int id = entity.getId();
     Vector3 &pos = positions[entity.getId()];
     std::time_t now = std::time(nullptr);
     std::string timestamp  = std::ctime(&now);  
-    timestamp.pop_back(); // '\n' removed
+    timestamp.pop_back(); // remove '\n'
 
     csvFile << id << ',' << entity.getName() << ',' << timestamp << ',' << pos.x << ',' 
             << pos.y << ',' << pos.z << ',' << cumulativeDist[id] << ',' 
