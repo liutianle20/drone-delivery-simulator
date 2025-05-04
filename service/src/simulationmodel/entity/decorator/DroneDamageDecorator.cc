@@ -7,27 +7,33 @@ DroneDamageDecorator::DroneDamageDecorator(Drone* d)
     : DroneDecorator(d) {}
 
 void DroneDamageDecorator::update(double dt) {
-    timeSinceUpdate += dt;
+    if (durability > 0) {
+        timeSinceUpdate += dt;
 
-    if (timeSinceUpdate >= UPDATE_INTERVAL) {
-        timeSinceUpdate = 0;
+        if (timeSinceUpdate >= UPDATE_INTERVAL) {
+            timeSinceUpdate = 0;
 
-        // Get the current magnitude of the wind
-        double mag = WeatherControl::getInstance()->getWindVector().magnitude();
+            // Get the current magnitude of the wind
+            double mag = WeatherControl::getInstance()->getWindVector().magnitude();
 
-        // Set the durability of the drone
-        durability -= mag * DAMAGE_MULTIPLIER;
+            // Set the durability of the drone
+            durability -= mag * DAMAGE_MULTIPLIER;
 
-        // If the durability is below 0, crash the drone
-        if (durability < 0) {
-            durability = 0;
-            // std::string message = getName() + " crashed!";
-            // notifyObservers(message);
-            // if (model != nullptr) model->removeEntity(this->getId());
+            // If the durability is below 0, crash the drone
+            if (durability < 0) {
+                std::string message = getName() + " crashed!";
+                notifyObservers(message);
+                if (model != nullptr) {
+                    model->removeEntity(this->getId());
+                } else {
+                    std::string message = getName() + " failed to remove from sim!";
+                    notifyObservers(message);
+                }
+            }
         }
-    }
 
-    sub->update(dt);
+        sub->update(dt);
+    }
 }
 
 double DroneDamageDecorator::getSpeed() const { 
