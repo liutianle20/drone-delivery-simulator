@@ -11,6 +11,7 @@
 #include "DijkstraStrategy.h"
 #include "Package.h"
 #include "SimulationModel.h"
+#include "PackageEncryptionDecorator.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -25,7 +26,15 @@ void Drone::getNextDelivery() {
     model->scheduledDeliveries.pop_front();
 
     if (package) {
-      std::string message = getName() + " heading to: " + package->getName();
+      std::string message = "";
+      // check for encrypted package 
+      if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(package)) {
+        std::string encryption = encrypted->getEncryptionName();
+        // display additional encryption information
+        message = getName() + " heading to: " + package->getName() + " with " + encryption;
+      } else {
+        message = getName() + " heading to: " + package->getName();
+      }
       notifyObservers(message);
       available = false;
       pickedUp = false;
@@ -57,6 +66,36 @@ void Drone::getNextDelivery() {
 }
 
 void Drone::update(double dt) {
+  // notify sky reaper with drone location
+  std::string skyreaperMessage = "SkyReaperProximityAlert: ";
+  notifyIEntityObservers(skyreaperMessage, this);
+  if (engaged){
+    if (conflictEnded && !losePackage){
+      std::string message = getName() + " kept this safe: " + package->getName();
+      notifyObservers(message);
+      engaged = false;
+      conflictEnded = false;
+      losePackage = false;
+    }
+    if (conflictEnded && losePackage){
+      std::string message = getName() + " lost package: " + package->getName();
+      notifyObservers(message);
+      delete toFinalDestination;
+      toFinalDestination = nullptr;
+      engaged = false;
+      conflictEnded = false;
+      losePackage = false;
+      // tell simulation model the package should be deleted
+      
+      auto *encrypted = dynamic_cast<PackageEncryptionDecorator *>(getPackage());
+      encrypted->confiscated = true;
+      package = nullptr;
+      available = true;
+      pickedUp = false;
+    }
+    return;
+  }
+
   if (available) getNextDelivery();
 
   if (toPackage) {
@@ -89,4 +128,5 @@ void Drone::update(double dt) {
     }
   }
 }
+
 Package* Drone::getPackage() { return package; };

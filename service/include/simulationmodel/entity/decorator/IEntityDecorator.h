@@ -36,6 +36,7 @@ class IEntityDecorator : public T {
     return sub->notifyObservers(message);
   };
 
+
  protected:
   T* sub = nullptr;
 };

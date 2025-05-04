@@ -80,6 +80,7 @@ addDroneButton.onclick = () => {
   droneID += 1;
 };
 
+
 window.onresize = () => {
   camera.aspect = container.clientWidth / container.clientHeight;
   camera.updateProjectionMatrix();

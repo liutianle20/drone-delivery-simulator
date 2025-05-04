@@ -12,6 +12,7 @@
 #include "IEntity.h"
 #include "IObserver.h"
 #include "Robot.h"
+#include "PackageEncryptionDecorator.h"
 
 //--------------------  Model ----------------------------
 
