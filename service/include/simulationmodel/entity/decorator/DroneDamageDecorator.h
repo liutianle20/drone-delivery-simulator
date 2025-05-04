@@ -7,7 +7,7 @@
 #define UPDATE_INTERVAL 1
 // For every unit of wind, how many units of damage
 // should be dealt every update
-#define DAMAGE_MULTIPLIER 1000
+#define DAMAGE_MULTIPLIER 0.1
 
 /**
  * @class DroneDamageDecorator
