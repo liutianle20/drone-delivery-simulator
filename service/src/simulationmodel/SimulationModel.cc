@@ -12,6 +12,7 @@
 #include <ctime>
 
 
+#include "WeatherControl.h"
 
 SimulationModel::SimulationModel(IController& controller)
     : controller(controller) {
@@ -119,6 +120,9 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 
 /// Updates the simulation
 void SimulationModel::update(double dt) {
+  // Pass time difference onto weather
+  WeatherControl::getInstance()->update(dt);
+
   for (auto& [id, entity] : entities) {
     if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
       if (encrypted->confiscated) {
