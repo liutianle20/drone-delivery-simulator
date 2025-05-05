@@ -20,6 +20,7 @@ const stopSimulationButton = $("#stop-simulation")[0];
 const addHumanButton = $("#add-human")[0];
 const addDroneButton = $("#add-drone")[0];
 const deliveryPopup = $("#delivery-popup");
+const downloadLogButton = $("#download-csv")[0];
 
 const sceneFile = "scenes/umn.json";
 const clock = new THREE.Clock();
@@ -35,6 +36,10 @@ simSpeedSlider[0].oninput = () => {
 stopSimulationButton.onclick = () => {
   sendCommand("stopSimulation", {});
   disconnect();
+};
+
+downloadLogButton.onclick = () => {
+  sendCommand("downloadCSV", {});
 };
 
 let humanID = 1;

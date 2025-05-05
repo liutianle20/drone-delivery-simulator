@@ -15,7 +15,7 @@
 #include "WeatherControl.h"
 
 SimulationModel::SimulationModel(IController& controller)
-    : controller(controller) {
+    : controller(controller), dcm(DataCollection::GetInstance()) {
   srand(time(NULL));
   entityFactory.addFactory(new DroneFactory());
   entityFactory.addFactory(new PackageFactory());
@@ -49,9 +49,11 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
 
     // check if new entity is a drone
     if (Drone* d = dynamic_cast<Drone*>(myNewEntity)){
+      
       // find sky reaper
       for (auto& [id, entity] : entities) {
         if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)){
+          std::cout << "added observer\n";
           d->addIEntityObserver(s);
         }
       }
@@ -103,9 +105,6 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
     std::string encryptionType = details["encryptionType"];
     package->setStrategyName(strategyName);
     package->setEncryptionType(details["encryptionType"]);
-  
-
-
     scheduledDeliveries.push_back(package);
     controller.sendEventToView("DeliveryScheduled", details);
   }
@@ -120,9 +119,10 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 
 /// Updates the simulation
 void SimulationModel::update(double dt) {
+  dcm->IncrementUpdateCount();
   // Pass time difference onto weather
   WeatherControl::getInstance()->update(dt);
-
+  
   for (auto& [id, entity] : entities) {
     if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
       if (encrypted->confiscated) {
@@ -132,6 +132,7 @@ void SimulationModel::update(double dt) {
     }
     entity->update(dt);
     controller.updateEntity(*entity);
+    dcm->UpdateDistance(*entity);
   }
   for (int id : removed) {
     removeFromSim(id);

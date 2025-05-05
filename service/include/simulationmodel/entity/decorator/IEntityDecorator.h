@@ -36,6 +36,15 @@ class IEntityDecorator : public T {
     return sub->notifyObservers(message);
   };
 
+  virtual void addIEntityObserver(const IEntityObserver* o) { return sub->addIEntityObserver(o); };
+
+  virtual void removeIEntityObserver(const IEntityObserver* o) {
+    return sub->removeIEntityObserver(o);
+  };
+
+  virtual void notifyIEntityObservers(const std::string& message, IEntity* sender) {
+    return sub->notifyIEntityObservers(message,sender);
+  };
 
  protected:
   T* sub = nullptr;

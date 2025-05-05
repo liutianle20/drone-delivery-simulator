@@ -12,6 +12,7 @@
 #include "Package.h"
 #include "SimulationModel.h"
 #include "WeatherControl.h"
+#include "DataCollection.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -130,6 +131,8 @@ void Drone::update(double dt) {
       package = nullptr;
       available = true;
       pickedUp = false;
+
+      DataCollection::GetInstance()->UpdateDelivery(*this);
     }
   }
 }
