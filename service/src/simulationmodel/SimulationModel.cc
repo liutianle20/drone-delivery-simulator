@@ -23,6 +23,7 @@ SimulationModel::SimulationModel(IController& controller)
   entityFactory.addFactory(new HumanFactory());
   entityFactory.addFactory(new HelicopterFactory());
   entityFactory.addFactory(new SkyReaperFactory());
+  dcm->addObserver(this);
 }
 
 SimulationModel::~SimulationModel() {

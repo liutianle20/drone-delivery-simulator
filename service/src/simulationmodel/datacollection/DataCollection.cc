@@ -5,6 +5,9 @@ Citation:
 Search string on Google: timestamp in C++
 https://www.w3schools.com/cpp/cpp_date.asp
 
+Search string on Google: copying a csv file in c++
+Google generative AI response
+
 ChatGPT 4 prompt: how to strip surrounding quotes from a string in C++.
 */
 
@@ -20,9 +23,9 @@ DataCollection::DataCollection() {
 
     if (!err) {
         csvPath = "sim_log.csv";
-        // TODO Write to front end that opening the CSV succeeded
     } else {
-        // TODO Write to front end that opening the CSV failed
+        std::string message = csvPath + " failed to open. No stats will be tracked for this run.";
+        this->notifyObservers(message);
     }
 }
 
@@ -115,6 +118,7 @@ void DataCollection::UpdateCSV(const IEntity& entity) {
 
     int id = entity.getId();
     Vector3 &pos = positions[entity.getId()];
+
     std::time_t now = std::time(nullptr);
     std::string timestamp  = std::ctime(&now);  
     timestamp.pop_back(); // remove '\n'
@@ -140,4 +144,6 @@ void DataCollection::DownloadCSV(const std::string& path) {
     dst << src.rdbuf();
 
     std::cout << "CSV log copied to " << path << "\n";
+    std::string message = "Simulation stats successfully downloaded to " + path + "!";
+    this->notifyObservers(message);
 }
