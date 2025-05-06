@@ -42,6 +42,15 @@
                 <option value="3">Expedited</option>
               </select>
             </div>
+
+            <div>Encryption Type:
+              <select id="encryption-type">
+                <option value="helix-vortex">Helix-Vortex Encoding</option>
+                <option value="chrono-lattice">Chrono-Lattice Cipher</option>
+                <option value="obelisk-9">Obelisk-9 Mesh Lock</option>
+              </select>
+            </div>
+            
             <br><button id="schedule-submit">Submit</button>
             <button id="schedule-cancel">Cancel</button><br>
             <div id="schedule-error"></div>
@@ -49,7 +58,8 @@
           <div>
             <button type="button" id="add-human">Add Human</button><br>
             <button type="button" id="add-drone">Add Drone</button><br>
-            <button type="button" id="stop-simulation">Stop Simulation</button>
+            <button type="button" id="stop-simulation">Stop Simulation</button><br>
+            <button type="button" id="download-csv">Download CSV</button>
           </div>
         </div>
       </div>

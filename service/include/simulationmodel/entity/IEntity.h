@@ -5,6 +5,7 @@
 
 #include "Graph.h"
 #include "IPublisher.h"
+#include "IEntityPublisher.h"
 #include "math/vector3.h"
 #include "util/json.h"
 
@@ -19,7 +20,7 @@ class SimulationModel;
  * in the physical system. Subclasses of IEntity can override the `Update`
  * function to implement their own movement behavior.
  */
-class IEntity : public IPublisher {
+class IEntity : public IPublisher, public IEntityPublisher{
  public:
   /**
    * @brief Constructor that assigns a unique ID to the entity.

@@ -57,7 +57,11 @@ class TransitService : public JsonSession, public IController {
     } else if (cmd == "stopSimulation") {
       std::cout << "Stop command administered\n";
       stopped = true;
+      model.getDataCollection()->Shutdown();
       model.stop();
+    } else if (cmd == "downloadCSV") {
+      std::cout << "Download CSV command administered\n";
+      model.getDataCollection()->DownloadCSV("stats.csv");
     }
   }
 

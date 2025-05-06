@@ -3,6 +3,7 @@
 
 #include "Drone.h"
 #include "DroneDecorator.h"
+#include "IEntityPublisher.h"
 #include "Package.h"
 
 class DroneColorDecorator : public DroneDecorator {
@@ -18,6 +19,10 @@ class DroneColorDecorator : public DroneDecorator {
   std::string getColor() const;
   void setColor(double h, double s, double l);
   void update(double dt);
+
+  void addIEntityObserver(const IEntityObserver* o);
+  void removeIEntityObserver(const IEntityObserver* o);
+  void notifyIEntityObservers(const std::string& msg, IEntity* sender);
 };
 
 #endif  // DRONE_COLOR_DECORATOR_H

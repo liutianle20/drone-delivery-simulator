@@ -6,6 +6,7 @@
 #include <set>
 
 #include "CompositeFactory.h"
+#include "datacollection/DataCollection.h"
 #include "Drone.h"
 #include "Graph.h"
 #include "IController.h"
@@ -14,6 +15,7 @@
 #include "Robot.h"
 #include "ShippingQueue.h"
 #include "PriorityShipping.h"
+#include "PackageEncryptionDecorator.h"
 
 //--------------------  Model ----------------------------
 
@@ -88,9 +90,12 @@ class SimulationModel : public IObserver {
   void changePriority(const JsonObject& details);
 
   ShippingQueue scheduledDeliveries;
+  
+  DataCollection* getDataCollection() { return dcm; };
 
  protected:
   IController& controller;
+  DataCollection* dcm;
   std::map<int, IEntity*> entities;
   std::set<int> removed;
   void removeFromSim(int id);
