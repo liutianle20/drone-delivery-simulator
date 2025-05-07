@@ -13,6 +13,7 @@ import { loadScene } from "./sceneLoader";
 import { initScheduler } from "./tripScheduler";
 import { notify } from "./notifications";
 import { randFloat, randInt } from "three/src/math/MathUtils.js";
+import { changePriority, updateShippingQueue } from "./shippingQueue";
 
 const container = $("#scene-container")[0];
 const simSpeedSlider = $("#sim-speed");
@@ -93,6 +94,7 @@ window.onresize = () => {
 };
 
 initScheduler();
+changePriority();
 
 connect().then((socket) => {
   socket.onmessage = (msg) => {
@@ -113,6 +115,9 @@ connect().then((socket) => {
       case "DeliveryScheduled":
         deliveryPopup.show();
         deliveryPopup.fadeOut(3000);
+        break;
+      case "ShippingQueue":
+        updateShippingQueue(data.details);
         break;
     }
   };

@@ -6,6 +6,7 @@
 #include "IEntity.h"
 #include "math/vector3.h"
 #include "util/json.h"
+#include "state/PriorityShipping.h"
 
 class Robot;
 
@@ -17,6 +18,11 @@ public:
    * @param obj JSON object containing the package's information
    */
   Package(const JsonObject &obj);
+
+  /**
+   * @brief Destructor
+   */
+  ~Package() override;
 
   /**
    * @brief Gets the Package's destination
@@ -71,11 +77,28 @@ public:
    */
   virtual void handOff();
 
-protected:
+  virtual void setPriority(PriorityShipping* priority);
+
+  virtual void changePriority(PriorityShipping* newPriority);
+
+  virtual int getPriority() {
+    if (priority) {
+      return priority->getLevel();
+    }
+    return 0;
+  }
+
+  bool pickedUp = false;
+
+  bool headingTo = false;
+
+ protected:
   bool requiresDelivery_ = true;
   Vector3 destination;
   std::string strategyName;
-  Robot *owner = nullptr;
+  Robot* owner = nullptr;
+  PriorityShipping* priority = nullptr;
+
 };
 
 #endif // PACKAGE_H

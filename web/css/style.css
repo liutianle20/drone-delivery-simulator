@@ -77,3 +77,35 @@ body {
   border-radius: 5px;
   background-color: black;
 }
+
+#shipping-queue-bar {
+  background-color: black;
+  opacity: 0.8;
+  position: absolute;
+  Bottom: 10px;
+  right: 10px;
+  text-align: left;
+  color: white;
+  z-index: 100;
+  display: block;
+  padding: 10px;
+}
+
+.shipping-queue-item {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Make this span element semi transparent with left and right margin */
+.shipping-queue-package {
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 2.5px;
+  font-weight: bold;
+  font-size: 20px;
+  overflow: hidden;
+  color: white;
+  border-radius: 5px;
+  background-color: rgba(240, 238, 238, 0.141);
+}
