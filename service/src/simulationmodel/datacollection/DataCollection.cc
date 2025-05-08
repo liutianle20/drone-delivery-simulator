@@ -52,7 +52,9 @@ int DataCollection::OpenCSV(const std::string &path) {
         return -1;
     }
 
-    csvFile << "EntityID,Entity Name,TimeStamp,X Pos,Y Pos, Z Pos,Total Distance Traveled,Packages Delivered\n";
+    csvFile << "EntityID,Entity Name,TimeStamp,X Pos,Y Pos, Z Pos,Total Distance Traveled,"
+            << "Durability,Packages Picked Up,Packages Delivered,Sky Reaper Packages Cracked,"
+            << "Sky Reaper Packages Escaped\n";
     return 0;
 }
 
@@ -84,7 +86,21 @@ void DataCollection::UpdateDistance(const IEntity& entity) {
     UpdateCSV(entity);
 }
 
-void DataCollection::UpdateDelivery(const IEntity& entity) {
+void DataCollection::UpdateDeliveryAttempt(const IEntity& entity) {
+    int entityID = entity.getId();
+
+    auto it = positions.find(entityID);
+    if (it == positions.end()) {
+        AddEntity(entity);
+        return;
+    }
+
+    packagesPickedUp[entityID] += 1;
+
+    UpdateCSV(entity);
+}
+
+void DataCollection::UpdateDeliveryCompletion(const IEntity& entity) {
     int entityID = entity.getId();
 
     auto it = positions.find(entityID);
@@ -98,7 +114,6 @@ void DataCollection::UpdateDelivery(const IEntity& entity) {
     UpdateCSV(entity);
 }
 
-
 void DataCollection::UpdateCSV(const IEntity& entity) {
     JsonObject details = entity.getDetails();
     std::string type = details["type"].toString();
@@ -108,7 +123,6 @@ void DataCollection::UpdateCSV(const IEntity& entity) {
     }
 
     if (type == "package" || type == "robot") {
-        // std::cout << type << std::endl;
         return; // package/robot stats not very interesting
     }
 
@@ -125,7 +139,15 @@ void DataCollection::UpdateCSV(const IEntity& entity) {
 
     csvFile << id << ',' << entity.getName() << ',' << timestamp << ',' << pos.x << ',' 
             << pos.y << ',' << pos.z << ',' << cumulativeDist[id] << ',' 
-            << packagesDelivered[id] << '\n';
+            << entity.getDurability() << ',' << packagesPickedUp[id] << ',' 
+            << packagesDelivered[id] << ',';
+            
+    if (type == "skyreaper") {
+        csvFile << skyReaperPackageCracked << ',' << skyReaperPackageEscaped;
+    } else {
+        csvFile << "N/A,N/A";
+    }
+    csvFile << '\n';
 }
 
 void DataCollection::DownloadCSV(const std::string& path) {

@@ -5,6 +5,7 @@
 #include <limits>
 
 #include "BeelineStrategy.h"
+#include "DataCollection.h"
 #include "Drone.h"
 #include "Package.h"
 
@@ -45,12 +46,14 @@ void SkyReaper::update(double dt) {
             // notify the drone that the delivery failed
             targetDrone->conflictEnded = true;
             targetDrone->losePackage = true;
+            DataCollection::GetInstance()->SkyReaperPackageCracked();
         }
         else{
             // add to escaped
             targetDrone->conflictEnded = true;
             targetDrone->losePackage = false;
             escapedPackages.push_back(encrypted);
+            DataCollection::GetInstance()->SkyReaperPackageEscaped();
         }
         conflictTimer = 0.0;
         engaged = false;

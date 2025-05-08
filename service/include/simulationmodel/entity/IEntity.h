@@ -117,6 +117,12 @@ class IEntity : public IPublisher, public IEntityPublisher{
    */
   virtual void update(double dt) = 0;
 
+  /**
+   * @brief Gets an enitity's durability. 
+   * @return Durability, which is 100 by default.
+   */
+  virtual double getDurability() const { return 100.0; }
+
  protected:
   SimulationModel* model = nullptr;
   int id = -1;

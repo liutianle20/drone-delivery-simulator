@@ -54,10 +54,26 @@ class DataCollection : public IPublisher{
         void UpdateDistance(const IEntity& entity);
 
         /**
+         * @brief Updated the packages pciked up counter for an entity.
+         * @param IEntity Entity who has picked up a package to attempt a delivery.
+         */
+        void UpdateDeliveryAttempt(const IEntity& entity);
+
+        /**
          * @brief Updates the package delivery counter for an entity.
          * @param IEntity Entity who delivered a package.
          */
-        void UpdateDelivery(const IEntity& entity);
+        void UpdateDeliveryCompletion(const IEntity& entity);
+
+        /**
+         * @brief Increments SkyReaper package cracked count.
+         */
+        void SkyReaperPackageCracked() { skyReaperPackageEscaped++; }
+
+        /**
+         * @brief Increments SkyReaper package escaped count.
+         */
+        void SkyReaperPackageEscaped() { skyReaperPackageCracked++; }
 
         /**
          * @brief Copies simulation log to a CSV file.
@@ -73,9 +89,7 @@ class DataCollection : public IPublisher{
         /**
          * @brief Increments update counter. CSV file is updated every 100 'ticks'.
          */
-        void IncrementUpdateCount() {
-            updateCount++;
-        }
+        void IncrementUpdateCount() { updateCount++; }
 
     private:
         /**
@@ -98,10 +112,13 @@ class DataCollection : public IPublisher{
 
         static DataCollection* dataCollection_;
         int updateCount;
+        int skyReaperPackageCracked;
+        int skyReaperPackageEscaped;
         std::ofstream csvFile;
         std::string csvPath;
         std::unordered_map<int, Vector3> positions;
         std::unordered_map<int, double> cumulativeDist;
+        std::unordered_map<int, int> packagesPickedUp;
         std::unordered_map<int, int> packagesDelivered;
 };
 

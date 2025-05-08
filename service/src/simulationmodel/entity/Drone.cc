@@ -109,6 +109,7 @@ void Drone::update(double dt) {
 
     if (toPackage->isCompleted()) {
       std::string message = getName() + " picked up: " + package->getName();
+      DataCollection::GetInstance()->UpdateDeliveryAttempt(*this);
       notifyObservers(message);
       delete toPackage;
       toPackage = nullptr;
@@ -132,7 +133,7 @@ void Drone::update(double dt) {
       available = true;
       pickedUp = false;
 
-      DataCollection::GetInstance()->UpdateDelivery(*this);
+      DataCollection::GetInstance()->UpdateDeliveryCompletion(*this);
     }
   }
 }
