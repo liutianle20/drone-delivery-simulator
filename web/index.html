@@ -35,6 +35,13 @@
                 <option value="dijkstra">Dijkstra</option>
               </select>
             </div>
+            <div>Shipping Priority:
+              <select id="shipping-priority" required>
+                <option value="1">No Rush</option>
+                <option value="2" selected>Standard</option>
+                <option value="3">Expedited</option>
+              </select>
+            </div>
 
             <div>Encryption Type:
               <select id="encryption-type">
@@ -55,6 +62,39 @@
             <button type="button" id="download-csv">Download CSV</button>
           </div>
         </div>
+      </div>
+    </div>
+    <div id="shipping-queue-bar">
+      <h2>Shipping Queue</h2>
+      <ul id="shipping-queue-list">
+        <li class="shipping-queue-item">
+          <h3>No Rush</h3>
+          <div id="shipping-queue-no-rush"></div>
+        </li>
+        <li class="shipping-queue-item">
+          <h3>Standard</h3>
+          <div id="shipping-queue-standard"></div>
+        </li>
+        <li class="shipping-queue-item">
+          <h3>Expedited</h3>
+          <div id="shipping-queue-expedited"></div>
+        </li>
+      </ul>
+      <button type="button" id="change-priority-button">Change Priority</button>
+      <div id="change-priority-input" hidden="true">
+        <div>Package:<br> <select title="Package Select" id="package-select">
+          <option value="-1">Select package...</option>
+        </select></div>
+        <div>Change Priority to:
+          <select id="change-shipping-priority" required>
+            <option value="1">No Rush</option>
+            <option value="2" selected>Standard</option>
+            <option value="3">Expedited</option>
+          </select>
+        </div>
+        <br><button id="change-priority-submit">Submit</button>
+        <button id="change-priority-cancel">Cancel</button><br>
+        <div id="change-priority-error"></div>
       </div>
     </div>
     <div id="scene-container"></div>

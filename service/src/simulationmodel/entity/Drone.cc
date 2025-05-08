@@ -22,9 +22,8 @@ Drone::~Drone() {
 }
 
 void Drone::getNextDelivery() {
-  if (model && model->scheduledDeliveries.size() > 0) {
-    package = model->scheduledDeliveries.front();
-    model->scheduledDeliveries.pop_front();
+  if (model) {
+    package = model->scheduledDeliveries.getNextDelivery();
 
     if (package) {
       std::string message = "";
@@ -44,6 +43,10 @@ void Drone::getNextDelivery() {
       Vector3 finalDestination = package->getDestination();
 
       toPackage = new BeelineStrategy(position, packagePosition);
+
+      if (toPackage) {
+        package->headingTo = true;
+      }
 
       std::string strat = package->getStrategyName();
       if (strat == "astar") {
@@ -104,6 +107,10 @@ void Drone::update(double dt) {
 
   if (available) getNextDelivery();
 
+  if(toPackage && package && !(package->headingTo)) {
+    getNextDelivery();
+  }
+
   if (toPackage) {
     toPackage->move(this, dt);
 
@@ -114,6 +121,8 @@ void Drone::update(double dt) {
       delete toPackage;
       toPackage = nullptr;
       pickedUp = true;
+      package->pickedUp = true;
+      package->headingTo = false;
     }
   } else if (toFinalDestination) {
     toFinalDestination->move(this, dt);
@@ -129,6 +138,8 @@ void Drone::update(double dt) {
       delete toFinalDestination;
       toFinalDestination = nullptr;
       package->handOff();
+      model->scheduledDeliveries.removePackage(package);
+      model->getShippingQueue();
       package = nullptr;
       available = true;
       pickedUp = false;
