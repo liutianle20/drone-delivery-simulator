@@ -26,6 +26,9 @@ void Drone::getNextDelivery() {
     package = model->scheduledDeliveries.getNextDelivery();
 
     if (package) {
+      model->scheduledDeliveries.removePackage(package);
+      model->getShippingQueue();
+
       std::string message = "";
       // check for encrypted package 
       if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(package)) {
@@ -43,10 +46,6 @@ void Drone::getNextDelivery() {
       Vector3 finalDestination = package->getDestination();
 
       toPackage = new BeelineStrategy(position, packagePosition);
-
-      if (toPackage) {
-        package->headingTo = true;
-      }
 
       std::string strat = package->getStrategyName();
       if (strat == "astar") {
@@ -107,10 +106,6 @@ void Drone::update(double dt) {
 
   if (available) getNextDelivery();
 
-  if(toPackage && package && !(package->headingTo)) {
-    getNextDelivery();
-  }
-
   if (toPackage) {
     toPackage->move(this, dt);
 
@@ -121,7 +116,6 @@ void Drone::update(double dt) {
       toPackage = nullptr;
       pickedUp = true;
       package->pickedUp = true;
-      package->headingTo = false;
     }
   } else if (toFinalDestination) {
     toFinalDestination->move(this, dt);
@@ -137,8 +131,6 @@ void Drone::update(double dt) {
       delete toFinalDestination;
       toFinalDestination = nullptr;
       package->handOff();
-      model->scheduledDeliveries.removePackage(package);
-      model->getShippingQueue();
       package = nullptr;
       available = true;
       pickedUp = false;
