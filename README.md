@@ -4,7 +4,9 @@ Team 010-28, Ryan Hendrickson (hend1037), Brady Higgins (higgi567), Tianle Liu (
 
 ## Video
 
-[Link to video](https://youtu.be/t_7yx8oC22c)
+https://github.umn.edu/umn-csci-3081w-s25/team-010-28-finalproject/assets/27972/b4d94496-88fd-4f37-bece-2290af0378d2
+
+[Link to video on YouTube](https://youtu.be/t_7yx8oC22c)
 
 ## Overview
 
