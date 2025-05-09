@@ -4,7 +4,7 @@ Team 010-28, Ryan Hendrickson (hend1037), Brady Higgins (higgi567), Tianle Liu (
 
 ## Video
 
-todo
+[Link to video](https://youtu.be/t_7yx8oC22c)
 
 ## Overview
 
