@@ -1,4 +1,0 @@
-EntityID,Entity Name,Total Distance Traveled,Durability,Packages Picked Up,Packages Delivered,Sky Reaper Packages Cracked,Sky Reaper Packages Escaped,Shipping Priority,Result
-1,Drone,1142.73,-0.808382,0,0,N/A,N/A,N/A,Crashed
-9,drone-1,1574.95,-0.775974,1,0,N/A,N/A,N/A,Crashed
-12,drone-2,1472.07,-1.36068,2,1,N/A,N/A,N/A,Crashed
