@@ -18,7 +18,6 @@ SkyReaper::~SkyReaper() {
 }
 
 void SkyReaper::update(double dt) {
-    // home position for future return home implementation
     if (homePosition.x == -1){
         homePosition = Vector3(position.x,position.y,position.z);
     }
