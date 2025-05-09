@@ -23,4 +23,6 @@ RUN rm -rf ./web/node_modules
 
 RUN make -j
 
+EXPOSE 8081
+
 CMD ["make", "run"]
