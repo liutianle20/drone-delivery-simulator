@@ -11,6 +11,8 @@
 #include "DijkstraStrategy.h"
 #include "Package.h"
 #include "SimulationModel.h"
+#include "WeatherControl.h"
+#include "DataCollection.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -26,7 +28,16 @@ void Drone::getNextDelivery() {
     if (package) {
       model->scheduledDeliveries.removePackage(package);
       model->getShippingQueue();
-      std::string message = getName() + " heading to: " + package->getName();
+
+      std::string message = "";
+      // check for encrypted package 
+      if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(package)) {
+        std::string encryption = encrypted->getEncryptionName();
+        // display additional encryption information
+        message = getName() + " heading to: " + package->getName() + " with " + encryption;
+      } else {
+        message = getName() + " heading to: " + package->getName();
+      }
       notifyObservers(message);
       available = false;
       pickedUp = false;
@@ -58,6 +69,41 @@ void Drone::getNextDelivery() {
 }
 
 void Drone::update(double dt) {
+  // Move drone with wind
+  Vector3 wind = WeatherControl::getInstance()->getWindVector();
+  Vector3 drone_position = this->getPosition() + (wind * dt);
+  this->setPosition(drone_position);
+
+  // notify sky reaper with drone location
+  std::string skyreaperMessage = "SkyReaperProximityAlert: ";
+  notifyIEntityObservers(skyreaperMessage, this);
+  if (engaged){
+    if (conflictEnded && !losePackage){
+      std::string message = getName() + " kept this safe: " + package->getName();
+      notifyObservers(message);
+      engaged = false;
+      conflictEnded = false;
+      losePackage = false;
+    }
+    if (conflictEnded && losePackage){
+      std::string message = getName() + " lost package: " + package->getName();
+      notifyObservers(message);
+      delete toFinalDestination;
+      toFinalDestination = nullptr;
+      engaged = false;
+      conflictEnded = false;
+      losePackage = false;
+      // tell simulation model the package should be deleted
+      
+      auto *encrypted = dynamic_cast<PackageEncryptionDecorator *>(getPackage());
+      encrypted->confiscated = true;
+      package = nullptr;
+      available = true;
+      pickedUp = false;
+    }
+    return;
+  }
+
   if (available) getNextDelivery();
 
   if (toPackage) {
@@ -88,7 +134,10 @@ void Drone::update(double dt) {
       package = nullptr;
       available = true;
       pickedUp = false;
+
+      DataCollection::GetInstance()->UpdateDelivery(*this);
     }
   }
 }
+
 Package* Drone::getPackage() { return package; };

@@ -8,14 +8,24 @@
 #include "PackageFactory.h"
 #include "RobotFactory.h"
 #include "Standard.h"
+#include "PackageEncryptionDecorator.h"
+#include "SkyReaperFactory.h"
+
+#include <cstdlib> 
+#include <ctime>
+
+
+#include "WeatherControl.h"
 
 SimulationModel::SimulationModel(IController& controller)
-    : controller(controller) {
+    : controller(controller), dcm(DataCollection::GetInstance()) {
+  srand(time(NULL));
   entityFactory.addFactory(new DroneFactory());
   entityFactory.addFactory(new PackageFactory());
   entityFactory.addFactory(new RobotFactory());
   entityFactory.addFactory(new HumanFactory());
   entityFactory.addFactory(new HelicopterFactory());
+  entityFactory.addFactory(new SkyReaperFactory());
   scheduledDeliveries.addObserver(this);
 }
 
@@ -40,6 +50,18 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
     entities[myNewEntity->getId()] = myNewEntity;
     // Add the simulation model as a observer to myNewEntity
     myNewEntity->addObserver(this);
+
+    // check if new entity is a drone
+    if (Drone* d = dynamic_cast<Drone*>(myNewEntity)){
+      
+      // find sky reaper
+      for (auto& [id, entity] : entities) {
+        if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)){
+          std::cout << "added observer\n";
+          d->addIEntityObserver(s);
+        }
+      }
+    }
   }
 
   return myNewEntity;
@@ -71,11 +93,11 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
     }
   }
 
-  Package* package = nullptr;
+  PackageEncryptionDecorator* package = nullptr;
 
   for (auto& [id, entity] : entities) {
     if (name + "_package" == entity->getName()) {
-      if (Package* p = dynamic_cast<Package*>(entity)) {
+      if (PackageEncryptionDecorator* p = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
         if (p->requiresDelivery()) {
           package = p;
           break;
@@ -96,11 +118,14 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
   }
 
   if (receiver && package && priorityShipping) {
+    // decorate package w/ encryption decorator
     package->initDelivery(receiver);
     std::string strategyName = details["search"];
+    std::string encryptionType = details["encryptionType"];
     package->setStrategyName(strategyName);
     package->setPriority(priorityShipping);
     scheduledDeliveries.addPackage(package);
+    package->setEncryptionType(details["encryptionType"]);
     controller.sendEventToView("DeliveryScheduled", details);
     getShippingQueue();
   }
@@ -115,9 +140,20 @@ void SimulationModel::setGraph(const routing::Graph* graph) {
 
 /// Updates the simulation
 void SimulationModel::update(double dt) {
+  dcm->IncrementUpdateCount();
+  // Pass time difference onto weather
+  WeatherControl::getInstance()->update(dt);
+  
   for (auto& [id, entity] : entities) {
+    if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
+      if (encrypted->confiscated) {
+        removed.insert(id);
+        continue;
+      }
+    }
     entity->update(dt);
     controller.updateEntity(*entity);
+    dcm->UpdateDistance(*entity);
   }
   for (int id : removed) {
     removeFromSim(id);
@@ -140,6 +176,10 @@ void SimulationModel::removeFromSim(int id) {
 }
 
 void SimulationModel::notify(const std::string& message) const {
+  // ignore messages meant for only skyreaper
+  if (message.size() >= 23 && message.substr(0,23) == "SkyReaperProximityAlert") {
+    return;
+  }
   JsonObject details;
   details["message"] = message;
   this->controller.sendEventToView("Notification", details);

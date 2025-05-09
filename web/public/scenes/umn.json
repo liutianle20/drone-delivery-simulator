@@ -33,6 +33,20 @@
   {
     "command": "CreateEntity",
     "params": {
+      "type": "skyreaper",
+      "name": "SkyReaper",
+      "mesh": "assets/model/skyreaper.glb",
+      "position": [200.000, 300, -250.623],
+      "scale": [1.0, 1.0, 1.0],
+      "rotation": [0, 0, 0, 0],
+      "direction": [1, 0, 0],
+      "speed": 35.0,
+      "offset": [0, 1.5, 0]
+    }
+  },
+  {
+    "command": "CreateEntity",
+    "params": {
       "type": "drone",
       "name": "Drone",
       "mesh": "assets/model/drone.glb",
@@ -40,7 +54,7 @@
       "scale": [0.1, 0.1, 0.1],
       "rotation": [0, 0, 0, 0],
       "direction": [1, 0, 0],
-      "speed": 30.0,
+      "speed": 20.0,
       "radius": 1.0,
       "start": 2.0,
       "duration": 2.0,
