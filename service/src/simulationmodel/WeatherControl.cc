@@ -1,8 +1,8 @@
 #include <random>
 #include "WeatherControl.h"
 
-#define SIGMA 5
-#define WIND_BOUND 20
+#define SIGMA 2
+#define WIND_BOUND 9
 
 std::random_device rd;
 std::mt19937 gen(rd());

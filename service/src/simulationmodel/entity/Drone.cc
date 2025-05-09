@@ -69,14 +69,10 @@ void Drone::getNextDelivery() {
 }
 
 void Drone::update(double dt) {
-  // Move drone with wind
-  Vector3 wind = WeatherControl::getInstance()->getWindVector();
-  Vector3 drone_position = this->getPosition() + (wind * dt);
-  this->setPosition(drone_position);
-
   // notify sky reaper with drone location
   std::string skyreaperMessage = "SkyReaperProximityAlert: ";
   notifyIEntityObservers(skyreaperMessage, this);
+  // engaged with skyreaper logic
   if (engaged){
     if (conflictEnded && !losePackage){
       std::string message = getName() + " kept this safe: " + package->getName();
@@ -103,6 +99,10 @@ void Drone::update(double dt) {
     }
     return;
   }
+  // Move drone with wind
+  Vector3 wind = WeatherControl::getInstance()->getWindVector();
+  Vector3 drone_position = this->getPosition() + (wind * dt);
+  this->setPosition(drone_position);
 
   if (available) getNextDelivery();
 
