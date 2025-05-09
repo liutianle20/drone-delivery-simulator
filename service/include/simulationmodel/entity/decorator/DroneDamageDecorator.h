@@ -43,6 +43,12 @@ class DroneDamageDecorator : public DroneDecorator {
    */
   double getSpeed() const override;
 
+  /**
+   * @brief Gets the durability of the drone.
+   * @return The durability of the drone.
+   */
+  double getDurability() const override { return durability; }
+
   void linkModel(SimulationModel* model) override { removeModel = model; DroneDecorator::linkModel(model); };
 };
 

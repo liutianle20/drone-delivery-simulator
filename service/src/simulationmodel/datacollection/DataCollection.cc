@@ -5,6 +5,9 @@ Citation:
 Search string on Google: timestamp in C++
 https://www.w3schools.com/cpp/cpp_date.asp
 
+Search string on Google: copying a csv file in c++
+Google generative AI response
+
 ChatGPT 4 prompt: how to strip surrounding quotes from a string in C++.
 */
 
@@ -13,20 +16,30 @@ ChatGPT 4 prompt: how to strip surrounding quotes from a string in C++.
 #include <filesystem>
 #include <string>
 
+#include "../../../include/simulationmodel/entity/Package.h"
+
 DataCollection* DataCollection::dataCollection_ = nullptr;
 
 DataCollection::DataCollection() {
     int err = OpenCSV("sim_log.csv");
-
     if (!err) {
         csvPath = "sim_log.csv";
-        // TODO Write to front end that opening the CSV succeeded
     } else {
-        // TODO Write to front end that opening the CSV failed
+        std::string message = csvPath + " failed to open. No stats will be tracked for this run.";
+        this->notifyObservers(message);
+    }
+
+    err = OpenSummaryStats("summary_stats.csv");
+    if (err) {
+        std::string message = "summary_stats.csv failed to open. No summary stats will be tracked for this run.";
+        this->notifyObservers(message);
     }
 }
 
 void DataCollection::Shutdown() {
+
+    DownloadSummaryStats();
+
     if (csvFile.is_open()) {
         csvFile.close();
     }
@@ -49,12 +62,29 @@ int DataCollection::OpenCSV(const std::string &path) {
         return -1;
     }
 
-    csvFile << "EntityID,Entity Name,TimeStamp,X Pos,Y Pos, Z Pos,Total Distance Traveled,Packages Delivered\n";
+    csvFile << "EntityID,Entity Name,TimeStamp,X Pos,Y Pos, Z Pos,Total Distance Traveled,"
+            << "Durability,Packages Picked Up,Packages Delivered,Sky Reaper Packages Cracked,"
+            << "Sky Reaper Packages Escaped,Shipping Priority\n";
+
+    return 0;
+}
+
+int DataCollection::OpenSummaryStats(const std::string &path) {
+    summaryStats.open(path);
+    if (!summaryStats.is_open()) {
+        return -1;
+    }
+
+    summaryStats << "EntityID,Entity Name,Total Distance Traveled,Durability,"
+                 << "Packages Picked Up,Packages Delivered,Sky Reaper Packages Cracked,"
+                 << "Sky Reaper Packages Escaped,Shipping Priority,Result\n";
+
     return 0;
 }
 
 void DataCollection::AddEntity(const IEntity& entity) {
     int entityID = entity.getId();
+    activeEntities[entityID] = &entity;
     Vector3 pos = entity.getPosition();
 
     auto it = positions.find(entityID);
@@ -81,7 +111,21 @@ void DataCollection::UpdateDistance(const IEntity& entity) {
     UpdateCSV(entity);
 }
 
-void DataCollection::UpdateDelivery(const IEntity& entity) {
+void DataCollection::UpdateDeliveryAttempt(const IEntity& entity) {
+    int entityID = entity.getId();
+
+    auto it = positions.find(entityID);
+    if (it == positions.end()) {
+        AddEntity(entity);
+        return;
+    }
+
+    packagesPickedUp[entityID] += 1;
+
+    UpdateCSV(entity);
+}
+
+void DataCollection::UpdateDeliveryCompletion(const IEntity& entity) {
     int entityID = entity.getId();
 
     auto it = positions.find(entityID);
@@ -95,7 +139,6 @@ void DataCollection::UpdateDelivery(const IEntity& entity) {
     UpdateCSV(entity);
 }
 
-
 void DataCollection::UpdateCSV(const IEntity& entity) {
     JsonObject details = entity.getDetails();
     std::string type = details["type"].toString();
@@ -104,9 +147,8 @@ void DataCollection::UpdateCSV(const IEntity& entity) {
         type = type.substr(1, type.size() - 2);
     }
 
-    if (type == "package" || type == "robot") {
-        // std::cout << type << std::endl;
-        return; // package/robot stats not very interesting
+    if (type == "robot") {
+        return; // robot stats not very interesting
     }
 
     if (updateCount % 100 != 0) {
@@ -115,13 +157,111 @@ void DataCollection::UpdateCSV(const IEntity& entity) {
 
     int id = entity.getId();
     Vector3 &pos = positions[entity.getId()];
+
     std::time_t now = std::time(nullptr);
     std::string timestamp  = std::ctime(&now);  
     timestamp.pop_back(); // remove '\n'
 
     csvFile << id << ',' << entity.getName() << ',' << timestamp << ',' << pos.x << ',' 
             << pos.y << ',' << pos.z << ',' << cumulativeDist[id] << ',' 
-            << packagesDelivered[id] << '\n';
+            << entity.getDurability() << ',' << packagesPickedUp[id] << ',' 
+            << packagesDelivered[id] << ',';
+            
+    if (type == "skyreaper") {
+        csvFile << skyReaperPackageCracked << ',' << skyReaperPackageEscaped << ',';
+    } else {
+        csvFile << "N/A,N/A,";
+    }
+
+    if (type == "package") {
+        int priority = static_cast<const Package&>(entity).getPriority();
+        if (priority == 1) {
+            csvFile << "No Rush";
+        } else if (priority == 2) {
+            csvFile << "Standard";
+        } else if (priority == 3) {
+            csvFile << "Expedited";
+        }
+    } else {
+        csvFile << "N/A";
+    }
+
+    csvFile << '\n';
+}
+
+void DataCollection::WriteSummaryRow(const IEntity& entity) {
+    JsonObject details = entity.getDetails();
+    std::string type = details["type"].toString();
+
+    if (!type.empty() && type.front() == '"' && type.back() == '"') {
+        type = type.substr(1, type.size() - 2);
+    }
+
+    if (type == "robot") {
+        return; // robot stats not very interesting
+    }
+
+    int id = entity.getId();
+
+    summaryStats << id << ',' << entity.getName() << ',' << cumulativeDist[id] << ',' 
+            << entity.getDurability() << ',' << packagesPickedUp[id] << ',' 
+            << packagesDelivered[id] << ',';
+            
+    if (type == "skyreaper") {
+        summaryStats << skyReaperPackageCracked << ',' << skyReaperPackageEscaped << ',';
+    } else {
+        summaryStats << "N/A,N/A,";
+    }
+
+    if (type == "package") {
+        int priority = static_cast<const Package&>(entity).getPriority();
+        if (priority == 1) {
+            summaryStats << "No Rush,";
+        } else if (priority == 2) {
+            summaryStats << "Standard,";
+        } else if (priority == 3) {
+            summaryStats << "Expedited,";
+        }
+    } else {
+        summaryStats << "N/A,";
+    }
+
+    // Result Section
+    if (type == "package") {
+        if (static_cast<const Package&>(entity).isDelivered()) {
+            summaryStats << "Delivered,";
+        } else {
+            summaryStats << "Lost,";
+        }
+    } else if (type == "drone") {
+        if (entity.getDurability() < 0) {
+            summaryStats << "Crashed";
+        } else {
+            summaryStats << "Alive";
+        }
+    } else {
+        summaryStats << "N/A";
+    }
+
+    summaryStats << '\n';
+
+    writtenIds.insert(id);
+    summaryStats.flush();  
+}
+
+void DataCollection::DownloadSummaryStats() {
+    if (summaryStats.is_open()) {
+        summaryStats.flush();
+    } else {
+        OpenSummaryStats("summary_stats.csv");
+    }
+
+    for (const auto& [id, entPtr] : activeEntities) {
+        if (writtenIds.count(id)) {
+            continue;
+        }
+        WriteSummaryRow(*entPtr);
+    }
 }
 
 void DataCollection::DownloadCSV(const std::string& path) {
@@ -140,4 +280,6 @@ void DataCollection::DownloadCSV(const std::string& path) {
     dst << src.rdbuf();
 
     std::cout << "CSV log copied to " << path << "\n";
+    std::string message = "Simulation stats successfully downloaded to " + path + "!";
+    this->notifyObservers(message);
 }

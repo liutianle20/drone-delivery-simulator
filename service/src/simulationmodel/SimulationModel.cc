@@ -26,6 +26,7 @@ SimulationModel::SimulationModel(IController& controller)
   entityFactory.addFactory(new HumanFactory());
   entityFactory.addFactory(new HelicopterFactory());
   entityFactory.addFactory(new SkyReaperFactory());
+  dcm->addObserver(this);
   scheduledDeliveries.addObserver(this);
 }
 
@@ -156,6 +157,10 @@ void SimulationModel::update(double dt) {
     dcm->UpdateDistance(*entity);
   }
   for (int id : removed) {
+    auto it = entities.find(id);
+    if (it != entities.end() && it->second) {
+      dcm->WriteSummaryRow(*(it->second));
+    }
     removeFromSim(id);
   }
   removed.clear();
