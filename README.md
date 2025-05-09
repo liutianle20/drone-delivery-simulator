@@ -9,10 +9,11 @@ Team 010-28, Ryan Hendrickson (hend1037), Brady Higgins (higgi567), Tianle Liu (
 ## Overview
 
 This project is a simulation of the University of Minnesota campus where drones pick up and deliver packages that were scheduled by the user. There are other entites included in the simulation such as humans and a helicopter. We extended upon the base code with 4 major features. 
-  -Weather Control: adds wind to the simulation that affects drone flight and durability. 
-  -Ciphered Mail & Interception: drones carry encrypted packages and a hostile "Sky Reaper" drone tries to capture and decrypt them. 
-  -Shipping Priority: allows users to set a package priority upon scheduling a trip, and change that priority at any point before the package is picked up. 
-  -Data Collection Manager: records statistics of the entities in the system and saves them as a csv file for future analysis. 
+
+  - Weather Control: adds wind to the simulation that affects drone flight and durability. 
+  - Ciphered Mail & Interception: drones carry encrypted packages and a hostile "Sky Reaper" drone tries to capture and decrypt them. 
+  - Shipping Priority: allows users to set a package priority upon scheduling a trip, and change that priority at any point before the package is picked up. 
+  - Data Collection Manager: records statistics of the entities in the system and saves them as a csv file for future analysis. 
 
 ## Instructions
 
