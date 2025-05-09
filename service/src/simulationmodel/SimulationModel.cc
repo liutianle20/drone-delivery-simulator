@@ -84,11 +84,6 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
     }
   }
 
-  Package* deliveringPackage = nullptr;
-  if (scheduledDeliveries.getNextDelivery() && scheduledDeliveries.getNextDelivery()->headingTo) {
-    deliveringPackage = scheduledDeliveries.getNextDelivery();
-  }
-
   PriorityShipping* priorityShipping = nullptr;
   if (package) {
     if (priority == 1) {
@@ -108,11 +103,6 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
     scheduledDeliveries.addPackage(package);
     controller.sendEventToView("DeliveryScheduled", details);
     getShippingQueue();
-  }
-
-  if (deliveringPackage && deliveringPackage->headingTo && (deliveringPackage->getPriority() < scheduledDeliveries.getNextDelivery()->getPriority())) {
-    // Drone gets next delivery
-    deliveringPackage->headingTo = false;
   }
 }
 
@@ -182,11 +172,6 @@ void SimulationModel::changePriority(const JsonObject& details) {
     return;
   }
 
-  Package* deliveringPackage = nullptr;
-  if (scheduledDeliveries.getNextDelivery() && scheduledDeliveries.getNextDelivery()->headingTo) {
-    deliveringPackage = scheduledDeliveries.getNextDelivery();
-  }
-
   if (package->getPriority() == priority) {
     // No need to change priority
     return;
@@ -208,11 +193,6 @@ void SimulationModel::changePriority(const JsonObject& details) {
     scheduledDeliveries.changePriority(package, priorityShipping);
     controller.sendEventToView("PriorityChanged", details);
     getShippingQueue();
-  }
-
-  if (deliveringPackage && deliveringPackage->headingTo && (deliveringPackage->getPriority() < scheduledDeliveries.getNextDelivery()->getPriority())) {
-    // Drone gets next delivery
-    deliveringPackage->headingTo = false;
   }
 
 }

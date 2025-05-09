@@ -24,6 +24,19 @@ class Package : public IEntity {
   ~Package() override;
 
   /**
+   * @brief copy constructor
+   * @param package Package to copy
+   */
+  Package(const Package& package) = default;
+
+  /**
+   * @brief copy assignment operator
+   * @param package Package to copy
+   * @return reference to the copied package
+   */
+  Package& operator=(const Package& package) = default;
+
+  /**
    * @brief Gets the Package's destination
    * @return The Package's destination
    */
@@ -88,8 +101,6 @@ class Package : public IEntity {
   }
 
   bool pickedUp = false;
-
-  bool headingTo = false;
 
  protected:
   bool requiresDelivery_ = true;
