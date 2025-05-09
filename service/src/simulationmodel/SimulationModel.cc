@@ -167,6 +167,10 @@ void SimulationModel::update(double dt) {
     dcm->UpdateDistance(*entity);
   }
   for (int id : removed) {
+    auto it = entities.find(id);
+    if (it != entities.end() && it->second) {
+      dcm->WriteSummaryRow(*(it->second));
+    }
     removeFromSim(id);
   }
   removed.clear();

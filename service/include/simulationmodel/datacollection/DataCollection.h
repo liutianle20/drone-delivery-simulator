@@ -3,6 +3,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <fstream>
 
 #include "../entity/IEntity.h"
@@ -68,12 +69,17 @@ class DataCollection : public IPublisher{
         /**
          * @brief Increments SkyReaper package cracked count.
          */
-        void SkyReaperPackageCracked() { skyReaperPackageEscaped++; }
+        void SkyReaperPackageCracked() { skyReaperPackageCracked++; }
 
         /**
          * @brief Increments SkyReaper package escaped count.
          */
-        void SkyReaperPackageEscaped() { skyReaperPackageCracked++; }
+        void SkyReaperPackageEscaped() { skyReaperPackageEscaped++; }
+
+        /**
+         * @brief When an entity is removed, it writes its final summary stats to the sheet. 
+         */
+        void WriteSummaryRow(const IEntity& entity);
 
         /**
          * @brief Copies simulation log to a CSV file.
@@ -98,10 +104,21 @@ class DataCollection : public IPublisher{
         DataCollection();
 
         /**
+         * @brief Downloads summary statistics for the entities in the simulation.
+         */
+        void DownloadSummaryStats();
+
+        /**
          * @brief Opens the CSV log and initializes headers for data collection.
          * @param path Path of the simulation log. 
          */
         int OpenCSV(const std::string& path);
+
+        /**
+         * @brief Opens the summary stats and initializes its headers.
+         * @param path Path of the summary stats log.
+         */
+        int OpenSummaryStats(const std::string& path);
 
         /**
          * @brief Add a row of updated stats for an entity.
@@ -115,11 +132,14 @@ class DataCollection : public IPublisher{
         int skyReaperPackageCracked;
         int skyReaperPackageEscaped;
         std::ofstream csvFile;
+        std::ofstream summaryStats;
         std::string csvPath;
         std::unordered_map<int, Vector3> positions;
         std::unordered_map<int, double> cumulativeDist;
         std::unordered_map<int, int> packagesPickedUp;
         std::unordered_map<int, int> packagesDelivered;
+        std::unordered_map<int, const IEntity*> activeEntities;
+        std::unordered_set<int> writtenIds; 
 };
 
 #endif

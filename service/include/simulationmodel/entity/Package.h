@@ -81,12 +81,14 @@ public:
 
   virtual void changePriority(PriorityShipping* newPriority);
 
-  virtual int getPriority() {
+  virtual int getPriority() const {
     if (priority) {
       return priority->getLevel();
     }
     return 0;
   }
+
+  bool isDelivered() const { return delivered; }
 
   bool pickedUp = false;
 
@@ -94,6 +96,7 @@ public:
 
  protected:
   bool requiresDelivery_ = true;
+  bool delivered = false;
   Vector3 destination;
   std::string strategyName;
   Robot* owner = nullptr;

@@ -35,6 +35,7 @@ void Package::handOff() {
   if (owner) {
     owner->receive(this);
   }
+  delivered = true;
 }
 
 void Package::setPriority(PriorityShipping* priority) {
