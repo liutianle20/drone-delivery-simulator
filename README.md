@@ -98,7 +98,13 @@ Generally speaking, the Sprint went well, especially the process before integrat
 ![Completed Project Jira Board](assets/image.png)
 
 ## UML
-todo
+
+todo: Brady
+todo: Alex
+
+### Weather Control
+
+![Weather Control UML Diagram](assets/weathercontrol.png)
 
 ### Shipping Priority
 
