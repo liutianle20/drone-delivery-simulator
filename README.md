@@ -19,7 +19,22 @@ This project is a simulation of the University of Minnesota campus where drones 
 
 ## Instructions
 
-todo: Ryan
+### Installation
+
+1. Clone the repo locally:
+  ```bash
+  git clone git@github.umn.edu:umn-csci-3081w-s25/team-010-28-finalproject.git
+  ```
+
+2. Enter the folder and build the Docker image, replacing `my-username` with your Docker username:
+  ```bash
+  cd team-010-28-finalproject && docker build -t my-username/3081finalproject .
+  ```
+
+3. Run the project development server, again replacing `my-username` with your Docker username:
+  ```bash
+  docker run --rm -it -p 8081:8081 my-username/3081finalproject
+  ```
 
 ## Requirements
 
@@ -64,7 +79,7 @@ Generally speaking, the Sprint went well, especially the process before integrat
 
 ## Jira Board
 
-todo
+![Completed Project Jira Board](assets/image.png)
 
 ## UML
 todo
