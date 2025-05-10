@@ -37,10 +37,21 @@ This project is a simulation of the University of Minnesota campus where drones 
   ```
 
 ## Requirements
-
-todo: Ryan
 todo: Brady
 todo: Alex
+
+### Weather Control
+
+- The simulation shall have a single instance of WeatherControl.
+- The WeatherControl instance shall accumulate the time since the last update.
+- While the simulation is running, WeatherControl shall update the wind vector once every second.
+- If WeatherControl’s wind vector exceeds a magnitude of 200, then the wind vector should be reduced to a magnitude of 200.
+- When a Drone’s position is updated, the Drone shall fetch the current wind vector and apply it proportionally to the displacement.
+- When a Drone is created in DroneFactory, DroneFactory shall wrap the Drone with a DamageDecorator.
+- While a Drone is wrapped in a DamageDecorator, when the Drone’s position is updated, the DamageDecorator shall accumulate the time since the last damage logic was applied.
+- When a DamageDecorator reaches one second since the last damage logic was applied, the DamageDecorator shall update the durability of the Drone based on the wind (-1 durability for every 100 units of magnitude per second).
+- While a Drone is wrapped in a DamageDecorator, the DamageDecorator shall set the Drone’s speed proportional to the remaining durability of the drone.
+
 
 ### Shipping Priority
 
