@@ -74,9 +74,14 @@ todo: Alex
 
 ## Design
 
-todo: Ryan
 todo: Brady
 todo: Alex
+
+### Weather Control
+
+To develop the Weather Control extension, a WeatherControl class following the Singleton pattern was implemented. Its responsibility is to simulate wind and how it might change over time. The wind should affect all of the drones in the same manner, which is why the overarching control model is implemented as a Singleton. The drones in the simulation then use the getInstance method of WeatherControl to get the active instance, and then they fetch and apply the current wind vector.
+
+Another part of the extension is 'damage' to the drones over time, based on the wind, slowing and eventually crashing the drones. This was implemented using the Decorator pattern, wrapping the drone with a DroneDamageDecorator class. It overrides the update method, watching for updates and keeping track of the current durability of the drone. 
 
 ### Shipping Priority
 
