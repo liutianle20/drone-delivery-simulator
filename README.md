@@ -25,24 +25,50 @@ todo: Ryan
 
 todo: Ryan
 todo: Brady
-todo: Vincent
 todo: Alex
+
+### Shipping Priority
+
+- The package shall track the shipping priority state.
+- The shipping priority state shall have three concrete levels(No Rush, Standard, and Expedited).
+- When the user is scheduling the package, the front-end interface shall require a priority state.
+- When the user is scheduling the package, if the user does not specify the priority, the front-end shall set the priority to Standard by default in the request.
+- While the package is scheduled and has not been assigned to a drone yet, when the user changes the priority of the package, the package shall issue a state transition for the package.
+- The simulation shall track the shipping queue of packages with their delivery status and shipping priority state.
+- The shipping queue shall maintain three vectors of packages sorted by priority states.
+- When the package is scheduled, the shipping queue shall add the package to the vector by its priority state.
+- When the package changes priority state, it shall notify the observer.
+- When the package changes priority state, the queue shall remove the package from the original package vector and add it to the new vector corresponding to its state.
+- When the drone is available, it shall get the package from the front of the Expedited vector.
+- When the drone is available and the Expedited vector is empty, it shall get the package from the front of the Standard vector.
+- When the drone is available and the Expedited vector and the Standard vector are empty, it shall get the package from the No Rush vector.
+- When the drone is heading to the package, the queue shall remove the package.
+- The queue shall inherit the IPublisher.
+- When the shipping queue changes, the UI shall display the updated queue, and the queue shall notify the change.
 
 ## Design
 
 todo: Ryan
 todo: Brady
-todo: Vincent
 todo: Alex
+
+### Shipping Priority
+
+To develop this extension, State design pattern is used to represent the Shipping Priorities. The reason to use this case is to avoid complicated modifications on condition checking logic for a finite-state machine. There is an abstract class `ShippingPriority` to hold the interface of the priorities with a basic behavior, setting the context, which is used when the context calls the state transiting method. Within any unqiue priority, the package behaves differently by returning their unique priority levels in an integer. The Package class is the context of the PriorityShipping, along with `setPriority()` to set its state, `changePriority()` to transit the state, and `getPriority()` to get access to the priority level in an integer. The data structure `ShippingQueue` keeps tracks of packages, and simply makes changes of states for the packages by calling package's state-relevant beaviors and applying its own priority queue logic.
+
+The Observer pattern is also used. The `ShippingQueue` is a publisher, who publishes announcements once changes happen to itself.
 
 ## Sprint Retrospective
 
-todo: Brady
+Generally speaking, the Sprint went well, especially the process before integration. As we set a concrete list of tasks and deadlines in Workshop 6, everybody's own extension development stayed within the timeline. The only exception was that one extension was delayed by a few days. The delay was foreseeable and warned in the early stage. Nobody blamed the delay, but discussed another reasonable timeline through communication. One thing that can be improved is that while the extension was in progress, we should have started integrating the other three extensions in parallel to make the teamwork more efficient. Another thing that did not go well was the timeline of integration. Since integration required multiple developers' work and they understood their own extension better, the coordination was inefficient, and the timeline was opaque. We can improve it by trying to understand other extensions earlier, listing what might affect other extensions' behaviors, and communicating together to specify everybody's tasks.
 
 ## Jira Board
 
 todo
 
 ## UML
-
 todo
+
+### Shipping Priority
+
+![alt text](assets/shipping_priority.png)
