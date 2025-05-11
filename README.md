@@ -105,6 +105,7 @@ Obelisk-9 Mesh : 2% to be hacked
 
 ## Design
 
+### Data Collection
 To develop the Data Collection extension, a DataCollection class following the Singleton pattern was implemented. This extension allows key entity statistics in the simulation to be tracked. To ensure each entity has access to the same data storage location, the Singleton design pattern was used. Each entity updates their statistics in the csv file every 100 ticks of the simulation, or upon achieving a milestone like package delivery. A summary statistics sheet for each entity in the simulation is also created for an overview of entity statistics. 
 
 ### Weather Control
