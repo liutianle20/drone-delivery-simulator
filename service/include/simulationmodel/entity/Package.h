@@ -89,10 +89,25 @@ class Package : public IEntity {
    */
   virtual void handOff();
 
+  /**
+   * @brief Sets the priority of the package
+   *
+   * @param priority PriorityShipping state to set
+   */
   virtual void setPriority(PriorityShipping* priority);
 
+  /**
+   * @brief Changes the priority of the package
+   *
+   * @param newPriority New priority to set
+   */
   virtual void changePriority(PriorityShipping* newPriority);
 
+  /**
+   * @brief Get the priority level of the package
+   * 
+   * @return The priority level of the package in int
+   */
   virtual int getPriority() const {
     if (priority) {
       return priority->getLevel();
@@ -100,8 +115,14 @@ class Package : public IEntity {
     return 0;
   }
 
+  /**
+   * @brief Sets the package as delivered
+   */
   bool isDelivered() const { return delivered; }
 
+  /**
+   * @brief Sets the package as delivered
+   */
   bool pickedUp = false;
 
  protected:
