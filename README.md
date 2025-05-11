@@ -37,7 +37,19 @@ This project is a simulation of the University of Minnesota campus where drones 
   ```
 
 ## Requirements
-todo: Alex
+
+### Data Collection
+
+  - The DCM shall be continuously accessible.
+  - The DCM shall track drone distance traveled.
+  - The DCM shall track package delivery count.
+  - When the simulation is started, the DCM shall open a .csv file for data storage.
+  - While the simulation is running, the DCM shall update statistics to the open data storage file.
+  - When the simulation is stopped, summary statistics for each entity shall be saved.
+  - When the simulation is stopped, the data storage file shall be closed.
+  - If the csv isn’t downloaded while the simulation is running, no large csv shall be kept.
+  - When the csv is downloaded, a notification shall be sent to the front end.
+  - If there is an error in the data storage, the DCM shall send a notification to the front end. 
 
 ### Weather Control
 
@@ -93,7 +105,7 @@ Obelisk-9 Mesh : 2% to be hacked
 
 ## Design
 
-todo: Alex
+To develop the Data Collection extension, a DataCollection class following the Singleton pattern was implemented. This extension allows key entity statistics in the simulation to be tracked. To ensure each entity has access to the same data storage location, the Singleton design pattern was used. Each entity updates their statistics in the csv file every 100 ticks of the simulation, or upon achieving a milestone like package delivery. A summary statistics sheet for each entity in the simulation is also created for an overview of entity statistics. 
 
 ### Weather Control
 
@@ -123,7 +135,7 @@ Generally speaking, the Sprint went well, especially the process before integrat
 
 ## UML
 
-todo: Alex
+![Data Collection Manager UML Diagram]()
 
 ### Weather Control
 
