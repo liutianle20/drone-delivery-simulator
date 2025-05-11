@@ -4,10 +4,18 @@
 #include <concepts>
 
 #include "IEntity.h"
-
+/**
+ * @class IEntityDecorator
+ * @brief Generic decorator for any class derived from IEntity.
+ * @tparam T A type derived from IEntity.
+ */
 template <std::derived_from<IEntity> T = IEntity>
 class IEntityDecorator : public T {
  public:
+  /**
+   * @brief Constructs a decorator wrapping the given IEntity derived instantce
+   * @param e Pointer to the entity to decorate.
+   */
   IEntityDecorator(T* e) : T(e->getDetails()), sub(e) {}
   virtual ~IEntityDecorator() {
     if (sub) delete sub;
