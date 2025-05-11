@@ -36,6 +36,20 @@ This project is a simulation of the University of Minnesota campus where drones 
   docker run --rm -it -p 8081:8081 my-username/3081finalproject
   ```
 
+### Docker (Run the Project Using Docker)
+
+1. Pull from Docker Hub
+```bash
+docker pull bhig/3081finalproject:latest
+```
+
+2. Run the container
+```bash
+docker run --rm -it -p 8081:8081 bhig/3081finalproject:latest
+```
+
+[Link to DockerHub Repo](https://hub.docker.com/layers/bhig/3081finalproject/latest/images/sha256:8b9827e60c462ed522eb557cc1983ead2a6a38c06e3e980bd57e22d6b01c57b4?uuid=7EA770E5-C094-40EA-8C05-9584F25E433A)
+
 ## Requirements
 
 ### Data Collection
