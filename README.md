@@ -37,7 +37,6 @@ This project is a simulation of the University of Minnesota campus where drones 
   ```
 
 ## Requirements
-todo: Brady
 todo: Alex
 
 ### Weather Control
@@ -52,6 +51,26 @@ todo: Alex
 - When a DamageDecorator reaches one second since the last damage logic was applied, the DamageDecorator shall update the durability of the Drone based on the wind (-1 durability for every 100 units of magnitude per second).
 - While a Drone is wrapped in a DamageDecorator, the DamageDecorator shall set the Drone’s speed proportional to the remaining durability of the drone.
 
+### Ciphered Mail and Interception
+
+- When a drone delivery is created the simulation shall make the user choose an encryption algorithm to use (Helix-Vortex Encoding, Chrono-Lattice Cipher, Obelisk-9 Mesh)
+- The simulation shall wrap each delivery with a PackageEncryptionDecorator
+- While a drone is in the fixed radius of the “Sky Reaper”, the drone shall publish to the “Sky Reaper”
+- While a drone is in the fixed radius of the “Sky Reaper”, the simulation shall allow the “Sky Reaper” to observe it and move towards it.
+- The “Sky Reaper” shall be an observer and have a fixed observer radius.
+- When the “Sky Reaper” is within a minimal distance of a drone, the simulation shall use a random operation based on the chance for each encryption to break 
+Helix-Vortex Encoding : 55% to be hacked
+Chrono-Lattice Cipher : 39% to be hacked
+Obelisk-9 Mesh : 2% to be hacked
+- When the “Sky Reaper” successfully cracks an encryption, the delivery is notified as failed, and the drone starts a new delivery
+- When the “Sky Reaper” fails to crack an encryption, the drone is marked as safe, the “Sky Reaper” disengages, and the delivery continues as normal.
+- The “Sky Reaper” shall only attempt to intercept drones with packages
+- The “Sky Reaper” shall only attempt to hack a drone once while in its radius
+- The “Sky Reaper” shall only attempt to intercept one drone at a time and it will be the closer one.
+- The simulation shall contain only one “Sky Reaper”
+- The simulation shall notify what encryption algorithm a delivery gets
+- The simulation shall notify whether the “Sky Reaper” succeeds or fails
+- The drone shall not attempt to capture another package while near the “Sky Reaper”
 
 ### Shipping Priority
 
@@ -74,7 +93,6 @@ todo: Alex
 
 ## Design
 
-todo: Brady
 todo: Alex
 
 ### Weather Control
@@ -82,6 +100,12 @@ todo: Alex
 To develop the Weather Control extension, a WeatherControl class following the Singleton pattern was implemented. Its responsibility is to simulate wind and how it might change over time. The wind should affect all of the drones in the same manner, which is why the overarching control model is implemented as a Singleton. The drones in the simulation then use the getInstance method of WeatherControl to get the active instance, and then they fetch and apply the current wind vector.
 
 Another part of the extension is 'damage' to the drones over time, based on the wind, slowing and eventually crashing the drones. This was implemented using the Decorator pattern, wrapping the drone with a DroneDamageDecorator class. It overrides the update method, watching for updates and keeping track of the current durability of the drone. 
+
+### Ciphered Mail and Interception
+
+To develop the Ciphered Mail and Interception extension, a PackageEncryptionDecorator was implemented with the decorator pattern, a SkyReaper IEntity was implemented with the IObserver pattern, and the Drone was altered to use a new kind of IPublisher pattern that sent its IEntity pointer to it's IEntity IObservers. 
+
+The package encryption decorator was used to adhere to the Open/Closed Principle allowing encryption to be layer onto and without altering the base Package class. The SkyReaper was implemented as an IObserver which was a logical choice due to the due to its one-to-many relationship with the Drones and so as to avoid giving global access to all IEntities. New IObserver and IPublisher classes were made so the IPublishers would send their IEntity pointers to their observers when notifying.
 
 ### Shipping Priority
 
@@ -99,12 +123,15 @@ Generally speaking, the Sprint went well, especially the process before integrat
 
 ## UML
 
-todo: Brady
 todo: Alex
 
 ### Weather Control
 
 ![Weather Control UML Diagram](assets/weathercontrol.png)
+
+### Ciphered Mail and Interception
+
+![Ciphered Mail and Interception UML Diagram](assets/cipheredmailinterception.png)
 
 ### Shipping Priority
 
