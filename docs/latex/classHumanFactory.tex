@@ -1,0 +1,75 @@
+\doxysection{Human\+Factory Class Reference}
+\hypertarget{classHumanFactory}{}\label{classHumanFactory}\index{HumanFactory@{HumanFactory}}
+
+
+\doxylink{classHuman}{Human} Factory to produce \doxylink{classHuman}{Human} class.  
+
+
+
+
+{\ttfamily \#include $<$Human\+Factory.\+h$>$}
+
+
+
+Inheritance diagram for Human\+Factory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{classHumanFactory__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Human\+Factory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{classHumanFactory__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classHumanFactory_ac8341215917d29213ddc7119fa66fbfe}\label{classHumanFactory_ac8341215917d29213ddc7119fa66fbfe} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Human\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classHumanFactory}{Human\+Factory} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classHumanFactory_a1aad0f987ff21514f48fa303ff68d847}{create\+Entity}} (const Json\+Object \&entity)
+\begin{DoxyCompactList}\small\item\em Creates entity using the given JSON object, if possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntityFactory}{IEntity\+Factory}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classIEntityFactory}{IEntity\+Factory} class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classHuman}{Human} Factory to produce \doxylink{classHuman}{Human} class. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classHumanFactory_a1aad0f987ff21514f48fa303ff68d847}\label{classHumanFactory_a1aad0f987ff21514f48fa303ff68d847} 
+\index{HumanFactory@{HumanFactory}!createEntity@{createEntity}}
+\index{createEntity@{createEntity}!HumanFactory@{HumanFactory}}
+\doxysubsubsection{\texorpdfstring{createEntity()}{createEntity()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} Human\+Factory\+::create\+Entity (\begin{DoxyParamCaption}\item[{const Json\+Object \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates entity using the given JSON object, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & -\/ Json\+Object to be used to create the new entity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Entity that was created if it was created successfully, or a nullpointer if creation failed. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classIEntityFactory_a642b2b1c442e297e84c7690036d18884}{IEntity\+Factory}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/Human\+Factory.\+h\end{DoxyCompactItemize}

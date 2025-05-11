@@ -1,0 +1,67 @@
+\doxysection{IEntity.\+h}
+\hypertarget{IEntity_8h_source}{}\label{IEntity_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/IEntity.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/IEntity.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ENTITY\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ENTITY\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Graph.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}IEntityPublisher.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}IPublisher.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}math/vector3.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}util/json.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSimulationModel}{SimulationModel}};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIEntity}{IEntity}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIPublisher}{IPublisher}},\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntityPublisher}{IEntityPublisher}}\ \{}
+\DoxyCodeLine{00024\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \mbox{\hyperlink{classIEntity_ad59bd0827b3f6e19b82a4e28e5400fe3}{IEntity}}();}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{classIEntity_aebbc52d4f3a8a58009f1c93e12396e94}{IEntity}}(\textcolor{keyword}{const}\ JsonObject\&\ details);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIEntity_a8aea4fbca51d17a0ce314aaa4633f28e}{\string~IEntity}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00046\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_a92e8e134288718407362c0c3c7f399e3}{linkModel}}(\mbox{\hyperlink{classSimulationModel}{SimulationModel}}*\ model);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00052\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classIEntity_a73cb4fec8ca637f0d3d134e0e1010faf}{getId}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00058\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classIEntity_a819829dd2d40749222e89cb0760ab31b}{getPosition}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00064\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classIEntity_a45106163e5555334aa81af0f3ab37fa2}{getDirection}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00070\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ JsonObject\&\ \mbox{\hyperlink{classIEntity_a290929ac92b19c03db226fd3900122a6}{getDetails}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00076\ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classIEntity_a4d299d2bd31664a8f295be0cd28c2130}{getColor}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00082\ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classIEntity_a78d0df9defef615fa1613c27ba91e924}{getName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_abbbdd0243e31d9dbc7dfe8e74c97a0dc}{getSpeed}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00094\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_a881023cada67a8888c72eba12c95227d}{setPosition}}(\mbox{\hyperlink{classVector3}{Vector3}}\ pos\_);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00100\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_ac29b4a509e75ed2b5747558b2e7aaa2c}{setDirection}}(\mbox{\hyperlink{classVector3}{Vector3}}\ dir\_);}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00106\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_a939b84f7e2e63226e2bd0c86b648c4f6}{setColor}}(std::string\ col\_);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00112\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_adaa208a5fa80c1aefdc05919448a4a99}{rotate}}(\textcolor{keywordtype}{double}\ angle);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00118\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_a9aac6c7fa7d3d721f2ea69b116d39d5b}{update}}(\textcolor{keywordtype}{double}\ dt)\ =\ 0;}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00124\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_a8bcd2a069eff9b9d858ef39cfb0b7a15}{getDurability}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ 100.0;\ \}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00127\ \ \ \mbox{\hyperlink{classSimulationModel}{SimulationModel}}*\ model\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00128\ \ \ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id}\ =\ -\/1;}
+\DoxyCodeLine{00129\ \ \ JsonObject\ details;}
+\DoxyCodeLine{00130\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ position;}
+\DoxyCodeLine{00131\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ direction;}
+\DoxyCodeLine{00132\ \ \ std::string\ color;}
+\DoxyCodeLine{00133\ \ \ std::string\ name;}
+\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{double}\ speed\ =\ 0;}
+\DoxyCodeLine{00135\ \};}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

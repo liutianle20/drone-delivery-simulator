@@ -1,0 +1,24 @@
+\doxysection{Composite\+Factory.\+h}
+\hypertarget{CompositeFactory_8h_source}{}\label{CompositeFactory_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/CompositeFactory.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/CompositeFactory.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ COMPOSITE\_FACTORY\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ COMPOSITE\_FACTORY\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}IEntityFactory.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCompositeFactory}{CompositeFactory}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntityFactory}{IEntityFactory}}\ \{}
+\DoxyCodeLine{00010\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classCompositeFactory_ad3516a79dea955d29c7c50e151dcc4af}{createEntity}}(\textcolor{keyword}{const}\ JsonObject\&\ entity);}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCompositeFactory_a416c6f341a095f251007b948f4cd663c}{addFactory}}(\mbox{\hyperlink{classIEntityFactory}{IEntityFactory}}*\ factoryEntity);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00028\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classCompositeFactory_a24a2373837497f9eecbf2adf0441f9d0}{\string~CompositeFactory}}();}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ std::vector<IEntityFactory*>\ componentFactories;}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

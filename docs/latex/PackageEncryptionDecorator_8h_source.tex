@@ -1,0 +1,29 @@
+\doxysection{Package\+Encryption\+Decorator.\+h}
+\hypertarget{PackageEncryptionDecorator_8h_source}{}\label{PackageEncryptionDecorator_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/PackageEncryptionDecorator.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/PackageEncryptionDecorator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PACKAGE\_ENCRYPTION\_DECORATOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PACKAGE\_ENCRYPTION\_DECORATOR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Package.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}PackageDecorator.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPackageEncryptionDecorator}{PackageEncryptionDecorator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classPackageDecorator}{PackageDecorator}}\ \{}
+\DoxyCodeLine{00012\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00013\ \ \ std::string\ encryptionName\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{int}\ crackChance\ =\ -\/1;}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \mbox{\hyperlink{classPackageEncryptionDecorator_a92d2b470a61717a00fddc0925351beb8}{PackageEncryptionDecorator}}(\mbox{\hyperlink{classPackage}{Package}}*\ p);}
+\DoxyCodeLine{00025\ \ \ std::string\ \mbox{\hyperlink{classPackageEncryptionDecorator_a51fea9ad210198e569bd6d4d38b55788}{getEncryptionName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPackageEncryptionDecorator_a2b4a185f4d2eed6e7494410d7445fecd}{getCrackChance}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00034\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPackageEncryptionDecorator_a1fbd4494b4bd0c995f61e24a24d471d4}{setEncryptionType}}(std::string\ name);}
+\DoxyCodeLine{00038\ \ \ std::string\ \mbox{\hyperlink{classPackageEncryptionDecorator_ae8247a6e206528a509cab21856907b85}{getStrategyName}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00042\ \ \ \mbox{\hyperlink{classPackage}{Package}}*\ \mbox{\hyperlink{classPackageEncryptionDecorator_a572fbe36935f343376561bb187799d40}{getWrapped}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{bool}\ confiscated\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ PACKAGE\_ENCRYPTION\_DECORATOR\_H}}
+
+\end{DoxyCode}

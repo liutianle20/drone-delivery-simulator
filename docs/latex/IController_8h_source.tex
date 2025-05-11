@@ -1,0 +1,30 @@
+\doxysection{IController.\+h}
+\hypertarget{IController_8h_source}{}\label{IController_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/IController.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/IController.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONTROLLER\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONTROLLER\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}IEntity.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}util/json.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ \ Controller\ Interface\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIController}{IController}}\ \{}
+\DoxyCodeLine{00015\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIController_a30b618142be776fd779255998a540e08}{\string~IController}}()\ \{\}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00025\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIController_a50b76e24d3dd5616cee6ff94c246d835}{addEntity}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity)\ =\ 0;}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00031\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIController_a52c38a26b3717de71ec88f10d9e77ba1}{updateEntity}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity)\ =\ 0;}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIController_ab93189adef8cf4cdbac1eed7b844d45f}{removeEntity}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity)\ =\ 0;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIController_aae36834250465844e51628603805e25b}{sendEventToView}}(\textcolor{keyword}{const}\ std::string\&\ event,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ JsonObject\&\ details)\ =\ 0;}
+\DoxyCodeLine{00046\ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,77 @@
+\doxysection{Sky\+Reaper\+Factory Class Reference}
+\hypertarget{classSkyReaperFactory}{}\label{classSkyReaperFactory}\index{SkyReaperFactory@{SkyReaperFactory}}
+
+
+\doxylink{classSkyReaper}{Sky\+Reaper} Factory to produce \doxylink{classSkyReaper}{Sky\+Reaper} class.  
+
+
+
+
+{\ttfamily \#include $<$Sky\+Reaper\+Factory.\+h$>$}
+
+
+
+Inheritance diagram for Sky\+Reaper\+Factory\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{classSkyReaperFactory__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Sky\+Reaper\+Factory\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{classSkyReaperFactory__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSkyReaperFactory_ab45140f8ee869ec59698fb4a62ecad13}\label{classSkyReaperFactory_ab45140f8ee869ec59698fb4a62ecad13} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Sky\+Reaper\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classSkyReaperFactory}{Sky\+Reaper\+Factory} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSkyReaperFactory_ac67af3f4cfbddd5ec452e249b544130f}{create\+Entity}} (const Json\+Object \&entity)
+\begin{DoxyCompactList}\small\item\em Creates entity using the given JSON object, if possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntityFactory}{IEntity\+Factory}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classIEntityFactory}{IEntity\+Factory} class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classSkyReaper}{Sky\+Reaper} Factory to produce \doxylink{classSkyReaper}{Sky\+Reaper} class. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSkyReaperFactory_ac67af3f4cfbddd5ec452e249b544130f}\label{classSkyReaperFactory_ac67af3f4cfbddd5ec452e249b544130f} 
+\index{SkyReaperFactory@{SkyReaperFactory}!createEntity@{createEntity}}
+\index{createEntity@{createEntity}!SkyReaperFactory@{SkyReaperFactory}}
+\doxysubsubsection{\texorpdfstring{createEntity()}{createEntity()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} Sky\+Reaper\+Factory\+::create\+Entity (\begin{DoxyParamCaption}\item[{const Json\+Object \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates entity using the given JSON object, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & -\/ Json\+Object to be used to create the new entity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Entity that was created if it was created successfully, or a nullpointer if creation failed. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classIEntityFactory_a642b2b1c442e297e84c7690036d18884}{IEntity\+Factory}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/Sky\+Reaper\+Factory.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,15 @@
+<map id="IStrategy" name="IStrategy">
+<area shape="rect" id="Node000001" title="Strategy interface." alt="" coords="300,5,381,31"/>
+<area shape="rect" id="Node000002" href="$classPathStrategy.html" title="this class inhertis from the IStrategy class and is represents a movement strategy where the entity s..." alt="" coords="287,79,394,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="343,44,343,79,338,79,338,44"/>
+<area shape="rect" id="Node000003" href="$classAstarStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the astar path that..." alt="" coords="5,152,116,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="283,110,107,154,105,149,282,105"/>
+<area shape="rect" id="Node000004" href="$classBeelineStrategy.html" title="this class inherits from the IStrategy class and is responsible for generating the beeline that the d..." alt="" coords="140,152,267,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="308,113,227,154,225,149,305,108"/>
+<area shape="rect" id="Node000005" href="$classBfsStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the depth first sea..." alt="" coords="291,152,390,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="343,118,343,152,338,152,338,118"/>
+<area shape="rect" id="Node000006" href="$classDfsStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the depth first sea..." alt="" coords="414,152,513,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="373,108,445,149,442,154,371,113"/>
+<area shape="rect" id="Node000007" href="$classDijkstraStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the dijkstra path t..." alt="" coords="537,152,665,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="396,105,559,149,558,154,395,110"/>
+</map>

@@ -1,0 +1,25 @@
+\doxysection{IEntity\+Publisher.\+h}
+\hypertarget{IEntityPublisher_8h_source}{}\label{IEntityPublisher_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IEntityPublisher.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IEntityPublisher.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ I\_ENTITY\_PUBLISHER\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ I\_ENTITY\_PUBLISHER\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}IEntityObserver.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIEntityPublisher}{IEntityPublisher}}\ \{}
+\DoxyCodeLine{00014\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntityPublisher_ad7a63e232c014dc53d4ffb66af9104f0}{addIEntityObserver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntityObserver}{IEntityObserver}}*\ o);}
+\DoxyCodeLine{00024\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntityPublisher_ac18ef7847fda350b2c1e90ab1ea3fd45}{removeIEntityObserver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntityObserver}{IEntityObserver}}*\ o);}
+\DoxyCodeLine{00030\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntityPublisher_a7b5dc7297aa67dc10a3a409fce09ae9d}{notifyIEntityObservers}}(\textcolor{keyword}{const}\ std::string\&\ message,}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classIEntity}{IEntity}}*\ sender);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00034\ \ \ std::set<const\ IEntityObserver*>\ Entityobservers;}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ I\_ENTITY\_PUBLISHER\_H\_}}
+
+\end{DoxyCode}

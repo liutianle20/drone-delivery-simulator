@@ -1,0 +1,541 @@
+\doxysection{IEntity\+Decorator\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classIEntityDecorator}{}\label{classIEntityDecorator}\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+
+
+Generic decorator for any class derived from \doxylink{classIEntity}{IEntity}.  
+
+
+
+
+{\ttfamily \#include $<$IEntity\+Decorator.\+h$>$}
+
+
+
+Inheritance diagram for IEntity\+Decorator\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=256pt]{classIEntityDecorator__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for IEntity\+Decorator\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classIEntityDecorator__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classIEntityDecorator_a085a5a4f2a23ca5548bcf03ca40c4418}{IEntity\+Decorator}} (T \texorpdfstring{$\ast$}{*}e)
+\begin{DoxyCompactList}\small\item\em Constructs a decorator wrapping the given \doxylink{classIEntity}{IEntity} derived instantce. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a36850c22de2e68cf6eb3efce6c53ec58}{link\+Model}} (\mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Links this entity to a simulation model, giving it access to the model\textquotesingle{}s public variables and functions. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classIEntityDecorator_aaf520f157b35ea9cb7a4befa4942e0aa}{get\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the ID of the entity. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntityDecorator_a902d6ade6cc1b209fc1302c55b927e0d}{get\+Position}} () const
+\begin{DoxyCompactList}\small\item\em Gets the position of the entity. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntityDecorator_a43ef1b5777b112021f570269da3bdfc9}{get\+Direction}} () const
+\begin{DoxyCompactList}\small\item\em Gets the direction of the entity. \end{DoxyCompactList}\item 
+virtual const Json\+Object \& \mbox{\hyperlink{classIEntityDecorator_ab1c07cf430c2c86fe85117328965cff6}{get\+Details}} () const
+\begin{DoxyCompactList}\small\item\em Gets the details of the entity. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classIEntityDecorator_a7b584374aedda9ae2e0a2ff7fbe36e20}{get\+Color}} () const
+\begin{DoxyCompactList}\small\item\em Gets the color of the entity. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classIEntityDecorator_aaff427866c3e487ea7cb089a4cff9ea9}{get\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the name of the entity. \end{DoxyCompactList}\item 
+virtual double \mbox{\hyperlink{classIEntityDecorator_aae8d7ba8c75dbba2d247f015e89fdcd5}{get\+Speed}} () const
+\begin{DoxyCompactList}\small\item\em Gets the speed of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_ab212603572c8024a39503c71d1758c91}{set\+Position}} (\mbox{\hyperlink{classVector3}{Vector3}} pos\+\_\+)
+\begin{DoxyCompactList}\small\item\em Sets the position of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_abda8debf7e36898e0955fbea3390527e}{set\+Direction}} (\mbox{\hyperlink{classVector3}{Vector3}} dir\+\_\+)
+\begin{DoxyCompactList}\small\item\em Set the direction of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_af6315e655cb2442864a3f2e6908ce0d2}{set\+Color}} (std\+::string col\+\_\+)
+\begin{DoxyCompactList}\small\item\em Sets the color of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a92073d4210ca66b5989fac3557737f96}{rotate}} (double angle)
+\begin{DoxyCompactList}\small\item\em Rotate the entity around y axis. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_ac70aaaf7f4df241d476e1516920c19d8}{update}} (double dt)
+\begin{DoxyCompactList}\small\item\em Updates the entity\textquotesingle{}s position in the physical system. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_af701400587eff3c5608891cdcaf75656}{add\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a4ab63bbc36449d777d080fdf56beb016}{remove\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a154bc0472131ac6634e1293de6f76066}{notify\+Observers}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_ab810224e23cdadc5c6e6f840d38c45c9}{add\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a1d1e2b4305cc23f71586e672e278c3f0}{remove\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a34747313c88aa46e2feb5a6ee0a92538}{notify\+IEntity\+Observers}} (const std\+::string \&message, \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}sender)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message and sender entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntity}{IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries IEntity} ()
+\begin{DoxyCompactList}\small\item\em Constructor that assigns a unique ID to the entity. \end{DoxyCompactList}\item 
+{\bfseries IEntity} (const Json\+Object \&details)
+\begin{DoxyCompactList}\small\item\em Constructor with Json\+Object details to define the entity. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor for \doxylink{classIEntity}{IEntity}. \end{DoxyCompactList}\item 
+virtual double \mbox{\hyperlink{classIEntity_a8bcd2a069eff9b9d858ef39cfb0b7a15}{get\+Durability}} () const
+\begin{DoxyCompactList}\small\item\em Gets an enitity\textquotesingle{}s durability. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classIEntityDecorator_adf88a1b611a26294e9146681c827eedc}\label{classIEntityDecorator_adf88a1b611a26294e9146681c827eedc} 
+T \texorpdfstring{$\ast$}{*} {\bfseries sub} = nullptr
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classIEntity}{IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*} {\bfseries model} = nullptr
+\item 
+int {\bfseries id} = -\/1
+\item 
+Json\+Object {\bfseries details}
+\item 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries position}
+\item 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries direction}
+\item 
+std\+::string {\bfseries color}
+\item 
+std\+::string {\bfseries name}
+\item 
+double {\bfseries speed} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$\newline
+class IEntity\+Decorator$<$ T $>$}
+Generic decorator for any class derived from \doxylink{classIEntity}{IEntity}. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & A type derived from \doxylink{classIEntity}{IEntity}. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classIEntityDecorator_a085a5a4f2a23ca5548bcf03ca40c4418}\label{classIEntityDecorator_a085a5a4f2a23ca5548bcf03ca40c4418} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!IEntityDecorator@{IEntityDecorator}}
+\index{IEntityDecorator@{IEntityDecorator}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{IEntityDecorator()}{IEntityDecorator()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+\mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\mbox{\hyperlink{classIEntityDecorator}{\+::\+IEntity\+Decorator}} (\begin{DoxyParamCaption}\item[{T \texorpdfstring{$\ast$}{*}}]{e }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a decorator wrapping the given \doxylink{classIEntity}{IEntity} derived instantce. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em e} & Pointer to the entity to decorate. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIEntityDecorator_ab810224e23cdadc5c6e6f840d38c45c9}\label{classIEntityDecorator_ab810224e23cdadc5c6e6f840d38c45c9} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!addIEntityObserver@{addIEntityObserver}}
+\index{addIEntityObserver@{addIEntityObserver}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addIEntityObserver()}{addIEntityObserver()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::add\+IEntity\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Adds an observer to receive notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIEntityObserver}{IEntity\+Observer} to add. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIEntityPublisher_ad7a63e232c014dc53d4ffb66af9104f0}{IEntity\+Publisher}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classDroneColorDecorator_a3687029297d4101d2bde8cc38d10e4bc}{Drone\+Color\+Decorator}}.
+
+\Hypertarget{classIEntityDecorator_af701400587eff3c5608891cdcaf75656}\label{classIEntityDecorator_af701400587eff3c5608891cdcaf75656} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!addObserver@{addObserver}}
+\index{addObserver@{addObserver}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addObserver()}{addObserver()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::add\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Adds an observer to receive notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIObserver}{IObserver} to add. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}{IPublisher}}.
+
+\Hypertarget{classIEntityDecorator_a7b584374aedda9ae2e0a2ff7fbe36e20}\label{classIEntityDecorator_a7b584374aedda9ae2e0a2ff7fbe36e20} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getColor@{getColor}}
+\index{getColor@{getColor}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getColor()}{getColor()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual std\+::string \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Color (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the color of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The color of the entity 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a4d299d2bd31664a8f295be0cd28c2130}{IEntity}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classDroneColorDecorator_ac97352c8a3b328ab326b537b45be9a2a}{Drone\+Color\+Decorator}}.
+
+\Hypertarget{classIEntityDecorator_ab1c07cf430c2c86fe85117328965cff6}\label{classIEntityDecorator_ab1c07cf430c2c86fe85117328965cff6} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getDetails@{getDetails}}
+\index{getDetails@{getDetails}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getDetails()}{getDetails()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual const Json\+Object \& \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Details (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the details of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The details of the entity. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a290929ac92b19c03db226fd3900122a6}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_a43ef1b5777b112021f570269da3bdfc9}\label{classIEntityDecorator_a43ef1b5777b112021f570269da3bdfc9} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getDirection@{getDirection}}
+\index{getDirection@{getDirection}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getDirection()}{getDirection()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Direction (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the direction of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The direction of the entity. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a45106163e5555334aa81af0f3ab37fa2}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_aaf520f157b35ea9cb7a4befa4942e0aa}\label{classIEntityDecorator_aaf520f157b35ea9cb7a4befa4942e0aa} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getId@{getId}}
+\index{getId@{getId}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual int \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the ID of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The ID of the entity. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a73cb4fec8ca637f0d3d134e0e1010faf}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_aaff427866c3e487ea7cb089a4cff9ea9}\label{classIEntityDecorator_aaff427866c3e487ea7cb089a4cff9ea9} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getName@{getName}}
+\index{getName@{getName}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual std\+::string \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the name of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The name of the entity 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a78d0df9defef615fa1613c27ba91e924}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_a902d6ade6cc1b209fc1302c55b927e0d}\label{classIEntityDecorator_a902d6ade6cc1b209fc1302c55b927e0d} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getPosition@{getPosition}}
+\index{getPosition@{getPosition}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getPosition()}{getPosition()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Position (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the position of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The position of the entity. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a819829dd2d40749222e89cb0760ab31b}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_aae8d7ba8c75dbba2d247f015e89fdcd5}\label{classIEntityDecorator_aae8d7ba8c75dbba2d247f015e89fdcd5} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!getSpeed@{getSpeed}}
+\index{getSpeed@{getSpeed}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getSpeed()}{getSpeed()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual double \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::get\+Speed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets the speed of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The speed of the entity. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_abbbdd0243e31d9dbc7dfe8e74c97a0dc}{IEntity}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classDroneDamageDecorator_a00754f7af0a7ab8ab611b5ccba4b5598}{Drone\+Damage\+Decorator}}.
+
+\Hypertarget{classIEntityDecorator_a36850c22de2e68cf6eb3efce6c53ec58}\label{classIEntityDecorator_a36850c22de2e68cf6eb3efce6c53ec58} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!linkModel@{linkModel}}
+\index{linkModel@{linkModel}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{linkModel()}{linkModel()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::link\+Model (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Links this entity to a simulation model, giving it access to the model\textquotesingle{}s public variables and functions. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em model} & The simulation model to link. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a92e8e134288718407362c0c3c7f399e3}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_a34747313c88aa46e2feb5a6ee0a92538}\label{classIEntityDecorator_a34747313c88aa46e2feb5a6ee0a92538} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!notifyIEntityObservers@{notifyIEntityObservers}}
+\index{notifyIEntityObservers@{notifyIEntityObservers}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{notifyIEntityObservers()}{notifyIEntityObservers()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::notify\+IEntity\+Observers (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message,  }\item[{\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Notifies all registered observers with a message and sender entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & The notification message. \\
+\hline
+{\em sender} & The \doxylink{classIEntity}{IEntity} that is the source of the notification. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIEntityPublisher_a7b5dc7297aa67dc10a3a409fce09ae9d}{IEntity\+Publisher}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classDroneColorDecorator_ae3c501ce1858bf1327b6aa4465ccf044}{Drone\+Color\+Decorator}}.
+
+\Hypertarget{classIEntityDecorator_a154bc0472131ac6634e1293de6f76066}\label{classIEntityDecorator_a154bc0472131ac6634e1293de6f76066} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!notifyObservers@{notifyObservers}}
+\index{notifyObservers@{notifyObservers}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{notifyObservers()}{notifyObservers()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::notify\+Observers (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Notifies all registered observers with a message. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & The notification message. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIPublisher_a35c5ce3483af90d78f784935d2c05391}{IPublisher}}.
+
+\Hypertarget{classIEntityDecorator_a1d1e2b4305cc23f71586e672e278c3f0}\label{classIEntityDecorator_a1d1e2b4305cc23f71586e672e278c3f0} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!removeIEntityObserver@{removeIEntityObserver}}
+\index{removeIEntityObserver@{removeIEntityObserver}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeIEntityObserver()}{removeIEntityObserver()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::remove\+IEntity\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Removes an observer so it no longer receives notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIEntityObserver}{IEntity\+Observer} to remove. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIEntityPublisher_ac18ef7847fda350b2c1e90ab1ea3fd45}{IEntity\+Publisher}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classDroneColorDecorator_a0bc5b81d7bc3a1d53e5871b744aa8daa}{Drone\+Color\+Decorator}}.
+
+\Hypertarget{classIEntityDecorator_a4ab63bbc36449d777d080fdf56beb016}\label{classIEntityDecorator_a4ab63bbc36449d777d080fdf56beb016} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!removeObserver@{removeObserver}}
+\index{removeObserver@{removeObserver}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeObserver()}{removeObserver()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::remove\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Removes an observer so it no longer receives notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIObserver}{IObserver} to remove. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIPublisher_aaee23cf48474300305f4582674a17b08}{IPublisher}}.
+
+\Hypertarget{classIEntityDecorator_a92073d4210ca66b5989fac3557737f96}\label{classIEntityDecorator_a92073d4210ca66b5989fac3557737f96} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!rotate@{rotate}}
+\index{rotate@{rotate}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{rotate()}{rotate()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::rotate (\begin{DoxyParamCaption}\item[{double}]{angle }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Rotate the entity around y axis. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em angle} & The angle to rotate the entity by. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_adaa208a5fa80c1aefdc05919448a4a99}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_af6315e655cb2442864a3f2e6908ce0d2}\label{classIEntityDecorator_af6315e655cb2442864a3f2e6908ce0d2} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!setColor@{setColor}}
+\index{setColor@{setColor}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setColor()}{setColor()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::set\+Color (\begin{DoxyParamCaption}\item[{std\+::string}]{col\+\_\+ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Sets the color of the entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em col\+\_\+} & The new color of the entity \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a939b84f7e2e63226e2bd0c86b648c4f6}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_abda8debf7e36898e0955fbea3390527e}\label{classIEntityDecorator_abda8debf7e36898e0955fbea3390527e} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!setDirection@{setDirection}}
+\index{setDirection@{setDirection}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setDirection()}{setDirection()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::set\+Direction (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{dir\+\_\+ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Set the direction of the entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dir\+\_\+} & The new direction of the entity. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_ac29b4a509e75ed2b5747558b2e7aaa2c}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_ab212603572c8024a39503c71d1758c91}\label{classIEntityDecorator_ab212603572c8024a39503c71d1758c91} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!setPosition@{setPosition}}
+\index{setPosition@{setPosition}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setPosition()}{setPosition()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::set\+Position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos\+\_\+ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Sets the position of the entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos\+\_\+} & The desired position of the entity. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntity_a881023cada67a8888c72eba12c95227d}{IEntity}}.
+
+\Hypertarget{classIEntityDecorator_ac70aaaf7f4df241d476e1516920c19d8}\label{classIEntityDecorator_ac70aaaf7f4df241d476e1516920c19d8} 
+\index{IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}!update@{update}}
+\index{update@{update}!IEntityDecorator$<$ T $>$@{IEntityDecorator$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily template$<$std\+::derived\+\_\+from$<$ \mbox{\hyperlink{classIEntity}{IEntity}} $>$ T = IEntity$>$ \\
+virtual void \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator}}$<$ T $>$\+::update (\begin{DoxyParamCaption}\item[{double}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Updates the entity\textquotesingle{}s position in the physical system. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & The time step of the update. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIEntity_a9aac6c7fa7d3d721f2ea69b116d39d5b}{IEntity}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classDroneColorDecorator_a51813c4557fad9cdb23b0110443e39da}{Drone\+Color\+Decorator}}, \mbox{\hyperlink{classDroneDamageDecorator_ab3461952e562f0b9ed2ef6a50f57fc22}{Drone\+Damage\+Decorator}}, and \mbox{\hyperlink{classPackageDecorator_af53db050d511a085ecd0a1170aa987bc}{Package\+Decorator}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/IEntity\+Decorator.\+h\end{DoxyCompactItemize}

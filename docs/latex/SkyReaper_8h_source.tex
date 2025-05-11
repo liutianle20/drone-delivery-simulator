@@ -1,0 +1,40 @@
+\doxysection{Sky\+Reaper.\+h}
+\hypertarget{SkyReaper_8h_source}{}\label{SkyReaper_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/SkyReaper.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/SkyReaper.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ Sky\_Reaper\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ Sky\_Reaper\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}IEntity.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}IEntityObserver.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}IObserver.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}IStrategy.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDrone}{Drone}};}
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPackage}{Package}};}
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSkyReaper}{SkyReaper}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntity}{IEntity}},\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIObserver}{IObserver}},\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntityObserver}{IEntityObserver}}\ \{}
+\DoxyCodeLine{00019\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \mbox{\hyperlink{classSkyReaper_ac75917a7802a410450b5db4df0bd0dfa}{SkyReaper}}(\textcolor{keyword}{const}\ JsonObject\&\ obj);}
+\DoxyCodeLine{00028\ \ \ \mbox{\hyperlink{classSkyReaper_a54e3f6f993c0ac538cd3dd855f82cc73}{\string~SkyReaper}}();}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSkyReaper_ad69fcd8d7954543efc14cd1a241bb355}{update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSkyReaper_a27e278fd6ac2bd3f2b356233cae63df7}{notify}}(\textcolor{keyword}{const}\ std::string\&\ message)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSkyReaper_a13eff8fd419b06f70fc3052ea97ea576}{notifyWithSender}}(\textcolor{keyword}{const}\ std::string\&\ msg,\ \mbox{\hyperlink{classIEntity}{IEntity}}*\ sender)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ homePosition\ =\ \mbox{\hyperlink{classVector3}{Vector3}}(-\/1,\ -\/1,\ -\/1);}
+\DoxyCodeLine{00049\ \ \ \textcolor{keyword}{mutable}\ \mbox{\hyperlink{classIStrategy}{IStrategy}}*\ movement\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00050\ \ \ \textcolor{keyword}{mutable}\ \mbox{\hyperlink{classDrone}{Drone}}*\ targetDrone\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00051\ \ \ \textcolor{keyword}{mutable}\ std::vector<Package*>\ escapedPackages;}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \textcolor{keyword}{mutable}\ \textcolor{keywordtype}{bool}\ engaged\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00054\ \ \ \textcolor{keywordtype}{double}\ radius\ =\ 254.0;}
+\DoxyCodeLine{00055\ \ \ \textcolor{keyword}{mutable}\ \textcolor{keywordtype}{bool}\ chasing\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00056\ \ \ \textcolor{keyword}{mutable}\ \textcolor{keywordtype}{double}\ conflictTimer\ =\ 0.0;}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

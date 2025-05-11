@@ -1,0 +1,20 @@
+\doxysection{Drone\+Decorator.\+h}
+\hypertarget{DroneDecorator_8h_source}{}\label{DroneDecorator_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/DroneDecorator.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/DroneDecorator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DRONE\_DECORATOR\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DRONE\_DECORATOR\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Drone.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}IEntityDecorator.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Robot.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDroneDecorator}{DroneDecorator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntityDecorator}{IEntityDecorator}}<Drone>\ \{}
+\DoxyCodeLine{00012\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \mbox{\hyperlink{classDroneDecorator_aee79ecb5ad53da25f711d4033dc6b40e}{DroneDecorator}}(\mbox{\hyperlink{classDrone}{Drone}}*\ d)\ :\ \mbox{\hyperlink{classIEntityDecorator}{IEntityDecorator}}(d)\ \{\}}
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneDecorator_a0310bbf38790834d065182d75d4a3040}{getNextDelivery}}()\ \{\ \textcolor{keywordflow}{return}\ sub-\/>getNextDelivery();\ \};}
+\DoxyCodeLine{00026\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classPackage}{Package}}*\ \mbox{\hyperlink{classDroneDecorator_a241bfb7e9d015852f1a3a40a076d8426}{getPackage}}()\ \{\ \textcolor{keywordflow}{return}\ sub-\/>getPackage();\ \};}
+\DoxyCodeLine{00027\ \};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

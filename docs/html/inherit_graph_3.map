@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classIStrategy.html" title="Strategy interface." alt="" coords="5,104,87,129"/>
+<area shape="rect" id="Node000001" href="$classPathStrategy.html" title="this class inhertis from the IStrategy class and is represents a movement strategy where the entity s..." alt="" coords="135,104,241,129"/>
+<area shape="poly" id="edge22_Node000000_Node000001" title=" " alt="" coords="101,114,135,114,135,119,101,119"/>
+<area shape="rect" id="Node000002" href="$classAstarStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the astar path that..." alt="" coords="298,5,409,31"/>
+<area shape="poly" id="edge23_Node000001_Node000002" title=" " alt="" coords="213,93,247,66,288,40,312,28,315,33,291,44,250,70,216,97"/>
+<area shape="rect" id="Node000003" href="$classBeelineStrategy.html" title="this class inherits from the IStrategy class and is responsible for generating the beeline that the d..." alt="" coords="290,55,417,80"/>
+<area shape="poly" id="edge24_Node000001_Node000003" title=" " alt="" coords="243,97,309,78,310,83,245,103"/>
+<area shape="rect" id="Node000004" href="$classBfsStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the depth first sea..." alt="" coords="304,104,403,129"/>
+<area shape="poly" id="edge25_Node000001_Node000004" title=" " alt="" coords="255,114,304,114,304,119,255,119"/>
+<area shape="rect" id="Node000005" href="$classDfsStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the depth first sea..." alt="" coords="304,153,403,179"/>
+<area shape="poly" id="edge26_Node000001_Node000005" title=" " alt="" coords="245,131,310,151,309,156,243,136"/>
+<area shape="rect" id="Node000006" href="$classDijkstraStrategy.html" title="this class inhertis from the PathStrategy class and is responsible for generating the dijkstra path t..." alt="" coords="289,203,417,228"/>
+<area shape="poly" id="edge27_Node000001_Node000006" title=" " alt="" coords="216,136,251,162,291,188,317,200,315,205,288,192,248,166,213,140"/>
+</map>

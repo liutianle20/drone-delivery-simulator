@@ -1,0 +1,25 @@
+\doxysection{Path\+Strategy.\+h}
+\hypertarget{PathStrategy_8h_source}{}\label{PathStrategy_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/strategy/PathStrategy.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/strategy/PathStrategy.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PATH\_STRATEGY\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PATH\_STRATEGY\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}IStrategy.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPathStrategy}{PathStrategy}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIStrategy}{IStrategy}}\ \{}
+\DoxyCodeLine{00011\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00012\ \ \ std::vector<Vector3>\ path;}
+\DoxyCodeLine{00013\ \ \ \textcolor{keywordtype}{int}\ index;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \mbox{\hyperlink{classPathStrategy_a91b026397e2b781a78331fa513d75006}{PathStrategy}}(std::vector<Vector3>\ path\ =\ \{\});}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00029\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPathStrategy_a820a326674caac78c6059a1ae0536c22}{move}}(\mbox{\hyperlink{classIEntity}{IEntity}}*\ entity,\ \textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPathStrategy_abe6f2c369cb1df5e242ca234371b805d}{isCompleted}}();}
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ PATH\_STRATEGY\_H\_}}
+
+\end{DoxyCode}

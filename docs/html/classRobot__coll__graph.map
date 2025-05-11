@@ -1,0 +1,37 @@
+<map id="Robot" name="Robot">
+<area shape="rect" id="Node000001" title="Represents a robot in a physical system." alt="" coords="469,359,529,384"/>
+<area shape="rect" id="Node000014" href="$classPackage.html" title=" " alt="" coords="500,447,578,472"/>
+<area shape="poly" id="edge18_Node000014_Node000001" title=" " alt="" coords="463,393,448,407,447,414,449,421,459,432,472,440,501,451,499,456,469,445,456,436,445,424,441,414,444,404,459,389"/>
+<area shape="rect" id="Node000002" href="$classIEntity.html" title="Represents an entity in a physical system." alt="" coords="471,271,535,296"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="504,310,502,358,497,358,499,310"/>
+<area shape="poly" id="edge16_Node000014_Node000002" title=" " alt="" coords="520,307,544,352,563,408,563,423,551,448,546,445,558,422,558,408,539,354,516,309"/>
+<area shape="rect" id="Node000003" href="$classIPublisher.html" title="Interface for entities that can publish notifications to observers." alt="" coords="40,5,126,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="51,40,32,54,16,70,9,87,13,104,35,131,60,156,117,196,181,227,248,249,314,264,376,273,471,279,471,285,375,279,313,269,246,254,179,232,114,201,56,160,31,135,9,107,3,87,12,67,28,50,48,36"/>
+<area shape="rect" id="Node000007" href="$classShippingQueue.html" title="The data structure that manages the shipping queue for packages." alt="" coords="23,80,143,105"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="86,45,86,80,80,80,80,45"/>
+<area shape="rect" id="Node000009" href="$classDataCollection.html" title="Collects data for a run of the simulation." alt="" coords="168,80,286,105"/>
+<area shape="poly" id="edge10_Node000009_Node000003" title=" " alt="" coords="120,35,205,77,203,82,117,39"/>
+<area shape="rect" id="Node000004" href="$classIEntityPublisher.html" title="Interface for entities that can publish notifications to observers with their entity." alt="" coords="444,168,568,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="508,207,506,271,501,271,502,207"/>
+<area shape="rect" id="Node000005" href="$classSimulationModel.html" title="Class SimulationModel handling the transit simulation. it can communicate with the controller." alt="" coords="288,168,420,193"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="383,199,487,268,485,273,380,203"/>
+<area shape="rect" id="Node000006" href="$classIObserver.html" title="Interface for observing entities." alt="" coords="311,80,396,105"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="356,119,356,167,351,167,351,119"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="104,114,121,129,141,142,177,155,215,165,288,175,287,180,214,170,176,161,139,146,118,133,101,118"/>
+<area shape="rect" id="Node000008" href="$classIController.html" title="class for IController used for transit service. Uses the Model View" alt="" coords="420,80,511,105"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="441,116,370,170,367,166,438,112"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="257,111,338,166,335,170,254,115"/>
+<area shape="rect" id="Node000010" href="$classrouting_1_1Graph.html" title=" " alt="" coords="535,80,650,105"/>
+<area shape="poly" id="edge11_Node000005_Node000010" title=" " alt="" coords="561,114,491,146,408,171,407,165,489,142,559,109"/>
+<area shape="rect" id="Node000011" href="$classCompositeFactory.html" title="Factory method for composite class. Inherits from IEntityFactory." alt="" coords="674,80,814,105"/>
+<area shape="poly" id="edge12_Node000005_Node000011" title=" " alt="" coords="697,112,573,147,420,172,420,167,572,141,696,107"/>
+<area shape="rect" id="Node000012" href="$classIEntityFactory.html" title="Composite Factory Interface." alt="" coords="688,5,800,31"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="747,45,747,80,742,80,742,45"/>
+<area shape="rect" id="Node000013" href="$classVector3.html" title=" " alt="" coords="594,168,666,193"/>
+<area shape="poly" id="edge14_Node000002_Node000013" title=" " alt="" coords="582,201,551,219,527,246,511,272,506,269,523,243,548,215,579,196"/>
+<area shape="poly" id="edge17_Node000014_Node000013" title=" " alt="" coords="632,207,630,250,623,306,608,367,582,424,559,448,555,445,578,421,603,365,618,305,625,250,627,207"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="508,439,498,424,493,403,494,384,499,384,499,403,503,422,513,436"/>
+<area shape="rect" id="Node000015" href="$classPriorityShipping.html" title="The abstract class of a priority shipping state for a package." alt="" coords="476,535,602,560"/>
+<area shape="poly" id="edge20_Node000015_Node000014" title=" " alt="" coords="505,482,492,497,490,507,495,516,516,533,513,537,491,519,485,508,487,495,500,479"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="549,522,552,510,551,491,544,473,549,471,556,489,558,511,554,523"/>
+</map>

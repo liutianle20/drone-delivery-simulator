@@ -1,0 +1,114 @@
+\doxysection{Path\+Strategy Class Reference}
+\hypertarget{classPathStrategy}{}\label{classPathStrategy}\index{PathStrategy@{PathStrategy}}
+
+
+this class inhertis from the \doxylink{classIStrategy}{IStrategy} class and is represents a movement strategy where the entity simply moves along the given path  
+
+
+
+
+{\ttfamily \#include $<$Path\+Strategy.\+h$>$}
+
+
+
+Inheritance diagram for Path\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPathStrategy__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Path\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=160pt]{classPathStrategy__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPathStrategy_a91b026397e2b781a78331fa513d75006}{Path\+Strategy}} (std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$ path=\{\})
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classPathStrategy}{Path\+Strategy} Strategy object. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPathStrategy_a820a326674caac78c6059a1ae0536c22}{move}} (\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}entity, double dt)
+\begin{DoxyCompactList}\small\item\em Move toward next position in the path. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classPathStrategy_abe6f2c369cb1df5e242ca234371b805d}{is\+Completed}} ()
+\begin{DoxyCompactList}\small\item\em Check if the trip is completed by seeing if index has reached the end of the path. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classPathStrategy_a9b0b6c0ed57ba863aca608c4e5c314a7}\label{classPathStrategy_a9b0b6c0ed57ba863aca608c4e5c314a7} 
+std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$ {\bfseries path}
+\item 
+\Hypertarget{classPathStrategy_a7eea622895fae8135424142616ddfb20}\label{classPathStrategy_a7eea622895fae8135424142616ddfb20} 
+int {\bfseries index}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+this class inhertis from the \doxylink{classIStrategy}{IStrategy} class and is represents a movement strategy where the entity simply moves along the given path 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPathStrategy_a91b026397e2b781a78331fa513d75006}\label{classPathStrategy_a91b026397e2b781a78331fa513d75006} 
+\index{PathStrategy@{PathStrategy}!PathStrategy@{PathStrategy}}
+\index{PathStrategy@{PathStrategy}!PathStrategy@{PathStrategy}}
+\doxysubsubsection{\texorpdfstring{PathStrategy()}{PathStrategy()}}
+{\footnotesize\ttfamily Path\+Strategy\+::\+Path\+Strategy (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$}]{path = {\ttfamily \{\}} }\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{classPathStrategy}{Path\+Strategy} Strategy object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & the path to follow \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPathStrategy_abe6f2c369cb1df5e242ca234371b805d}\label{classPathStrategy_abe6f2c369cb1df5e242ca234371b805d} 
+\index{PathStrategy@{PathStrategy}!isCompleted@{isCompleted}}
+\index{isCompleted@{isCompleted}!PathStrategy@{PathStrategy}}
+\doxysubsubsection{\texorpdfstring{isCompleted()}{isCompleted()}}
+{\footnotesize\ttfamily virtual bool Path\+Strategy\+::is\+Completed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Check if the trip is completed by seeing if index has reached the end of the path. 
+
+\begin{DoxyReturn}{Returns}
+True if complete, false if not complete 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classIStrategy_ae4b73edc7ce1e0d8108905eeda10ee8c}{IStrategy}}.
+
+\Hypertarget{classPathStrategy_a820a326674caac78c6059a1ae0536c22}\label{classPathStrategy_a820a326674caac78c6059a1ae0536c22} 
+\index{PathStrategy@{PathStrategy}!move@{move}}
+\index{move@{move}!PathStrategy@{PathStrategy}}
+\doxysubsubsection{\texorpdfstring{move()}{move()}}
+{\footnotesize\ttfamily virtual void Path\+Strategy\+::move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}}]{entity,  }\item[{double}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Move toward next position in the path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & Entity to move \\
+\hline
+{\em dt} & Delta Time \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIStrategy_a45ec6db0aceabc2e3712d0639978a8d0}{IStrategy}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/strategy/Path\+Strategy.\+h\end{DoxyCompactItemize}

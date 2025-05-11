@@ -1,0 +1,192 @@
+\doxysection{Drone Class Reference}
+\hypertarget{classDrone}{}\label{classDrone}\index{Drone@{Drone}}
+
+
+Represents a drone in a physical system. Drones move using euler integration based on a specified velocity and direction.  
+
+
+
+
+{\ttfamily \#include $<$Drone.\+h$>$}
+
+
+
+Inheritance diagram for Drone\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=256pt]{classDrone__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Drone\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classDrone__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classDrone_ab964a58e0bac4bbe991957df52718a32}{Drone}} (const Json\+Object \&obj)
+\begin{DoxyCompactList}\small\item\em Drones are created with a name. \end{DoxyCompactList}\item 
+\Hypertarget{classDrone_a667075abb1eb5c54be6418884a387d14}\label{classDrone_a667075abb1eb5c54be6418884a387d14} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Drone} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+\Hypertarget{classDrone_a53c9573a8f3354d9d632be3a04441b38}\label{classDrone_a53c9573a8f3354d9d632be3a04441b38} 
+void {\bfseries get\+Next\+Delivery} ()
+\begin{DoxyCompactList}\small\item\em Gets the next delivery in the scheduler. \end{DoxyCompactList}\item 
+\Hypertarget{classDrone_a0719963da968865c0025ab2dd01edd44}\label{classDrone_a0719963da968865c0025ab2dd01edd44} 
+\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Package} ()
+\begin{DoxyCompactList}\small\item\em Returns package it has assigned. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDrone_aa151b14b7b3660c8e7e910b74c8d4f08}{update}} (double dt)
+\begin{DoxyCompactList}\small\item\em Updates the drone\textquotesingle{}s position. \end{DoxyCompactList}\item 
+\Hypertarget{classDrone_af60150a86c9fbe79ef1995e9b401b46b}\label{classDrone_af60150a86c9fbe79ef1995e9b401b46b} 
+{\bfseries Drone} (const \mbox{\hyperlink{classDrone}{Drone}} \&drone)=delete
+\begin{DoxyCompactList}\small\item\em Removing the copy constructor operator so that drones cannot be copied. \end{DoxyCompactList}\item 
+\Hypertarget{classDrone_aabedda6e60e30940dd4a3105319de276}\label{classDrone_aabedda6e60e30940dd4a3105319de276} 
+\mbox{\hyperlink{classDrone}{Drone}} \& {\bfseries operator=} (const \mbox{\hyperlink{classDrone}{Drone}} \&drone)=delete
+\begin{DoxyCompactList}\small\item\em Removing the assignment operator so that drones cannot be copied. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntity}{IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries IEntity} ()
+\begin{DoxyCompactList}\small\item\em Constructor that assigns a unique ID to the entity. \end{DoxyCompactList}\item 
+{\bfseries IEntity} (const Json\+Object \&details)
+\begin{DoxyCompactList}\small\item\em Constructor with Json\+Object details to define the entity. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor for \doxylink{classIEntity}{IEntity}. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntity_a92e8e134288718407362c0c3c7f399e3}{link\+Model}} (\mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Links this entity to a simulation model, giving it access to the model\textquotesingle{}s public variables and functions. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classIEntity_a73cb4fec8ca637f0d3d134e0e1010faf}{get\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the ID of the entity. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntity_a819829dd2d40749222e89cb0760ab31b}{get\+Position}} () const
+\begin{DoxyCompactList}\small\item\em Gets the position of the entity. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntity_a45106163e5555334aa81af0f3ab37fa2}{get\+Direction}} () const
+\begin{DoxyCompactList}\small\item\em Gets the direction of the entity. \end{DoxyCompactList}\item 
+virtual const Json\+Object \& \mbox{\hyperlink{classIEntity_a290929ac92b19c03db226fd3900122a6}{get\+Details}} () const
+\begin{DoxyCompactList}\small\item\em Gets the details of the entity. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classIEntity_a4d299d2bd31664a8f295be0cd28c2130}{get\+Color}} () const
+\begin{DoxyCompactList}\small\item\em Gets the color of the entity. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classIEntity_a78d0df9defef615fa1613c27ba91e924}{get\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the name of the entity. \end{DoxyCompactList}\item 
+virtual double \mbox{\hyperlink{classIEntity_abbbdd0243e31d9dbc7dfe8e74c97a0dc}{get\+Speed}} () const
+\begin{DoxyCompactList}\small\item\em Gets the speed of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntity_a881023cada67a8888c72eba12c95227d}{set\+Position}} (\mbox{\hyperlink{classVector3}{Vector3}} pos\+\_\+)
+\begin{DoxyCompactList}\small\item\em Sets the position of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntity_ac29b4a509e75ed2b5747558b2e7aaa2c}{set\+Direction}} (\mbox{\hyperlink{classVector3}{Vector3}} dir\+\_\+)
+\begin{DoxyCompactList}\small\item\em Set the direction of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntity_a939b84f7e2e63226e2bd0c86b648c4f6}{set\+Color}} (std\+::string col\+\_\+)
+\begin{DoxyCompactList}\small\item\em Sets the color of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntity_adaa208a5fa80c1aefdc05919448a4a99}{rotate}} (double angle)
+\begin{DoxyCompactList}\small\item\em Rotate the entity around y axis. \end{DoxyCompactList}\item 
+virtual double \mbox{\hyperlink{classIEntity_a8bcd2a069eff9b9d858ef39cfb0b7a15}{get\+Durability}} () const
+\begin{DoxyCompactList}\small\item\em Gets an enitity\textquotesingle{}s durability. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIPublisher}{IPublisher}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}{add\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_aaee23cf48474300305f4582674a17b08}{remove\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_a35c5ce3483af90d78f784935d2c05391}{notify\+Observers}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntityPublisher}{IEntity\+Publisher}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIEntityPublisher_ad7a63e232c014dc53d4ffb66af9104f0}{add\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityPublisher_ac18ef7847fda350b2c1e90ab1ea3fd45}{remove\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityPublisher_a7b5dc7297aa67dc10a3a409fce09ae9d}{notify\+IEntity\+Observers}} (const std\+::string \&message, \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}sender)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message and sender entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classDrone_a8cc003dc51e50db66baa369b4c74dd7c}\label{classDrone_a8cc003dc51e50db66baa369b4c74dd7c} 
+bool {\bfseries engaged} = false
+\item 
+\Hypertarget{classDrone_a02fb6c98d4b851aeb521fd6ccd754f54}\label{classDrone_a02fb6c98d4b851aeb521fd6ccd754f54} 
+bool {\bfseries lose\+Package} = false
+\item 
+\Hypertarget{classDrone_a389614c9e4a10b13ab91f2cff07f025a}\label{classDrone_a389614c9e4a10b13ab91f2cff07f025a} 
+bool {\bfseries conflict\+Ended} = false
+\item 
+\Hypertarget{classDrone_a277632488620db7c5437be1f5bd91bd7}\label{classDrone_a277632488620db7c5437be1f5bd91bd7} 
+bool {\bfseries available} = false
+\item 
+\Hypertarget{classDrone_afb1e148c20461389ce0bbab9bdc4df62}\label{classDrone_afb1e148c20461389ce0bbab9bdc4df62} 
+bool {\bfseries picked\+Up} = false
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classIEntity}{IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*} {\bfseries model} = nullptr
+\item 
+int {\bfseries id} = -\/1
+\item 
+Json\+Object {\bfseries details}
+\item 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries position}
+\item 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries direction}
+\item 
+std\+::string {\bfseries color}
+\item 
+std\+::string {\bfseries name}
+\item 
+double {\bfseries speed} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a drone in a physical system. Drones move using euler integration based on a specified velocity and direction. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classDrone_ab964a58e0bac4bbe991957df52718a32}\label{classDrone_ab964a58e0bac4bbe991957df52718a32} 
+\index{Drone@{Drone}!Drone@{Drone}}
+\index{Drone@{Drone}!Drone@{Drone}}
+\doxysubsubsection{\texorpdfstring{Drone()}{Drone()}}
+{\footnotesize\ttfamily Drone\+::\+Drone (\begin{DoxyParamCaption}\item[{const Json\+Object \&}]{obj }\end{DoxyParamCaption})}
+
+
+
+Drones are created with a name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em obj} & JSON object containing the drone\textquotesingle{}s information \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classDrone_aa151b14b7b3660c8e7e910b74c8d4f08}\label{classDrone_aa151b14b7b3660c8e7e910b74c8d4f08} 
+\index{Drone@{Drone}!update@{update}}
+\index{update@{update}!Drone@{Drone}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void Drone\+::update (\begin{DoxyParamCaption}\item[{double}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Updates the drone\textquotesingle{}s position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & Delta time \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classIEntity_a9aac6c7fa7d3d721f2ea69b116d39d5b}{IEntity}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/Drone.\+h\end{DoxyCompactItemize}

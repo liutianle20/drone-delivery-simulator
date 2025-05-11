@@ -1,0 +1,58 @@
+\doxysection{IEntity\+Observer Interface Reference}
+\hypertarget{classIEntityObserver}{}\label{classIEntityObserver}\index{IEntityObserver@{IEntityObserver}}
+
+
+Interface for observing entities with sender.  
+
+
+
+
+{\ttfamily \#include $<$IEntity\+Observer.\+h$>$}
+
+
+
+Inheritance diagram for IEntity\+Observer\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=172pt]{classIEntityObserver__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIEntityObserver_a037f3fb413a37629e6bde2f75be9db58}{notify\+With\+Sender}} (const std\+::string \&message, \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}sender) const =0
+\begin{DoxyCompactList}\small\item\em Receives notifications with a sender entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for observing entities with sender. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIEntityObserver_a037f3fb413a37629e6bde2f75be9db58}\label{classIEntityObserver_a037f3fb413a37629e6bde2f75be9db58} 
+\index{IEntityObserver@{IEntityObserver}!notifyWithSender@{notifyWithSender}}
+\index{notifyWithSender@{notifyWithSender}!IEntityObserver@{IEntityObserver}}
+\doxysubsubsection{\texorpdfstring{notifyWithSender()}{notifyWithSender()}}
+{\footnotesize\ttfamily virtual void IEntity\+Observer\+::notify\+With\+Sender (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message,  }\item[{\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Receives notifications with a sender entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The notification message \\
+\hline
+{\em sender} & The notifying entity \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classSkyReaper_a13eff8fd419b06f70fc3052ea97ea576}{Sky\+Reaper}}.
+
+
+
+The documentation for this interface was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IEntity\+Observer.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,52 @@
+\doxysection{routing\+::AStar Class Reference}
+\hypertarget{classrouting_1_1AStar}{}\label{classrouting_1_1AStar}\index{routing::AStar@{routing::AStar}}
+
+
+Inheritance diagram for routing\+::AStar\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{classrouting_1_1AStar__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for routing\+::AStar\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{classrouting_1_1AStar__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classrouting_1_1AStar_a4d8583f2333e2445316d9df0732604d6}\label{classrouting_1_1AStar_a4d8583f2333e2445316d9df0732604d6} 
+{\bfseries AStar} (std\+::function$<$ double(const \mbox{\hyperlink{classrouting_1_1GraphNode}{Graph\+Node}} \&, const \mbox{\hyperlink{classrouting_1_1GraphNode}{Graph\+Node}} \&)$>$ h=\mbox{[}$\,$\mbox{]}(const \mbox{\hyperlink{classrouting_1_1GraphNode}{Graph\+Node}} \&n1, const \mbox{\hyperlink{classrouting_1_1GraphNode}{Graph\+Node}} \&n2) \{ return n1.\+get\+Position().dist(n2.\+get\+Position());\})
+\item 
+std\+::optional$<$ std\+::vector$<$ int $>$ $>$ \mbox{\hyperlink{classrouting_1_1AStar_adc0fea7e7d4a32bf9a47fc81e43e4d86}{get\+Path}} (const \mbox{\hyperlink{classrouting_1_1Graph}{Graph}} \&, int, int) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classrouting_1_1AStar_a08eebcb3564ce0782b2e76560d6371e4}\label{classrouting_1_1AStar_a08eebcb3564ce0782b2e76560d6371e4} 
+std\+::function$<$ double(const \mbox{\hyperlink{classrouting_1_1GraphNode}{Graph\+Node}} \&, const \mbox{\hyperlink{classrouting_1_1GraphNode}{Graph\+Node}} \&)$>$ {\bfseries heuristic}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classrouting_1_1AStar_adc0fea7e7d4a32bf9a47fc81e43e4d86}\label{classrouting_1_1AStar_adc0fea7e7d4a32bf9a47fc81e43e4d86} 
+\index{routing::AStar@{routing::AStar}!getPath@{getPath}}
+\index{getPath@{getPath}!routing::AStar@{routing::AStar}}
+\doxysubsubsection{\texorpdfstring{getPath()}{getPath()}}
+{\footnotesize\ttfamily std\+::optional$<$ std\+::vector$<$ int $>$ $>$ routing\+::\+AStar\+::get\+Path (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classrouting_1_1Graph}{Graph}} \&}]{,  }\item[{int}]{,  }\item[{int}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classrouting_1_1RoutingStrategy}{routing\+::\+Routing\+Strategy}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/routing/strategy/AStar.\+h\end{DoxyCompactItemize}

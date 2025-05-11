@@ -1,0 +1,100 @@
+\doxysection{IEntity\+Publisher Interface Reference}
+\hypertarget{classIEntityPublisher}{}\label{classIEntityPublisher}\index{IEntityPublisher@{IEntityPublisher}}
+
+
+Interface for entities that can publish notifications to observers with their entity.  
+
+
+
+
+{\ttfamily \#include $<$IEntity\+Publisher.\+h$>$}
+
+
+
+Inheritance diagram for IEntity\+Publisher\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classIEntityPublisher__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIEntityPublisher_ad7a63e232c014dc53d4ffb66af9104f0}{add\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityPublisher_ac18ef7847fda350b2c1e90ab1ea3fd45}{remove\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityPublisher_a7b5dc7297aa67dc10a3a409fce09ae9d}{notify\+IEntity\+Observers}} (const std\+::string \&message, \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}sender)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message and sender entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for entities that can publish notifications to observers with their entity. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIEntityPublisher_ad7a63e232c014dc53d4ffb66af9104f0}\label{classIEntityPublisher_ad7a63e232c014dc53d4ffb66af9104f0} 
+\index{IEntityPublisher@{IEntityPublisher}!addIEntityObserver@{addIEntityObserver}}
+\index{addIEntityObserver@{addIEntityObserver}!IEntityPublisher@{IEntityPublisher}}
+\doxysubsubsection{\texorpdfstring{addIEntityObserver()}{addIEntityObserver()}}
+{\footnotesize\ttfamily virtual void IEntity\+Publisher\+::add\+IEntity\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Adds an observer to receive notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIEntityObserver}{IEntity\+Observer} to add. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classIEntityDecorator_ab810224e23cdadc5c6e6f840d38c45c9}{IEntity\+Decorator$<$ T $>$}}.
+
+\Hypertarget{classIEntityPublisher_a7b5dc7297aa67dc10a3a409fce09ae9d}\label{classIEntityPublisher_a7b5dc7297aa67dc10a3a409fce09ae9d} 
+\index{IEntityPublisher@{IEntityPublisher}!notifyIEntityObservers@{notifyIEntityObservers}}
+\index{notifyIEntityObservers@{notifyIEntityObservers}!IEntityPublisher@{IEntityPublisher}}
+\doxysubsubsection{\texorpdfstring{notifyIEntityObservers()}{notifyIEntityObservers()}}
+{\footnotesize\ttfamily virtual void IEntity\+Publisher\+::notify\+IEntity\+Observers (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message,  }\item[{\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Notifies all registered observers with a message and sender entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & The notification message. \\
+\hline
+{\em sender} & The \doxylink{classIEntity}{IEntity} that is the source of the notification. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classIEntityDecorator_a34747313c88aa46e2feb5a6ee0a92538}{IEntity\+Decorator$<$ T $>$}}.
+
+\Hypertarget{classIEntityPublisher_ac18ef7847fda350b2c1e90ab1ea3fd45}\label{classIEntityPublisher_ac18ef7847fda350b2c1e90ab1ea3fd45} 
+\index{IEntityPublisher@{IEntityPublisher}!removeIEntityObserver@{removeIEntityObserver}}
+\index{removeIEntityObserver@{removeIEntityObserver}!IEntityPublisher@{IEntityPublisher}}
+\doxysubsubsection{\texorpdfstring{removeIEntityObserver()}{removeIEntityObserver()}}
+{\footnotesize\ttfamily virtual void IEntity\+Publisher\+::remove\+IEntity\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Removes an observer so it no longer receives notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIEntityObserver}{IEntity\+Observer} to remove. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classIEntityDecorator_a1d1e2b4305cc23f71586e672e278c3f0}{IEntity\+Decorator$<$ T $>$}}.
+
+
+
+The documentation for this interface was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IEntity\+Publisher.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,75 @@
+\doxysection{Helicopter\+Factory Class Reference}
+\hypertarget{classHelicopterFactory}{}\label{classHelicopterFactory}\index{HelicopterFactory@{HelicopterFactory}}
+
+
+\doxylink{classHelicopter}{Helicopter} Factory to produce \doxylink{classHelicopter}{Helicopter} class.  
+
+
+
+
+{\ttfamily \#include $<$Helicopter\+Factory.\+h$>$}
+
+
+
+Inheritance diagram for Helicopter\+Factory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classHelicopterFactory__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Helicopter\+Factory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classHelicopterFactory__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classHelicopterFactory_ac00bcc2c2d190f5d7b199840b94588ee}\label{classHelicopterFactory_ac00bcc2c2d190f5d7b199840b94588ee} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Helicopter\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classHelicopterFactory}{Helicopter\+Factory} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classHelicopterFactory_adad08322a4d6514514c79085be3df3d0}{create\+Entity}} (const Json\+Object \&entity)
+\begin{DoxyCompactList}\small\item\em Creates entity using the given JSON object, if possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntityFactory}{IEntity\+Factory}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classIEntityFactory}{IEntity\+Factory} class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classHelicopter}{Helicopter} Factory to produce \doxylink{classHelicopter}{Helicopter} class. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classHelicopterFactory_adad08322a4d6514514c79085be3df3d0}\label{classHelicopterFactory_adad08322a4d6514514c79085be3df3d0} 
+\index{HelicopterFactory@{HelicopterFactory}!createEntity@{createEntity}}
+\index{createEntity@{createEntity}!HelicopterFactory@{HelicopterFactory}}
+\doxysubsubsection{\texorpdfstring{createEntity()}{createEntity()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} Helicopter\+Factory\+::create\+Entity (\begin{DoxyParamCaption}\item[{const Json\+Object \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates entity using the given JSON object, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & -\/ Json\+Object to be used to create the new entity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Entity that was created if it was created successfully, or a nullpointer if creation failed. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classIEntityFactory_a642b2b1c442e297e84c7690036d18884}{IEntity\+Factory}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/Helicopter\+Factory.\+h\end{DoxyCompactItemize}

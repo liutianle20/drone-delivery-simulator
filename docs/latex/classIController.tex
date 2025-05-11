@@ -1,0 +1,100 @@
+\doxysection{IController Class Reference}
+\hypertarget{classIController}{}\label{classIController}\index{IController@{IController}}
+
+
+class for \doxylink{classIController}{IController} used for transit service. Uses the Model View  
+
+
+
+
+{\ttfamily \#include $<$IController.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classIController_a30b618142be776fd779255998a540e08}\label{classIController_a30b618142be776fd779255998a540e08} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IController} ()
+\begin{DoxyCompactList}\small\item\em A destructor for \doxylink{classIController}{IController}. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIController_a50b76e24d3dd5616cee6ff94c246d835}{add\+Entity}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)=0
+\begin{DoxyCompactList}\small\item\em Add the entity to the program. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIController_a52c38a26b3717de71ec88f10d9e77ba1}{update\+Entity}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)=0
+\begin{DoxyCompactList}\small\item\em To update the entity information and add it to the program. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIController_ab93189adef8cf4cdbac1eed7b844d45f}{remove\+Entity}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)=0
+\begin{DoxyCompactList}\small\item\em To remove the entity from the program. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIController_aae36834250465844e51628603805e25b}{send\+Event\+To\+View}} (const std\+::string \&event, const Json\+Object \&details)=0
+\begin{DoxyCompactList}\small\item\em To allow message to be passed back to the view. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+class for \doxylink{classIController}{IController} used for transit service. Uses the Model View 
+
+Abstract controller class used in the Transit Service. Uses the Model View Controller Pattern 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIController_a50b76e24d3dd5616cee6ff94c246d835}\label{classIController_a50b76e24d3dd5616cee6ff94c246d835} 
+\index{IController@{IController}!addEntity@{addEntity}}
+\index{addEntity@{addEntity}!IController@{IController}}
+\doxysubsubsection{\texorpdfstring{addEntity()}{addEntity()}}
+{\footnotesize\ttfamily virtual void IController\+::add\+Entity (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Add the entity to the program. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & Type \doxylink{classIEntity}{IEntity} contain entity object \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classIController_ab93189adef8cf4cdbac1eed7b844d45f}\label{classIController_ab93189adef8cf4cdbac1eed7b844d45f} 
+\index{IController@{IController}!removeEntity@{removeEntity}}
+\index{removeEntity@{removeEntity}!IController@{IController}}
+\doxysubsubsection{\texorpdfstring{removeEntity()}{removeEntity()}}
+{\footnotesize\ttfamily virtual void IController\+::remove\+Entity (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+To remove the entity from the program. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Type int contain the ID of the entity object \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classIController_aae36834250465844e51628603805e25b}\label{classIController_aae36834250465844e51628603805e25b} 
+\index{IController@{IController}!sendEventToView@{sendEventToView}}
+\index{sendEventToView@{sendEventToView}!IController@{IController}}
+\doxysubsubsection{\texorpdfstring{sendEventToView()}{sendEventToView()}}
+{\footnotesize\ttfamily virtual void IController\+::send\+Event\+To\+View (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{event,  }\item[{const Json\+Object \&}]{details }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+To allow message to be passed back to the view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Type string contain name of the event \\
+\hline
+{\em detail} & Type Json\+Object contain the details of the event \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classIController_a52c38a26b3717de71ec88f10d9e77ba1}\label{classIController_a52c38a26b3717de71ec88f10d9e77ba1} 
+\index{IController@{IController}!updateEntity@{updateEntity}}
+\index{updateEntity@{updateEntity}!IController@{IController}}
+\doxysubsubsection{\texorpdfstring{updateEntity()}{updateEntity()}}
+{\footnotesize\ttfamily virtual void IController\+::update\+Entity (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+To update the entity information and add it to the program. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & Type \doxylink{classIEntity}{IEntity} contain entity object \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/IController.\+h\end{DoxyCompactItemize}

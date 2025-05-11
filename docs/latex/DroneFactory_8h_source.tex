@@ -1,0 +1,24 @@
+\doxysection{Drone\+Factory.\+h}
+\hypertarget{DroneFactory_8h_source}{}\label{DroneFactory_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/DroneFactory.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/DroneFactory.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DRONE\_FACTORY\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DRONE\_FACTORY\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Drone.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}DroneColorDecorator.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}DroneDamageDecorator.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}IEntityFactory.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDroneFactory}{DroneFactory}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntityFactory}{IEntityFactory}}\ \{}
+\DoxyCodeLine{00015\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classDroneFactory_a757949d7b86a82ad884e3c281e16cbd5}{\string~DroneFactory}}()\ \{\}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00027\ \ \ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classDroneFactory_aaedf2d21e7464869503dea076fd5ec59}{createEntity}}(\textcolor{keyword}{const}\ JsonObject\&\ entity);}
+\DoxyCodeLine{00028\ \};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

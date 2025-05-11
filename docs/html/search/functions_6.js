@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['getcolor_0',['getcolor',['../classIEntityDecorator.html#a7b584374aedda9ae2e0a2ff7fbe36e20',1,'IEntityDecorator::getColor()'],['../classDroneColorDecorator.html#ac97352c8a3b328ab326b537b45be9a2a',1,'DroneColorDecorator::getColor()'],['../classIEntity.html#a4d299d2bd31664a8f295be0cd28c2130',1,'IEntity::getColor()']]],
+  ['getcrackchance_1',['getCrackChance',['../classPackageEncryptionDecorator.html#a2b4a185f4d2eed6e7494410d7445fecd',1,'PackageEncryptionDecorator']]],
+  ['getdestination_2',['getdestination',['../classPackageDecorator.html#ad5138ece21385b8ab3cbd6a57cc56766',1,'PackageDecorator::getDestination()'],['../classPackage.html#a8740ab6562671139bdbf140e48fcaaca',1,'Package::getDestination()']]],
+  ['getdetails_3',['getdetails',['../classIEntityDecorator.html#ab1c07cf430c2c86fe85117328965cff6',1,'IEntityDecorator::getDetails()'],['../classIEntity.html#a290929ac92b19c03db226fd3900122a6',1,'IEntity::getDetails()']]],
+  ['getdirection_4',['getdirection',['../classIEntityDecorator.html#a43ef1b5777b112021f570269da3bdfc9',1,'IEntityDecorator::getDirection()'],['../classIEntity.html#a45106163e5555334aa81af0f3ab37fa2',1,'IEntity::getDirection()']]],
+  ['getdurability_5',['getdurability',['../classDroneDamageDecorator.html#a064fad7b68a4034b03e54fbc41bb1747',1,'DroneDamageDecorator::getDurability()'],['../classIEntity.html#a8bcd2a069eff9b9d858ef39cfb0b7a15',1,'IEntity::getDurability()']]],
+  ['getencryptionname_6',['getEncryptionName',['../classPackageEncryptionDecorator.html#a51fea9ad210198e569bd6d4d38b55788',1,'PackageEncryptionDecorator']]],
+  ['getexpedited_7',['getExpedited',['../classShippingQueue.html#a0e50959de3a48015575f71b0931b4707',1,'ShippingQueue']]],
+  ['getgraph_8',['getGraph',['../classSimulationModel.html#ad9e9f82faf9f69b103fc757c570922fe',1,'SimulationModel']]],
+  ['getid_9',['getid',['../classIEntityDecorator.html#aaf520f157b35ea9cb7a4befa4942e0aa',1,'IEntityDecorator::getId()'],['../classIEntity.html#a73cb4fec8ca637f0d3d134e0e1010faf',1,'IEntity::getId()']]],
+  ['getinstance_10',['getinstance',['../classDataCollection.html#aa1aa38334f0736965d008f3f0ab69cef',1,'DataCollection::GetInstance()'],['../classWeatherControl.html#ab6028252bb3edc5ac75780367d0867a4',1,'WeatherControl::getInstance()']]],
+  ['getlevel_11',['getlevel',['../classExpedited.html#aded13f160ce5e9683a8f3974fdceddab',1,'Expedited::getLevel()'],['../classNoRush.html#aa4bbaa78f2259ae0162fdbb8b9bd9502',1,'NoRush::getLevel()'],['../classPriorityShipping.html#a96695d4d478a42a4880b7e8c6e381fe6',1,'PriorityShipping::getLevel()'],['../classStandard.html#a86aaeac358eac32ae6c536a84fd532ce',1,'Standard::getLevel()']]],
+  ['getname_12',['getname',['../classIEntityDecorator.html#aaff427866c3e487ea7cb089a4cff9ea9',1,'IEntityDecorator::getName()'],['../classIEntity.html#a78d0df9defef615fa1613c27ba91e924',1,'IEntity::getName()']]],
+  ['getnextdelivery_13',['getnextdelivery',['../classDroneDecorator.html#a0310bbf38790834d065182d75d4a3040',1,'DroneDecorator::getNextDelivery()'],['../classDrone.html#a53c9573a8f3354d9d632be3a04441b38',1,'Drone::getNextDelivery()'],['../classShippingQueue.html#a6284c44bdcf2992e59d78d8576cc14a0',1,'ShippingQueue::getNextDelivery()']]],
+  ['getnorush_14',['getNoRush',['../classShippingQueue.html#ada3152f40727347de09d2047e2d2074d',1,'ShippingQueue']]],
+  ['getowner_15',['getowner',['../classPackageDecorator.html#a0c8837169c85c6bcf6bb324fe611dae8',1,'PackageDecorator::getOwner()'],['../classPackage.html#a2d81b856211c13845e22da7f83dfdd6b',1,'Package::getOwner()']]],
+  ['getpackage_16',['getpackage',['../classDroneDecorator.html#a241bfb7e9d015852f1a3a40a076d8426',1,'DroneDecorator::getPackage()'],['../classDrone.html#a0719963da968865c0025ab2dd01edd44',1,'Drone::getPackage()']]],
+  ['getposition_17',['getposition',['../classIEntityDecorator.html#a902d6ade6cc1b209fc1302c55b927e0d',1,'IEntityDecorator::getPosition()'],['../classIEntity.html#a819829dd2d40749222e89cb0760ab31b',1,'IEntity::getPosition()']]],
+  ['getpriority_18',['getPriority',['../classPackage.html#a3684c7d557ec728efcbd22da45849c59',1,'Package']]],
+  ['getspeed_19',['getspeed',['../classDroneDamageDecorator.html#a00754f7af0a7ab8ab611b5ccba4b5598',1,'DroneDamageDecorator::getSpeed()'],['../classIEntityDecorator.html#aae8d7ba8c75dbba2d247f015e89fdcd5',1,'IEntityDecorator::getSpeed()'],['../classIEntity.html#abbbdd0243e31d9dbc7dfe8e74c97a0dc',1,'IEntity::getSpeed()']]],
+  ['getstandard_20',['getStandard',['../classShippingQueue.html#aca41545d9ebe7cda2e5fc3a35436ed77',1,'ShippingQueue']]],
+  ['getstrategyname_21',['getstrategyname',['../classPackageDecorator.html#abb7695fb51266222ec737058b36219de',1,'PackageDecorator::getStrategyName()'],['../classPackageEncryptionDecorator.html#ae8247a6e206528a509cab21856907b85',1,'PackageEncryptionDecorator::getStrategyName()'],['../classPackage.html#acb1653f5be3138deaec2d436212e0965',1,'Package::getStrategyName()']]],
+  ['getvalue_22',['getvalue',['../classJsonValue.html#a571b1a9da9eb9602f3cbbead698a879d',1,'JsonValue::getValue()'],['../classJsonValue.html#a5a5b841a43d3d0de9420e768802f8c5d',1,'JsonValue::getValue() const']]],
+  ['getwindvector_23',['getWindVector',['../classWeatherControl.html#aba0830a3705112a5f8efb69c3f417c27',1,'WeatherControl']]],
+  ['getwrapped_24',['getWrapped',['../classPackageEncryptionDecorator.html#a572fbe36935f343376561bb187799d40',1,'PackageEncryptionDecorator']]]
+];

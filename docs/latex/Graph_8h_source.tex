@@ -1,0 +1,42 @@
+\doxysection{Graph.\+h}
+\hypertarget{Graph_8h_source}{}\label{Graph_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/routing/Graph.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/routing/Graph.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GRAPH\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GRAPH\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}RoutingStrategy.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}vector3.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }routing\ \{}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\ \{}
+\DoxyCodeLine{00013\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ position;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00018\ \ \ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}(\textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\&);}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{int}\ getID()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ id;\ \}}
+\DoxyCodeLine{00020\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ getPosition()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ position;\ \}}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classrouting_1_1Graph}{Graph}}\ \{}
+\DoxyCodeLine{00024\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ std::vector<std::vector<int>>\ adjacencyList;}
+\DoxyCodeLine{00026\ \ \ std::vector<GraphNode>\ nodes;}
+\DoxyCodeLine{00027\ \ \ \mbox{\hyperlink{classrouting_1_1Graph}{Graph}}()\ \{\}}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{void}\ addNode(\textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\&);}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{void}\ addEdge(\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int});}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{int}\ nearestNode(\textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\&)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00031\ \ \ std::optional<std::vector<Vector3>>\ getPath(\textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\&,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1RoutingStrategy}{RoutingStrategy}}\&)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00033\ \};}
+\DoxyCodeLine{00034\ \}\ \ \textcolor{comment}{//\ namespace\ routing}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GRAPH\_H\_}}
+
+\end{DoxyCode}

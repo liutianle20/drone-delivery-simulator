@@ -1,0 +1,24 @@
+\doxysection{IPublisher.\+h}
+\hypertarget{IPublisher_8h_source}{}\label{IPublisher_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IPublisher.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IPublisher.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IPUBLISHER\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IPUBLISHER\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}IObserver.h"{}}}
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIPublisher}{IPublisher}}\ \{}
+\DoxyCodeLine{00013\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}{addObserver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIObserver}{IObserver}}*\ o);}
+\DoxyCodeLine{00023\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIPublisher_aaee23cf48474300305f4582674a17b08}{removeObserver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIObserver}{IObserver}}*\ o);}
+\DoxyCodeLine{00028\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIPublisher_a35c5ce3483af90d78f784935d2c05391}{notifyObservers}}(\textcolor{keyword}{const}\ std::string\&\ message);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ std::set<const\ IObserver*>\ observers;}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ IPUBLISHER\_H\_}}
+
+\end{DoxyCode}

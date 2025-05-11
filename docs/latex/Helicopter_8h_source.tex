@@ -1,0 +1,28 @@
+\doxysection{Helicopter.\+h}
+\hypertarget{Helicopter_8h_source}{}\label{Helicopter_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/Helicopter.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/Helicopter.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ Helicopter\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ Helicopter\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}IEntity.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}IStrategy.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classHelicopter}{Helicopter}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntity}{IEntity}}\ \{}
+\DoxyCodeLine{00008\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \mbox{\hyperlink{classHelicopter_af3d573458584408097fcd40587206ff8}{Helicopter}}(\textcolor{keyword}{const}\ JsonObject\&\ obj);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{classHelicopter}{\string~Helicopter}}();}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHelicopter_a0710165b615397a64ddd73a41b52f21a}{update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00020\ \ \ \mbox{\hyperlink{classIStrategy}{IStrategy}}*\ movement\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{double}\ distanceTraveled\ =\ 0;}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ mileCounter\ =\ 0;}
+\DoxyCodeLine{00023\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ lastPosition;}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

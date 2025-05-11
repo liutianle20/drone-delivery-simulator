@@ -30,7 +30,7 @@
 *.app
 
 build
-docs/html
-docs/latex
+# docs/html Doxygen documentation is included
+# docs/latex
 
 .vscode

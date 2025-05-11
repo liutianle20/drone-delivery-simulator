@@ -1,0 +1,30 @@
+\doxysection{AStar.\+h}
+\hypertarget{AStar_8h_source}{}\label{AStar_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/routing/strategy/AStar.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/routing/strategy/AStar.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ASTAR\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ASTAR\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Graph.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}RoutingStrategy.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }routing\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classrouting_1_1AStar}{AStar}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classrouting_1_1RoutingStrategy}{RoutingStrategy}}\ \{}
+\DoxyCodeLine{00011\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00012\ \ \ std::function<double(\textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\&)>\ heuristic;}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{classrouting_1_1AStar}{AStar}}(std::function<\textcolor{keywordtype}{double}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\&,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\&)>\ h\ =}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ [](\textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\&\ n1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1GraphNode}{GraphNode}}\&\ n2)\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ n1.getPosition().dist(n2.getPosition());}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \})}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ :\ heuristic(h)\ \{\}}
+\DoxyCodeLine{00020\ \ \ std::optional<std::vector<int>>\ getPath(\textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1Graph}{Graph}}\&,\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ \}\ \ \textcolor{comment}{//\ namespace\ routing}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ ASTAR\_H\_}}
+
+\end{DoxyCode}

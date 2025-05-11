@@ -1,0 +1,183 @@
+\doxysection{Data\+Collection Class Reference}
+\hypertarget{classDataCollection}{}\label{classDataCollection}\index{DataCollection@{DataCollection}}
+
+
+Collects data for a run of the simulation.  
+
+
+
+
+{\ttfamily \#include $<$Data\+Collection.\+h$>$}
+
+
+
+Inheritance diagram for Data\+Collection\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=169pt]{classDataCollection__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Data\+Collection\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=169pt]{classDataCollection__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classDataCollection_ab51334bac2a9cadc5d0c02142fa752a9}\label{classDataCollection_ab51334bac2a9cadc5d0c02142fa752a9} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Data\+Collection} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classDataCollection}{Data\+Collection}. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_ad827a7c32193b2852a54ba72036865fb}\label{classDataCollection_ad827a7c32193b2852a54ba72036865fb} 
+{\bfseries Data\+Collection} (\mbox{\hyperlink{classDataCollection}{Data\+Collection}} \&other)=delete
+\begin{DoxyCompactList}\small\item\em Deleted copy-\/constructor because \doxylink{classDataCollection}{Data\+Collection} is a singleton. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_aff579f0550681a8ad0c652f999cb3325}\label{classDataCollection_aff579f0550681a8ad0c652f999cb3325} 
+void {\bfseries operator=} (const \mbox{\hyperlink{classDataCollection}{Data\+Collection}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Deleted assignment operator because \doxylink{classDataCollection}{Data\+Collection} is a singleton. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDataCollection_ac096229c447977ffaf12cc17168b499a}{Add\+Entity}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)
+\begin{DoxyCompactList}\small\item\em Adds an entity to the positions map. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDataCollection_a66ee3364662aca7a40332eaebf08687d}{Update\+Distance}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)
+\begin{DoxyCompactList}\small\item\em Updates the cumulative distance traveled by an entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDataCollection_acd43fea670b0c328bc359af456530375}{Update\+Delivery\+Attempt}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)
+\begin{DoxyCompactList}\small\item\em Updated the packages pciked up counter for an entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDataCollection_a8210b571d8b6d34a8eb1a9ca0337823d}{Update\+Delivery\+Completion}} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)
+\begin{DoxyCompactList}\small\item\em Updates the package delivery counter for an entity. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_a0c9a17339036c34b3abe336e6062067d}\label{classDataCollection_a0c9a17339036c34b3abe336e6062067d} 
+void {\bfseries Sky\+Reaper\+Package\+Cracked} ()
+\begin{DoxyCompactList}\small\item\em Increments \doxylink{classSkyReaper}{Sky\+Reaper} package cracked count. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_a78e9db2d045cf24789116661ca797f95}\label{classDataCollection_a78e9db2d045cf24789116661ca797f95} 
+void {\bfseries Sky\+Reaper\+Package\+Escaped} ()
+\begin{DoxyCompactList}\small\item\em Increments \doxylink{classSkyReaper}{Sky\+Reaper} package escaped count. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_a304e45f96329a8e8b75311cec088ff36}\label{classDataCollection_a304e45f96329a8e8b75311cec088ff36} 
+void {\bfseries Write\+Summary\+Row} (const \mbox{\hyperlink{classIEntity}{IEntity}} \&entity)
+\begin{DoxyCompactList}\small\item\em When an entity is removed, it writes its final summary stats to the sheet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDataCollection_ad46f3a06defd1e9d7ec06ff4c3c52aa0}{Download\+CSV}} (const std\+::string \&path)
+\begin{DoxyCompactList}\small\item\em Copies simulation log to a CSV file. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_ad6b7f5ca4179cb906c728764beba3a22}\label{classDataCollection_ad6b7f5ca4179cb906c728764beba3a22} 
+void {\bfseries Shutdown} ()
+\begin{DoxyCompactList}\small\item\em Stops data collection and closes csv files. Deletes the simulation log. \end{DoxyCompactList}\item 
+\Hypertarget{classDataCollection_a303890043012e923541c3718e9a0e1b3}\label{classDataCollection_a303890043012e923541c3718e9a0e1b3} 
+void {\bfseries Increment\+Update\+Count} ()
+\begin{DoxyCompactList}\small\item\em Increments update counter. CSV file is updated every 100 \textquotesingle{}ticks\textquotesingle{}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIPublisher}{IPublisher}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}{add\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_aaee23cf48474300305f4582674a17b08}{remove\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_a35c5ce3483af90d78f784935d2c05391}{notify\+Observers}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classDataCollection}{Data\+Collection}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classDataCollection_aa1aa38334f0736965d008f3f0ab69cef}{Get\+Instance}} ()
+\begin{DoxyCompactList}\small\item\em Returns the single \doxylink{classDataCollection}{Data\+Collection} instance. Creates the instance if it does not yet exist. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Collects data for a run of the simulation. 
+
+\doxylink{classDataCollection}{Data\+Collection} is implemented as a singleton, meaning there is only one instance of this class available to the simulation. Data that is collected can be downloaded to stats.\+csv by clicking the "{}\+Download CSV"{} button on the front end. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classDataCollection_ac096229c447977ffaf12cc17168b499a}\label{classDataCollection_ac096229c447977ffaf12cc17168b499a} 
+\index{DataCollection@{DataCollection}!AddEntity@{AddEntity}}
+\index{AddEntity@{AddEntity}!DataCollection@{DataCollection}}
+\doxysubsubsection{\texorpdfstring{AddEntity()}{AddEntity()}}
+{\footnotesize\ttfamily void Data\+Collection\+::\+Add\+Entity (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})}
+
+
+
+Adds an entity to the positions map. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{classIEntity}{IEntity}} & Entity to track. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classDataCollection_ad46f3a06defd1e9d7ec06ff4c3c52aa0}\label{classDataCollection_ad46f3a06defd1e9d7ec06ff4c3c52aa0} 
+\index{DataCollection@{DataCollection}!DownloadCSV@{DownloadCSV}}
+\index{DownloadCSV@{DownloadCSV}!DataCollection@{DataCollection}}
+\doxysubsubsection{\texorpdfstring{DownloadCSV()}{DownloadCSV()}}
+{\footnotesize\ttfamily void Data\+Collection\+::\+Download\+CSV (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{path }\end{DoxyParamCaption})}
+
+
+
+Copies simulation log to a CSV file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Path to where the CSV should be saved. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classDataCollection_aa1aa38334f0736965d008f3f0ab69cef}\label{classDataCollection_aa1aa38334f0736965d008f3f0ab69cef} 
+\index{DataCollection@{DataCollection}!GetInstance@{GetInstance}}
+\index{GetInstance@{GetInstance}!DataCollection@{DataCollection}}
+\doxysubsubsection{\texorpdfstring{GetInstance()}{GetInstance()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classDataCollection}{Data\+Collection}} \texorpdfstring{$\ast$}{*} Data\+Collection\+::\+Get\+Instance (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Returns the single \doxylink{classDataCollection}{Data\+Collection} instance. Creates the instance if it does not yet exist. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{classDataCollection}{Data\+Collection} instance 
+\end{DoxyReturn}
+\Hypertarget{classDataCollection_acd43fea670b0c328bc359af456530375}\label{classDataCollection_acd43fea670b0c328bc359af456530375} 
+\index{DataCollection@{DataCollection}!UpdateDeliveryAttempt@{UpdateDeliveryAttempt}}
+\index{UpdateDeliveryAttempt@{UpdateDeliveryAttempt}!DataCollection@{DataCollection}}
+\doxysubsubsection{\texorpdfstring{UpdateDeliveryAttempt()}{UpdateDeliveryAttempt()}}
+{\footnotesize\ttfamily void Data\+Collection\+::\+Update\+Delivery\+Attempt (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})}
+
+
+
+Updated the packages pciked up counter for an entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{classIEntity}{IEntity}} & Entity who has picked up a package to attempt a delivery. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classDataCollection_a8210b571d8b6d34a8eb1a9ca0337823d}\label{classDataCollection_a8210b571d8b6d34a8eb1a9ca0337823d} 
+\index{DataCollection@{DataCollection}!UpdateDeliveryCompletion@{UpdateDeliveryCompletion}}
+\index{UpdateDeliveryCompletion@{UpdateDeliveryCompletion}!DataCollection@{DataCollection}}
+\doxysubsubsection{\texorpdfstring{UpdateDeliveryCompletion()}{UpdateDeliveryCompletion()}}
+{\footnotesize\ttfamily void Data\+Collection\+::\+Update\+Delivery\+Completion (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})}
+
+
+
+Updates the package delivery counter for an entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{classIEntity}{IEntity}} & Entity who delivered a package. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classDataCollection_a66ee3364662aca7a40332eaebf08687d}\label{classDataCollection_a66ee3364662aca7a40332eaebf08687d} 
+\index{DataCollection@{DataCollection}!UpdateDistance@{UpdateDistance}}
+\index{UpdateDistance@{UpdateDistance}!DataCollection@{DataCollection}}
+\doxysubsubsection{\texorpdfstring{UpdateDistance()}{UpdateDistance()}}
+{\footnotesize\ttfamily void Data\+Collection\+::\+Update\+Distance (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntity}{IEntity}} \&}]{entity }\end{DoxyParamCaption})}
+
+
+
+Updates the cumulative distance traveled by an entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{classIEntity}{IEntity}} & Entity whose distance is to be updated. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/datacollection/Data\+Collection.\+h\end{DoxyCompactItemize}

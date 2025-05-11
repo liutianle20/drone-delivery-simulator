@@ -1,0 +1,34 @@
+\doxysection{Shipping\+Queue.\+h}
+\hypertarget{ShippingQueue_8h_source}{}\label{ShippingQueue_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/ShippingQueue.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/ShippingQueue.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SHIIPPINGQUEUE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SHIIPPINGQUEUE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Package.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}PriorityShipping.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}observer/IPublisher.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}util/json.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classShippingQueue}{ShippingQueue}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIPublisher}{IPublisher}}\ \{}
+\DoxyCodeLine{00019\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \mbox{\hyperlink{classShippingQueue_affd628ee21f8de41143e25d730949a1a}{ShippingQueue}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classShippingQueue_ac9838899d4e3bf742af189f5eb9390fc}{changePriority}}(\mbox{\hyperlink{classPackage}{Package}}*\ package,\ \mbox{\hyperlink{classPriorityShipping}{PriorityShipping}}*\ newPriority);}
+\DoxyCodeLine{00035\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classShippingQueue_a5d70bd0927d2d1359c25853fb7cb3cda}{addPackage}}(\mbox{\hyperlink{classPackage}{Package}}*\ package);}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classShippingQueue_a7fb8bbe98eb52fd68368fa0ab3e828d5}{removePackage}}(\mbox{\hyperlink{classPackage}{Package}}*\ package);}
+\DoxyCodeLine{00045\ \ \ \mbox{\hyperlink{classPackage}{Package}}*\ \mbox{\hyperlink{classShippingQueue_a6284c44bdcf2992e59d78d8576cc14a0}{getNextDelivery}}();}
+\DoxyCodeLine{00050\ \ \ JsonArray\ \mbox{\hyperlink{classShippingQueue_ada3152f40727347de09d2047e2d2074d}{getNoRush}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00055\ \ \ JsonArray\ \mbox{\hyperlink{classShippingQueue_aca41545d9ebe7cda2e5fc3a35436ed77}{getStandard}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00060\ \ \ JsonArray\ \mbox{\hyperlink{classShippingQueue_a0e50959de3a48015575f71b0931b4707}{getExpedited}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00063\ \ \ std::vector<Package*>\ noRush;}
+\DoxyCodeLine{00064\ \ \ std::vector<Package*>\ standard;}
+\DoxyCodeLine{00065\ \ \ std::vector<Package*>\ expedited;}
+\DoxyCodeLine{00066\ \};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

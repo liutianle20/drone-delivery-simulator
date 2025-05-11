@@ -1,0 +1,39 @@
+\doxysection{Drone\+Damage\+Decorator.\+h}
+\hypertarget{DroneDamageDecorator_8h_source}{}\label{DroneDamageDecorator_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/DroneDamageDecorator.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/DroneDamageDecorator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DRONE\_DAMAGE\_DECORATOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DRONE\_DAMAGE\_DECORATOR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Drone.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}DroneDecorator.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ UPDATE\_INTERVAL\ 1}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ For\ every\ unit\ of\ wind,\ how\ many\ units\ of\ damage}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ should\ be\ dealt\ every\ update}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ DAMAGE\_MULTIPLIER\ 0.05}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDroneDamageDecorator}{DroneDamageDecorator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classDroneDecorator}{DroneDecorator}}\ \{}
+\DoxyCodeLine{00022\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{double}\ timeSinceUpdate\ =\ 0;}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{double}\ durability\ =\ 100;}
+\DoxyCodeLine{00025\ \ \ \mbox{\hyperlink{classSimulationModel}{SimulationModel}}*\ removeModel\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{classDroneDamageDecorator_a63c04cabd6397381f7c7dc087ff9593e}{DroneDamageDecorator}}(\mbox{\hyperlink{classDrone}{Drone}}*\ d);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneDamageDecorator_ab3461952e562f0b9ed2ef6a50f57fc22}{update}}(\textcolor{keywordtype}{double}\ dt)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classDroneDamageDecorator_a00754f7af0a7ab8ab611b5ccba4b5598}{getSpeed}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classDroneDamageDecorator_a064fad7b68a4034b03e54fbc41bb1747}{getDurability}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ durability;\ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{void}\ linkModel(\mbox{\hyperlink{classSimulationModel}{SimulationModel}}*\ model)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00053\ \ \ \ \ removeModel\ =\ model;}
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{classIEntityDecorator_a36850c22de2e68cf6eb3efce6c53ec58}{DroneDecorator::linkModel}}(model);}
+\DoxyCodeLine{00055\ \ \ \};}
+\DoxyCodeLine{00056\ \};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,17 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,80,44,105"/>
+<area shape="rect" id="Node000001" href="$classIEntityDecorator.html" title=" " alt="" coords="100,55,297,80"/>
+<area shape="poly" id="edge35_Node000000_Node000001" title=" " alt="" coords="57,85,111,77,112,83,58,91"/>
+<area shape="rect" id="Node000005" href="$classIEntityDecorator.html" title=" " alt="" coords="92,104,305,129"/>
+<area shape="poly" id="edge39_Node000000_Node000005" title=" " alt="" coords="58,94,107,101,106,107,57,100"/>
+<area shape="rect" id="Node000002" href="$classDroneDecorator.html" title="Base decorator for extending Drone functionality." alt="" coords="361,55,487,80"/>
+<area shape="poly" id="edge36_Node000001_Node000002" title=" " alt="" coords="311,65,361,65,361,70,311,70"/>
+<area shape="rect" id="Node000003" href="$classDroneColorDecorator.html" title="Adds visual color state to a Drone for visual purposes." alt="" coords="569,5,727,31"/>
+<area shape="poly" id="edge37_Node000002_Node000003" title=" " alt="" coords="495,49,589,28,590,33,496,54"/>
+<area shape="rect" id="Node000004" href="$classDroneDamageDecorator.html" title="Emulates damage to a drone from the wind." alt="" coords="558,55,738,80"/>
+<area shape="poly" id="edge38_Node000002_Node000004" title=" " alt="" coords="501,65,558,65,558,70,501,70"/>
+<area shape="rect" id="Node000006" href="$classPackageDecorator.html" title="Base decorator for packages, enabling additional functionality without modifying the original Package..." alt="" coords="353,104,495,129"/>
+<area shape="poly" id="edge40_Node000005_Node000006" title=" " alt="" coords="319,114,353,114,353,119,319,119"/>
+<area shape="rect" id="Node000007" href="$classPackageEncryptionDecorator.html" title="Decorator that adds encryption metadata to a Package." alt="" coords="543,104,753,129"/>
+<area shape="poly" id="edge41_Node000006_Node000007" title=" " alt="" coords="508,114,543,114,543,119,508,119"/>
+</map>

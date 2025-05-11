@@ -1,0 +1,74 @@
+\doxysection{Data\+Collection.\+h}
+\hypertarget{DataCollection_8h_source}{}\label{DataCollection_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/datacollection/DataCollection.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/datacollection/DataCollection.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DATA\_COLLECTION\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DATA\_COLLECTION\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}../entity/IEntity.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}../math/vector3.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDataCollection}{DataCollection}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIPublisher}{IPublisher}}\ \{}
+\DoxyCodeLine{00022\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \mbox{\hyperlink{classDataCollection_ab51334bac2a9cadc5d0c02142fa752a9}{\string~DataCollection}}();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{classDataCollection_ad827a7c32193b2852a54ba72036865fb}{DataCollection}}(\mbox{\hyperlink{classDataCollection}{DataCollection}}\&\ other)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00036\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_aff579f0550681a8ad0c652f999cb3325}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classDataCollection}{DataCollection}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00043\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classDataCollection}{DataCollection}}*\ \mbox{\hyperlink{classDataCollection_aa1aa38334f0736965d008f3f0ab69cef}{GetInstance}}();}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00049\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_ac096229c447977ffaf12cc17168b499a}{AddEntity}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00055\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_a66ee3364662aca7a40332eaebf08687d}{UpdateDistance}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00061\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_acd43fea670b0c328bc359af456530375}{UpdateDeliveryAttempt}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00067\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_a8210b571d8b6d34a8eb1a9ca0337823d}{UpdateDeliveryCompletion}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_a0c9a17339036c34b3abe336e6062067d}{SkyReaperPackageCracked}}()\ \{\ skyReaperPackageCracked++;\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_a78e9db2d045cf24789116661ca797f95}{SkyReaperPackageEscaped}}()\ \{\ skyReaperPackageEscaped++;\ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00083\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_a304e45f96329a8e8b75311cec088ff36}{WriteSummaryRow}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity);}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00089\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_ad46f3a06defd1e9d7ec06ff4c3c52aa0}{DownloadCSV}}(\textcolor{keyword}{const}\ std::string\&\ path);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00095\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_ad6b7f5ca4179cb906c728764beba3a22}{Shutdown}}();}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00100\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDataCollection_a303890043012e923541c3718e9a0e1b3}{IncrementUpdateCount}}()\ \{\ updateCount++;\ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00106\ \ \ \mbox{\hyperlink{classDataCollection}{DataCollection}}();}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00111\ \ \ \textcolor{keywordtype}{void}\ DownloadSummaryStats();}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00117\ \ \ \textcolor{keywordtype}{int}\ OpenCSV(\textcolor{keyword}{const}\ std::string\&\ path);}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00123\ \ \ \textcolor{keywordtype}{int}\ OpenSummaryStats(\textcolor{keyword}{const}\ std::string\&\ path);}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00130\ \ \ \textcolor{keywordtype}{void}\ UpdateCSV(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntity}{IEntity}}\&\ entity);}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classDataCollection}{DataCollection}}*\ dataCollection\_;}
+\DoxyCodeLine{00133\ \ \ \textcolor{keywordtype}{int}\ updateCount;}
+\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{int}\ skyReaperPackageCracked;}
+\DoxyCodeLine{00135\ \ \ \textcolor{keywordtype}{int}\ skyReaperPackageEscaped;}
+\DoxyCodeLine{00136\ \ \ std::ofstream\ csvFile;}
+\DoxyCodeLine{00137\ \ \ std::ofstream\ summaryStats;}
+\DoxyCodeLine{00138\ \ \ std::string\ csvPath;}
+\DoxyCodeLine{00139\ \ \ std::unordered\_map<int,\ Vector3>\ positions;}
+\DoxyCodeLine{00140\ \ \ std::unordered\_map<int,\ double>\ cumulativeDist;}
+\DoxyCodeLine{00141\ \ \ std::unordered\_map<int,\ int>\ packagesPickedUp;}
+\DoxyCodeLine{00142\ \ \ std::unordered\_map<int,\ int>\ packagesDelivered;}
+\DoxyCodeLine{00143\ \ \ std::unordered\_map<int,\ const\ IEntity*>\ activeEntities;}
+\DoxyCodeLine{00144\ \ \ std::unordered\_set<int>\ writtenIds;}
+\DoxyCodeLine{00145\ \};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

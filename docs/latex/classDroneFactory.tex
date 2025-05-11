@@ -1,0 +1,75 @@
+\doxysection{Drone\+Factory Class Reference}
+\hypertarget{classDroneFactory}{}\label{classDroneFactory}\index{DroneFactory@{DroneFactory}}
+
+
+\doxylink{classDrone}{Drone} Factory to produce Drones class.  
+
+
+
+
+{\ttfamily \#include $<$Drone\+Factory.\+h$>$}
+
+
+
+Inheritance diagram for Drone\+Factory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{classDroneFactory__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Drone\+Factory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{classDroneFactory__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classDroneFactory_a757949d7b86a82ad884e3c281e16cbd5}\label{classDroneFactory_a757949d7b86a82ad884e3c281e16cbd5} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Drone\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classDroneFactory}{Drone\+Factory} class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classDroneFactory_aaedf2d21e7464869503dea076fd5ec59}{create\+Entity}} (const Json\+Object \&entity)
+\begin{DoxyCompactList}\small\item\em Creates entity using the given JSON object, if possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntityFactory}{IEntity\+Factory}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classIEntityFactory}{IEntity\+Factory} class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classDrone}{Drone} Factory to produce Drones class. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classDroneFactory_aaedf2d21e7464869503dea076fd5ec59}\label{classDroneFactory_aaedf2d21e7464869503dea076fd5ec59} 
+\index{DroneFactory@{DroneFactory}!createEntity@{createEntity}}
+\index{createEntity@{createEntity}!DroneFactory@{DroneFactory}}
+\doxysubsubsection{\texorpdfstring{createEntity()}{createEntity()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} Drone\+Factory\+::create\+Entity (\begin{DoxyParamCaption}\item[{const Json\+Object \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates entity using the given JSON object, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & -\/ Json\+Object to be used to create the new entity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Entity that was created if it was created successfully, or a nullpointer if creation failed. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classIEntityFactory_a642b2b1c442e297e84c7690036d18884}{IEntity\+Factory}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/Drone\+Factory.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,56 @@
+\doxysection{IObserver Interface Reference}
+\hypertarget{classIObserver}{}\label{classIObserver}\index{IObserver@{IObserver}}
+
+
+Interface for observing entities.  
+
+
+
+
+{\ttfamily \#include $<$IObserver.\+h$>$}
+
+
+
+Inheritance diagram for IObserver\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=266pt]{classIObserver__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIObserver_a226f448498be34d78256ff9e10f79fc3}{notify}} (const std\+::string \&message) const =0
+\begin{DoxyCompactList}\small\item\em Receives notifications with a sender entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for observing entities. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIObserver_a226f448498be34d78256ff9e10f79fc3}\label{classIObserver_a226f448498be34d78256ff9e10f79fc3} 
+\index{IObserver@{IObserver}!notify@{notify}}
+\index{notify@{notify}!IObserver@{IObserver}}
+\doxysubsubsection{\texorpdfstring{notify()}{notify()}}
+{\footnotesize\ttfamily virtual void IObserver\+::notify (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Receives notifications with a sender entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The notification message \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classSimulationModel_a2b3b2703e0dd1f40561e0d97f11733be}{Simulation\+Model}}, and \mbox{\hyperlink{classSkyReaper_a27e278fd6ac2bd3f2b356233cae63df7}{Sky\+Reaper}}.
+
+
+
+The documentation for this interface was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IObserver.\+h\end{DoxyCompactItemize}

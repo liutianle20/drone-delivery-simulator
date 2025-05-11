@@ -1,0 +1,51 @@
+\doxysection{Drone.\+h}
+\hypertarget{Drone_8h_source}{}\label{Drone_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/Drone.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/Drone.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DRONE\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DRONE\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}IEntity.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}IStrategy.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}math/vector3.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPackage}{Package}};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ Represents\ a\ drone\ in\ a\ physical\ system.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ Drones\ move\ using\ euler\ integration\ based\ on\ a\ specified}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ velocity\ and\ direction.}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDrone}{Drone}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntity}{IEntity}}\ \{}
+\DoxyCodeLine{00021\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \mbox{\hyperlink{classDrone_ab964a58e0bac4bbe991957df52718a32}{Drone}}(\textcolor{keyword}{const}\ JsonObject\&\ obj);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{classDrone_a667075abb1eb5c54be6418884a387d14}{\string~Drone}}();}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00036\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDrone_a53c9573a8f3354d9d632be3a04441b38}{getNextDelivery}}();}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00041\ \ \ \mbox{\hyperlink{classPackage}{Package}}*\ \mbox{\hyperlink{classDrone_a0719963da968865c0025ab2dd01edd44}{getPackage}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDrone_aa151b14b7b3660c8e7e910b74c8d4f08}{update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \ \ \mbox{\hyperlink{classDrone_af60150a86c9fbe79ef1995e9b401b46b}{Drone}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classDrone}{Drone}}\&\ drone)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00059\ \ \ \mbox{\hyperlink{classDrone}{Drone}}\&\ \mbox{\hyperlink{classDrone_aabedda6e60e30940dd4a3105319de276}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classDrone}{Drone}}\&\ drone)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \textcolor{keywordtype}{bool}\ engaged\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00062\ \ \ \textcolor{keywordtype}{bool}\ losePackage\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00063\ \ \ \textcolor{keywordtype}{bool}\ conflictEnded\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{bool}\ available\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{bool}\ pickedUp\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00069\ \ \ \mbox{\hyperlink{classPackage}{Package}}*\ \textcolor{keyword}{package\ }=\ nullptr;}
+\DoxyCodeLine{00070\ \ \ \mbox{\hyperlink{classIStrategy}{IStrategy}}*\ toPackage\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00071\ \ \ \mbox{\hyperlink{classIStrategy}{IStrategy}}*\ toFinalDestination\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00072\ \ \ \textcolor{comment}{//\ engaged:\ drone\ is\ being\ paused\ by\ SkyReaper}}
+\DoxyCodeLine{00073\ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

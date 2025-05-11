@@ -1,0 +1,62 @@
+\doxysection{IEntity\+Factory Class Reference}
+\hypertarget{classIEntityFactory}{}\label{classIEntityFactory}\index{IEntityFactory@{IEntityFactory}}
+
+
+Composite Factory Interface.  
+
+
+
+
+{\ttfamily \#include $<$IEntity\+Factory.\+h$>$}
+
+
+
+Inheritance diagram for IEntity\+Factory\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=305pt]{classIEntityFactory__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classIEntityFactory_a57921a96c43266c435a4d11abd56355c}\label{classIEntityFactory_a57921a96c43266c435a4d11abd56355c} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity\+Factory} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \doxylink{classIEntityFactory}{IEntity\+Factory} class. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntityFactory_a642b2b1c442e297e84c7690036d18884}{create\+Entity}} (const Json\+Object \&entity)=0
+\begin{DoxyCompactList}\small\item\em Creates entity using the given JSON object, if possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Composite Factory Interface. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIEntityFactory_a642b2b1c442e297e84c7690036d18884}\label{classIEntityFactory_a642b2b1c442e297e84c7690036d18884} 
+\index{IEntityFactory@{IEntityFactory}!createEntity@{createEntity}}
+\index{createEntity@{createEntity}!IEntityFactory@{IEntityFactory}}
+\doxysubsubsection{\texorpdfstring{createEntity()}{createEntity()}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} IEntity\+Factory\+::create\+Entity (\begin{DoxyParamCaption}\item[{const Json\+Object \&}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Creates entity using the given JSON object, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & -\/ Json\+Object to be used to create the new entity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Entity that was created if it was created successfully, or a nullpointer if creation failed. 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{classCompositeFactory_ad3516a79dea955d29c7c50e151dcc4af}{Composite\+Factory}}, \mbox{\hyperlink{classDroneFactory_aaedf2d21e7464869503dea076fd5ec59}{Drone\+Factory}}, \mbox{\hyperlink{classHelicopterFactory_adad08322a4d6514514c79085be3df3d0}{Helicopter\+Factory}}, \mbox{\hyperlink{classHumanFactory_a1aad0f987ff21514f48fa303ff68d847}{Human\+Factory}}, \mbox{\hyperlink{classPackageFactory_a2693ba470c07347416b6547b0bfa4717}{Package\+Factory}}, \mbox{\hyperlink{classRobotFactory_a2c0d187b967f809656b2f5cc63da0b55}{Robot\+Factory}}, and \mbox{\hyperlink{classSkyReaperFactory_ac67af3f4cfbddd5ec452e249b544130f}{Sky\+Reaper\+Factory}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/factory/IEntity\+Factory.\+h\end{DoxyCompactItemize}

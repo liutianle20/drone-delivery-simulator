@@ -1,0 +1,69 @@
+\doxysection{Simulation\+Model.\+h}
+\hypertarget{SimulationModel_8h_source}{}\label{SimulationModel_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/SimulationModel.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/SimulationModel.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SIMULATION\_MODEL\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SIMULATION\_MODEL\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <deque>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}CompositeFactory.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}Drone.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}Graph.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}IController.h"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}IEntity.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}IObserver.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}PackageEncryptionDecorator.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}PriorityShipping.h"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}Robot.h"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}ShippingQueue.h"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}datacollection/DataCollection.h"{}}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ \ Model\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSimulationModel}{SimulationModel}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIObserver}{IObserver}}\ \{}
+\DoxyCodeLine{00029\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{classSimulationModel_adf36c1575bfba5c56cc5d27dcaed7691}{SimulationModel}}(\mbox{\hyperlink{classIController}{IController}}\&\ controller);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \ \ \mbox{\hyperlink{classSimulationModel_ad7ea1a37e0992bc0704ac5cb01a59bf4}{\string~SimulationModel}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_ad60cb68819977fdbc38e2b83e90d46d5}{setGraph}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1Graph}{routing::Graph}}*\ graph);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00051\ \ \ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classSimulationModel_ab3cc59118a1f1cc251f1dbbb8362eebe}{createEntity}}(\textcolor{keyword}{const}\ JsonObject\&\ entity);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_aba4829f858e877f3e9bd844b878c920c}{removeEntity}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_a5ac1a9be904d58d183da17109c0247db}{scheduleTrip}}(\textcolor{keyword}{const}\ JsonObject\&\ details);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00071\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_a8c7360b18155af8b7c36589a8a16012d}{update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_a55a5d0e9ac88aeda5075be387eb62776}{stop}}();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00084\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1Graph}{routing::Graph}}*\ \mbox{\hyperlink{classSimulationModel_ad9e9f82faf9f69b103fc757c570922fe}{getGraph}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_a2b3b2703e0dd1f40561e0d97f11733be}{notify}}(\textcolor{keyword}{const}\ std::string\&\ message)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \textcolor{keywordtype}{void}\ getShippingQueue()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \textcolor{keywordtype}{void}\ changePriority(\textcolor{keyword}{const}\ JsonObject\&\ details);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \mbox{\hyperlink{classShippingQueue}{ShippingQueue}}\ scheduledDeliveries;}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \mbox{\hyperlink{classDataCollection}{DataCollection}}*\ getDataCollection()\ \{\ \textcolor{keywordflow}{return}\ dcm;\ \};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00097\ \ \ \mbox{\hyperlink{classIController}{IController}}\&\ controller;}
+\DoxyCodeLine{00098\ \ \ \mbox{\hyperlink{classDataCollection}{DataCollection}}*\ dcm;}
+\DoxyCodeLine{00099\ \ \ std::map<int,\ IEntity*>\ entities;}
+\DoxyCodeLine{00100\ \ \ std::set<int>\ removed;}
+\DoxyCodeLine{00101\ \ \ \textcolor{keywordtype}{void}\ removeFromSim(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00102\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classrouting_1_1Graph}{routing::Graph}}*\ graph\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00103\ \ \ \mbox{\hyperlink{classCompositeFactory}{CompositeFactory}}\ entityFactory;}
+\DoxyCodeLine{00104\ \};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

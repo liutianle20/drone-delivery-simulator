@@ -1,0 +1,31 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classIEntityObserver.html" title="Interface for observing entities with sender." alt="" coords="177,252,300,277"/>
+<area shape="rect" id="Node000001" href="$classSkyReaper.html" title="An adversarial entity that pursues drones and attempts to decrypt their packages. Moves in euler spac..." alt="" coords="386,301,477,327"/>
+<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="303,278,386,300,385,305,301,283"/>
+<area shape="rect" id="Node000009" href="$classIEntityPublisher.html" title="Interface for entities that can publish notifications to observers with their entity." alt="" coords="5,179,129,204"/>
+<area shape="rect" id="Node000002" href="$classIEntity.html" title="Represents an entity in a physical system." alt="" coords="207,179,271,204"/>
+<area shape="poly" id="edge9_Node000009_Node000002" title=" " alt="" coords="143,189,206,189,206,194,143,194"/>
+<area shape="poly" id="edge16_Node000002_Node000001" title=" " alt="" coords="270,210,302,237,325,264,334,275,349,286,387,302,385,307,347,291,331,279,321,267,298,241,266,214"/>
+<area shape="rect" id="Node000003" href="$classDrone.html" title="Represents a drone in a physical system. Drones move using euler integration based on a specified vel..." alt="" coords="401,104,462,129"/>
+<area shape="poly" id="edge10_Node000002_Node000003" title=" " alt="" coords="275,170,347,138,400,122,401,127,349,143,278,175"/>
+<area shape="rect" id="Node000004" href="$classHelicopter.html" title=" " alt="" coords="387,153,476,179"/>
+<area shape="poly" id="edge11_Node000002_Node000004" title=" " alt="" coords="284,183,386,169,387,174,285,188"/>
+<area shape="rect" id="Node000005" href="$classHuman.html" title=" " alt="" coords="397,203,466,228"/>
+<area shape="poly" id="edge12_Node000002_Node000005" title=" " alt="" coords="285,194,397,208,396,214,284,200"/>
+<area shape="rect" id="Node000006" href="$classIEntityDecorator.html" title="Generic decorator for any class derived from IEntity." alt="" coords="348,252,515,277"/>
+<area shape="poly" id="edge13_Node000002_Node000006" title=" " alt="" coords="280,207,349,237,386,249,385,254,347,242,278,212"/>
+<area shape="rect" id="Node000007" href="$classPackage.html" title=" " alt="" coords="393,5,470,31"/>
+<area shape="poly" id="edge14_Node000002_Node000007" title=" " alt="" coords="249,165,287,102,314,69,346,40,369,28,392,21,393,26,371,33,350,44,318,72,291,105,254,167"/>
+<area shape="rect" id="Node000008" href="$classRobot.html" title="Represents a robot in a physical system." alt="" coords="401,55,461,80"/>
+<area shape="poly" id="edge15_Node000002_Node000008" title=" " alt="" coords="258,166,296,127,347,89,374,77,400,70,402,75,375,82,349,94,300,131,261,170"/>
+<area shape="rect" id="Node000013" href="$classIObserver.html" title="Interface for observing entities." alt="" coords="196,301,281,327"/>
+<area shape="poly" id="edge18_Node000013_Node000001" title=" " alt="" coords="295,311,386,311,386,317,295,317"/>
+<area shape="rect" id="Node000014" href="$classSimulationModel.html" title="Class SimulationModel handling the transit simulation. it can communicate with the controller." alt="" coords="365,351,497,376"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="296,326,382,348,380,353,294,331"/>
+<area shape="rect" id="Node000010" href="$classIPublisher.html" title="Interface for entities that can publish notifications to observers." alt="" coords="24,351,111,376"/>
+<area shape="poly" id="edge20_Node000010_Node000002" title=" " alt="" coords="85,338,125,290,176,237,218,202,222,206,179,241,129,294,89,341"/>
+<area shape="rect" id="Node000011" href="$classDataCollection.html" title="Collects data for a run of the simulation." alt="" coords="179,351,298,376"/>
+<area shape="poly" id="edge19_Node000010_Node000011" title=" " alt="" coords="124,361,179,361,179,366,124,366"/>
+<area shape="rect" id="Node000012" href="$classShippingQueue.html" title="The data structure that manages the shipping queue for packages." alt="" coords="179,400,299,425"/>
+<area shape="poly" id="edge21_Node000010_Node000012" title=" " alt="" coords="125,377,195,397,193,403,123,382"/>
+</map>

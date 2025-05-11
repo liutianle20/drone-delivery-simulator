@@ -1,0 +1,160 @@
+\doxysection{Shipping\+Queue Class Reference}
+\hypertarget{classShippingQueue}{}\label{classShippingQueue}\index{ShippingQueue@{ShippingQueue}}
+
+
+The data structure that manages the shipping queue for packages.  
+
+
+
+
+{\ttfamily \#include $<$Shipping\+Queue.\+h$>$}
+
+
+
+Inheritance diagram for Shipping\+Queue\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=170pt]{classShippingQueue__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Shipping\+Queue\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=170pt]{classShippingQueue__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classShippingQueue_affd628ee21f8de41143e25d730949a1a}\label{classShippingQueue_affd628ee21f8de41143e25d730949a1a} 
+{\bfseries Shipping\+Queue} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor for \doxylink{classShippingQueue}{Shipping\+Queue}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classShippingQueue_ac9838899d4e3bf742af189f5eb9390fc}{change\+Priority}} (\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}package, \mbox{\hyperlink{classPriorityShipping}{Priority\+Shipping}} \texorpdfstring{$\ast$}{*}new\+Priority)
+\begin{DoxyCompactList}\small\item\em Changes the priority of a package to a new priority, removing it from the old queue and adding it to the new one. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classShippingQueue_a5d70bd0927d2d1359c25853fb7cb3cda}{add\+Package}} (\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}package)
+\begin{DoxyCompactList}\small\item\em Adds a package to the appropriate queue based on its priority. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classShippingQueue_a7fb8bbe98eb52fd68368fa0ab3e828d5}{remove\+Package}} (\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}package)
+\begin{DoxyCompactList}\small\item\em Removes a package from the appropriate queue based on its priority. \end{DoxyCompactList}\item 
+\Hypertarget{classShippingQueue_a6284c44bdcf2992e59d78d8576cc14a0}\label{classShippingQueue_a6284c44bdcf2992e59d78d8576cc14a0} 
+\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Next\+Delivery} ()
+\begin{DoxyCompactList}\small\item\em Gets the next package to be delivered based on priority. The drone calls this method to acqure the next package to deliver. \end{DoxyCompactList}\item 
+Json\+Array \mbox{\hyperlink{classShippingQueue_ada3152f40727347de09d2047e2d2074d}{get\+No\+Rush}} () const
+\begin{DoxyCompactList}\small\item\em Gets the no rush queue. \end{DoxyCompactList}\item 
+Json\+Array \mbox{\hyperlink{classShippingQueue_aca41545d9ebe7cda2e5fc3a35436ed77}{get\+Standard}} () const
+\begin{DoxyCompactList}\small\item\em Gets the standard queue. \end{DoxyCompactList}\item 
+Json\+Array \mbox{\hyperlink{classShippingQueue_a0e50959de3a48015575f71b0931b4707}{get\+Expedited}} () const
+\begin{DoxyCompactList}\small\item\em Gets the expedited queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIPublisher}{IPublisher}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}{add\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_aaee23cf48474300305f4582674a17b08}{remove\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_a35c5ce3483af90d78f784935d2c05391}{notify\+Observers}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The data structure that manages the shipping queue for packages. 
+
+The \doxylink{classShippingQueue}{Shipping\+Queue} object has e queues, representing shipping queue in 3 different states. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classShippingQueue_a5d70bd0927d2d1359c25853fb7cb3cda}\label{classShippingQueue_a5d70bd0927d2d1359c25853fb7cb3cda} 
+\index{ShippingQueue@{ShippingQueue}!addPackage@{addPackage}}
+\index{addPackage@{addPackage}!ShippingQueue@{ShippingQueue}}
+\doxysubsubsection{\texorpdfstring{addPackage()}{addPackage()}}
+{\footnotesize\ttfamily void Shipping\+Queue\+::add\+Package (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}}]{package }\end{DoxyParamCaption})}
+
+
+
+Adds a package to the appropriate queue based on its priority. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em package} & The package to add to the queue. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classShippingQueue_ac9838899d4e3bf742af189f5eb9390fc}\label{classShippingQueue_ac9838899d4e3bf742af189f5eb9390fc} 
+\index{ShippingQueue@{ShippingQueue}!changePriority@{changePriority}}
+\index{changePriority@{changePriority}!ShippingQueue@{ShippingQueue}}
+\doxysubsubsection{\texorpdfstring{changePriority()}{changePriority()}}
+{\footnotesize\ttfamily void Shipping\+Queue\+::change\+Priority (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}}]{package,  }\item[{\mbox{\hyperlink{classPriorityShipping}{Priority\+Shipping}} \texorpdfstring{$\ast$}{*}}]{new\+Priority }\end{DoxyParamCaption})}
+
+
+
+Changes the priority of a package to a new priority, removing it from the old queue and adding it to the new one. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em package} & The package to change the priority of. \\
+\hline
+{\em new\+Priority} & The new priority shipping state for the package. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classShippingQueue_a0e50959de3a48015575f71b0931b4707}\label{classShippingQueue_a0e50959de3a48015575f71b0931b4707} 
+\index{ShippingQueue@{ShippingQueue}!getExpedited@{getExpedited}}
+\index{getExpedited@{getExpedited}!ShippingQueue@{ShippingQueue}}
+\doxysubsubsection{\texorpdfstring{getExpedited()}{getExpedited()}}
+{\footnotesize\ttfamily Json\+Array Shipping\+Queue\+::get\+Expedited (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the expedited queue. 
+
+\begin{DoxyReturn}{Returns}
+The expedited queue as a Json\+Array. 
+\end{DoxyReturn}
+\Hypertarget{classShippingQueue_ada3152f40727347de09d2047e2d2074d}\label{classShippingQueue_ada3152f40727347de09d2047e2d2074d} 
+\index{ShippingQueue@{ShippingQueue}!getNoRush@{getNoRush}}
+\index{getNoRush@{getNoRush}!ShippingQueue@{ShippingQueue}}
+\doxysubsubsection{\texorpdfstring{getNoRush()}{getNoRush()}}
+{\footnotesize\ttfamily Json\+Array Shipping\+Queue\+::get\+No\+Rush (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the no rush queue. 
+
+\begin{DoxyReturn}{Returns}
+The no rush queue as a Json\+Array. 
+\end{DoxyReturn}
+\Hypertarget{classShippingQueue_aca41545d9ebe7cda2e5fc3a35436ed77}\label{classShippingQueue_aca41545d9ebe7cda2e5fc3a35436ed77} 
+\index{ShippingQueue@{ShippingQueue}!getStandard@{getStandard}}
+\index{getStandard@{getStandard}!ShippingQueue@{ShippingQueue}}
+\doxysubsubsection{\texorpdfstring{getStandard()}{getStandard()}}
+{\footnotesize\ttfamily Json\+Array Shipping\+Queue\+::get\+Standard (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the standard queue. 
+
+\begin{DoxyReturn}{Returns}
+The standard queue as a Json\+Array. 
+\end{DoxyReturn}
+\Hypertarget{classShippingQueue_a7fb8bbe98eb52fd68368fa0ab3e828d5}\label{classShippingQueue_a7fb8bbe98eb52fd68368fa0ab3e828d5} 
+\index{ShippingQueue@{ShippingQueue}!removePackage@{removePackage}}
+\index{removePackage@{removePackage}!ShippingQueue@{ShippingQueue}}
+\doxysubsubsection{\texorpdfstring{removePackage()}{removePackage()}}
+{\footnotesize\ttfamily void Shipping\+Queue\+::remove\+Package (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}}]{package }\end{DoxyParamCaption})}
+
+
+
+Removes a package from the appropriate queue based on its priority. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em package} & The package to remove from the queue. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/Shipping\+Queue.\+h\end{DoxyCompactItemize}

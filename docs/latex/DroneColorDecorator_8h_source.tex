@@ -1,0 +1,33 @@
+\doxysection{Drone\+Color\+Decorator.\+h}
+\hypertarget{DroneColorDecorator_8h_source}{}\label{DroneColorDecorator_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/DroneColorDecorator.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/DroneColorDecorator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DRONE\_COLOR\_DECORATOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DRONE\_COLOR\_DECORATOR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Drone.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}DroneDecorator.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}IEntityPublisher.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}Package.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDroneColorDecorator}{DroneColorDecorator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classDroneDecorator}{DroneDecorator}}\ \{}
+\DoxyCodeLine{00014\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{double}\ hue\ =\ 0;}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{double}\ saturation\ =\ 0;}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{double}\ light\ =\ 0;}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{double}\ distToPackage\ =\ -\/1;}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{double}\ distToDestination\ =\ -\/1;}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \mbox{\hyperlink{classDroneColorDecorator_a5431310f4070159f1cd3b75530c3ef49}{DroneColorDecorator}}(\mbox{\hyperlink{classDrone}{Drone}}*\ d,\ \textcolor{keywordtype}{double}\ =\ 0,\ \textcolor{keywordtype}{double}\ =\ 0,\ \textcolor{keywordtype}{double}\ =\ 0);}
+\DoxyCodeLine{00034\ \ \ std::string\ \mbox{\hyperlink{classDroneColorDecorator_ac97352c8a3b328ab326b537b45be9a2a}{getColor}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneColorDecorator_a58d7ed3f9f663339b879fe78225a269d}{setColor}}(\textcolor{keywordtype}{double}\ h,\ \textcolor{keywordtype}{double}\ s,\ \textcolor{keywordtype}{double}\ l);}
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneColorDecorator_a51813c4557fad9cdb23b0110443e39da}{update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneColorDecorator_a3687029297d4101d2bde8cc38d10e4bc}{addIEntityObserver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntityObserver}{IEntityObserver}}*\ o);}
+\DoxyCodeLine{00056\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneColorDecorator_a0bc5b81d7bc3a1d53e5871b744aa8daa}{removeIEntityObserver}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classIEntityObserver}{IEntityObserver}}*\ o);}
+\DoxyCodeLine{00062\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDroneColorDecorator_ae3c501ce1858bf1327b6aa4465ccf044}{notifyIEntityObservers}}(\textcolor{keyword}{const}\ std::string\&\ msg,\ \mbox{\hyperlink{classIEntity}{IEntity}}*\ sender);}
+\DoxyCodeLine{00063\ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ DRONE\_COLOR\_DECORATOR\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,53 @@
+\doxysection{Weather\+Control Class Reference}
+\hypertarget{classWeatherControl}{}\label{classWeatherControl}\index{WeatherControl@{WeatherControl}}
+
+
+Represents the wind in a physical system.  
+
+
+
+
+{\ttfamily \#include $<$Weather\+Control.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classWeatherControl_a4c61b3b01dce37f3b50ebeecc29543fe}{update}} (double dt)
+\begin{DoxyCompactList}\small\item\em Update the wind in the simulation. Only runs the update once the time accumulator has hit the interval. \end{DoxyCompactList}\item 
+\Hypertarget{classWeatherControl_aba0830a3705112a5f8efb69c3f417c27}\label{classWeatherControl_aba0830a3705112a5f8efb69c3f417c27} 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries get\+Wind\+Vector} ()
+\begin{DoxyCompactList}\small\item\em Gets the current wind vector of the simulation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classWeatherControl_ab6028252bb3edc5ac75780367d0867a4}\label{classWeatherControl_ab6028252bb3edc5ac75780367d0867a4} 
+static \mbox{\hyperlink{classWeatherControl}{Weather\+Control}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Instance} ()
+\begin{DoxyCompactList}\small\item\em Get the set up instance of the \doxylink{classWeatherControl}{Weather\+Control} class. Creates the instance if it does not already exist. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the wind in a physical system. 
+
+The \doxylink{classWeatherControl}{Weather\+Control} class manages the wind in the simulation, updating it once a second and providing the current wind vector to any subscribing entities via a singleton model. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classWeatherControl_a4c61b3b01dce37f3b50ebeecc29543fe}\label{classWeatherControl_a4c61b3b01dce37f3b50ebeecc29543fe} 
+\index{WeatherControl@{WeatherControl}!update@{update}}
+\index{update@{update}!WeatherControl@{WeatherControl}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void Weather\+Control\+::update (\begin{DoxyParamCaption}\item[{double}]{dt }\end{DoxyParamCaption})}
+
+
+
+Update the wind in the simulation. Only runs the update once the time accumulator has hit the interval. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & Time since the last time update was called. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/Weather\+Control.\+h\end{DoxyCompactItemize}

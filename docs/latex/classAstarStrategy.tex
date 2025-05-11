@@ -1,0 +1,81 @@
+\doxysection{Astar\+Strategy Class Reference}
+\hypertarget{classAstarStrategy}{}\label{classAstarStrategy}\index{AstarStrategy@{AstarStrategy}}
+
+
+this class inhertis from the \doxylink{classPathStrategy}{Path\+Strategy} class and is responsible for generating the astar path that the drone will take.  
+
+
+
+
+{\ttfamily \#include $<$Astar\+Strategy.\+h$>$}
+
+
+
+Inheritance diagram for Astar\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{classAstarStrategy__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Astar\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{classAstarStrategy__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAstarStrategy_a0098f01691558e19a33ba3f071ca3ad4}{Astar\+Strategy}} (\mbox{\hyperlink{classVector3}{Vector3}} position, \mbox{\hyperlink{classVector3}{Vector3}} destination, const \mbox{\hyperlink{classrouting_1_1Graph}{routing\+::\+Graph}} \texorpdfstring{$\ast$}{*}graph)
+\begin{DoxyCompactList}\small\item\em Construct a new Astar Strategy object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classPathStrategy}{Path\+Strategy}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPathStrategy_a91b026397e2b781a78331fa513d75006}{Path\+Strategy}} (std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$ path=\{\})
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classPathStrategy}{Path\+Strategy} Strategy object. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPathStrategy_a820a326674caac78c6059a1ae0536c22}{move}} (\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}entity, double dt)
+\begin{DoxyCompactList}\small\item\em Move toward next position in the path. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classPathStrategy_abe6f2c369cb1df5e242ca234371b805d}{is\+Completed}} ()
+\begin{DoxyCompactList}\small\item\em Check if the trip is completed by seeing if index has reached the end of the path. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classPathStrategy}{Path\+Strategy}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$ {\bfseries path}
+\item 
+int {\bfseries index}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+this class inhertis from the \doxylink{classPathStrategy}{Path\+Strategy} class and is responsible for generating the astar path that the drone will take. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAstarStrategy_a0098f01691558e19a33ba3f071ca3ad4}\label{classAstarStrategy_a0098f01691558e19a33ba3f071ca3ad4} 
+\index{AstarStrategy@{AstarStrategy}!AstarStrategy@{AstarStrategy}}
+\index{AstarStrategy@{AstarStrategy}!AstarStrategy@{AstarStrategy}}
+\doxysubsubsection{\texorpdfstring{AstarStrategy()}{AstarStrategy()}}
+{\footnotesize\ttfamily Astar\+Strategy\+::\+Astar\+Strategy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{position,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{destination,  }\item[{const \mbox{\hyperlink{classrouting_1_1Graph}{routing\+::\+Graph}} \texorpdfstring{$\ast$}{*}}]{graph }\end{DoxyParamCaption})}
+
+
+
+Construct a new Astar Strategy object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & Current position \\
+\hline
+{\em destination} & End destination \\
+\hline
+{\em graph} & Graph/\+Nodes of the map \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/strategy/Astar\+Strategy.\+h\end{DoxyCompactItemize}

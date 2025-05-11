@@ -1,0 +1,69 @@
+\doxysection{JSONSession Class Reference}
+\hypertarget{classJSONSession}{}\label{classJSONSession}\index{JSONSession@{JSONSession}}
+
+
+Inheritance diagram for JSONSession\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{classJSONSession__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for JSONSession\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{classJSONSession__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classJSONSession_a70955c953b20a09e3d623cbf174a7b07}{receive\+JSON}} (picojson\+::value \&val)
+\item 
+\Hypertarget{classJSONSession_ada27ba1bbd164393777c9d6773555542}\label{classJSONSession_ada27ba1bbd164393777c9d6773555542} 
+virtual void {\bfseries send\+JSON} (picojson\+::value \&val)
+\item 
+void \mbox{\hyperlink{classJSONSession_a5ff662b749312174e5ca478caef45c87}{receive\+Message}} (const std\+::string \&msg)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classWebServerBase_1_1Session}{Web\+Server\+Base\+::\+Session}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual int {\bfseries get\+Id} () const
+\item 
+virtual void {\bfseries send\+Message} (const std\+::string \&msg)
+\item 
+virtual void {\bfseries update} ()
+\item 
+virtual void {\bfseries on\+Write} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classJSONSession_a70955c953b20a09e3d623cbf174a7b07}\label{classJSONSession_a70955c953b20a09e3d623cbf174a7b07} 
+\index{JSONSession@{JSONSession}!receiveJSON@{receiveJSON}}
+\index{receiveJSON@{receiveJSON}!JSONSession@{JSONSession}}
+\doxysubsubsection{\texorpdfstring{receiveJSON()}{receiveJSON()}}
+{\footnotesize\ttfamily virtual void JSONSession\+::receive\+JSON (\begin{DoxyParamCaption}\item[{picojson\+::value \&}]{val }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classJsonSession_a47b29526ba6c6138bfcef411f8d11b01}{Json\+Session}}.
+
+\Hypertarget{classJSONSession_a5ff662b749312174e5ca478caef45c87}\label{classJSONSession_a5ff662b749312174e5ca478caef45c87} 
+\index{JSONSession@{JSONSession}!receiveMessage@{receiveMessage}}
+\index{receiveMessage@{receiveMessage}!JSONSession@{JSONSession}}
+\doxysubsubsection{\texorpdfstring{receiveMessage()}{receiveMessage()}}
+{\footnotesize\ttfamily void JSONSession\+::receive\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{msg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classWebServerBase_1_1Session}{Web\+Server\+Base\+::\+Session}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/Web\+Server.\+h\end{DoxyCompactItemize}

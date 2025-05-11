@@ -1,0 +1,98 @@
+\doxysection{IPublisher Interface Reference}
+\hypertarget{classIPublisher}{}\label{classIPublisher}\index{IPublisher@{IPublisher}}
+
+
+Interface for entities that can publish notifications to observers.  
+
+
+
+
+{\ttfamily \#include $<$IPublisher.\+h$>$}
+
+
+
+Inheritance diagram for IPublisher\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classIPublisher__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}{add\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_aaee23cf48474300305f4582674a17b08}{remove\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIPublisher_a35c5ce3483af90d78f784935d2c05391}{notify\+Observers}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for entities that can publish notifications to observers. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08}\label{classIPublisher_ad4311976d5dfcd2670c7d3c0f028ee08} 
+\index{IPublisher@{IPublisher}!addObserver@{addObserver}}
+\index{addObserver@{addObserver}!IPublisher@{IPublisher}}
+\doxysubsubsection{\texorpdfstring{addObserver()}{addObserver()}}
+{\footnotesize\ttfamily virtual void IPublisher\+::add\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Adds an observer to receive notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIObserver}{IObserver} to add. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classIEntityDecorator_af701400587eff3c5608891cdcaf75656}{IEntity\+Decorator$<$ T $>$}}.
+
+\Hypertarget{classIPublisher_a35c5ce3483af90d78f784935d2c05391}\label{classIPublisher_a35c5ce3483af90d78f784935d2c05391} 
+\index{IPublisher@{IPublisher}!notifyObservers@{notifyObservers}}
+\index{notifyObservers@{notifyObservers}!IPublisher@{IPublisher}}
+\doxysubsubsection{\texorpdfstring{notifyObservers()}{notifyObservers()}}
+{\footnotesize\ttfamily virtual void IPublisher\+::notify\+Observers (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Notifies all registered observers with a message. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & The notification message. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classIEntityDecorator_a154bc0472131ac6634e1293de6f76066}{IEntity\+Decorator$<$ T $>$}}.
+
+\Hypertarget{classIPublisher_aaee23cf48474300305f4582674a17b08}\label{classIPublisher_aaee23cf48474300305f4582674a17b08} 
+\index{IPublisher@{IPublisher}!removeObserver@{removeObserver}}
+\index{removeObserver@{removeObserver}!IPublisher@{IPublisher}}
+\doxysubsubsection{\texorpdfstring{removeObserver()}{removeObserver()}}
+{\footnotesize\ttfamily virtual void IPublisher\+::remove\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Removes an observer so it no longer receives notifications. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the \doxylink{classIObserver}{IObserver} to remove. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classIEntityDecorator_a4ab63bbc36449d777d080fdf56beb016}{IEntity\+Decorator$<$ T $>$}}.
+
+
+
+The documentation for this interface was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/observer/IPublisher.\+h\end{DoxyCompactItemize}

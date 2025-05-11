@@ -1,0 +1,35 @@
+\doxysection{Package\+Decorator.\+h}
+\hypertarget{PackageDecorator_8h_source}{}\label{PackageDecorator_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/PackageDecorator.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/PackageDecorator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PACKAGE\_DECORATOR\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PACKAGE\_DECORATOR\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}IEntityDecorator.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}Package.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Robot.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPackageDecorator}{PackageDecorator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntityDecorator}{IEntityDecorator}}<Package>\ \{}
+\DoxyCodeLine{00014\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \mbox{\hyperlink{classPackageDecorator_a5f54762941ba652473975c16096a208f}{PackageDecorator}}(\mbox{\hyperlink{classPackage}{Package}}*\ p)\ :\ \mbox{\hyperlink{classIEntityDecorator}{IEntityDecorator}}(p)\ \{\}}
+\DoxyCodeLine{00023\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classPackageDecorator_ad5138ece21385b8ab3cbd6a57cc56766}{getDestination}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordflow}{return}\ sub-\/>getDestination();}
+\DoxyCodeLine{00025\ \ \ \}}
+\DoxyCodeLine{00029\ \ \ \textcolor{keyword}{virtual}\ std::string\ \mbox{\hyperlink{classPackageDecorator_abb7695fb51266222ec737058b36219de}{getStrategyName}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{return}\ sub-\/>getStrategyName();}
+\DoxyCodeLine{00031\ \ \ \}}
+\DoxyCodeLine{00035\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classRobot}{Robot}}*\ \mbox{\hyperlink{classPackageDecorator_a0c8837169c85c6bcf6bb324fe611dae8}{getOwner}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ sub-\/>getOwner();\ \}}
+\DoxyCodeLine{00039\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPackageDecorator_a702a315a5dd5e7d1a3434b516a1ec9e9}{requiresDelivery}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordflow}{return}\ sub-\/>requiresDelivery();}
+\DoxyCodeLine{00041\ \ \ \}}
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPackageDecorator_a8973af3a8389e0e202f621f0d9ad6a12}{setStrategyName}}(std::string\ strategyName\_)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00046\ \ \ \ \ sub-\/>setStrategyName(strategyName\_);}
+\DoxyCodeLine{00047\ \ \ \}}
+\DoxyCodeLine{00052\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPackageDecorator_af53db050d511a085ecd0a1170aa987bc}{update}}(\textcolor{keywordtype}{double}\ dt)\textcolor{keyword}{\ override\ }\{\ sub-\/>update(dt);\ \}}
+\DoxyCodeLine{00057\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPackageDecorator_a5a47d7e8a70e11661e9401df40815aaa}{initDelivery}}(\mbox{\hyperlink{classRobot}{Robot}}*\ owner)\textcolor{keyword}{\ override\ }\{\ sub-\/>initDelivery(owner);\ \}}
+\DoxyCodeLine{00061\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPackageDecorator_ab6ca9571a02f52233415f49faa178ecd}{handOff}}()\textcolor{keyword}{\ override\ }\{\ sub-\/>handOff();\ \}}
+\DoxyCodeLine{00062\ \};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

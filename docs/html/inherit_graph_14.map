@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classWebServerBase.html" title=" " alt="" coords="5,35,131,60"/>
+<area shape="rect" id="Node000001" href="$classWebServer.html" title=" " alt="" coords="192,5,323,31"/>
+<area shape="poly" id="edge42_Node000000_Node000001" title=" " alt="" coords="144,33,191,25,192,31,145,38"/>
+<area shape="rect" id="Node000002" href="$classWebServerWithState.html" title=" " alt="" coords="179,55,336,95"/>
+<area shape="poly" id="edge43_Node000000_Node000002" title=" " alt="" coords="145,56,179,61,178,66,144,61"/>
+</map>

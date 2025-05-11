@@ -1,0 +1,9 @@
+<map id="Human" name="Human">
+<area shape="rect" id="Node000001" title=" " alt="" coords="78,152,147,177"/>
+<area shape="rect" id="Node000002" href="$classIEntity.html" title="Represents an entity in a physical system." alt="" coords="81,79,145,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,118,115,152,110,152,110,118"/>
+<area shape="rect" id="Node000003" href="$classIPublisher.html" title="Interface for entities that can publish notifications to observers." alt="" coords="5,5,92,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="70,39,104,77,100,80,66,43"/>
+<area shape="rect" id="Node000004" href="$classIEntityPublisher.html" title="Interface for entities that can publish notifications to observers with their entity." alt="" coords="116,5,240,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="160,43,125,80,121,77,156,39"/>
+</map>

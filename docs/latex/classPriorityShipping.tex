@@ -1,0 +1,109 @@
+\doxysection{Priority\+Shipping Class Reference}
+\hypertarget{classPriorityShipping}{}\label{classPriorityShipping}\index{PriorityShipping@{PriorityShipping}}
+
+
+The abstract class of a priority shipping state for a package.  
+
+
+
+
+{\ttfamily \#include $<$Priority\+Shipping.\+h$>$}
+
+
+
+Inheritance diagram for Priority\+Shipping\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=296pt]{classPriorityShipping__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Priority\+Shipping\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPriorityShipping__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPriorityShipping_aa738af8bdc2d62f2393adedfbadc71bc}{Priority\+Shipping}} (\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Constructor that assigns a package to the priority shipping state. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classPriorityShipping_a96695d4d478a42a4880b7e8c6e381fe6}{get\+Level}} ()=0
+\begin{DoxyCompactList}\small\item\em Virtual method to get the shipping level according to the derived class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPriorityShipping_a61f60d497af5ff354208b8a835933fbd}{set\+\_\+context}} (\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em The method to set the context of the shipping state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classPriorityShipping_a99b37f9514271400c53d1324dfd140b1}\label{classPriorityShipping_a99b37f9514271400c53d1324dfd140b1} 
+\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*} {\bfseries package}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The abstract class of a priority shipping state for a package. 
+
+A \doxylink{classPriorityShipping}{Priority\+Shipping} object has a package as its context. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPriorityShipping_aa738af8bdc2d62f2393adedfbadc71bc}\label{classPriorityShipping_aa738af8bdc2d62f2393adedfbadc71bc} 
+\index{PriorityShipping@{PriorityShipping}!PriorityShipping@{PriorityShipping}}
+\index{PriorityShipping@{PriorityShipping}!PriorityShipping@{PriorityShipping}}
+\doxysubsubsection{\texorpdfstring{PriorityShipping()}{PriorityShipping()}}
+{\footnotesize\ttfamily Priority\+Shipping\+::\+Priority\+Shipping (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor that assigns a package to the priority shipping state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The package to be assigned. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPriorityShipping_a96695d4d478a42a4880b7e8c6e381fe6}\label{classPriorityShipping_a96695d4d478a42a4880b7e8c6e381fe6} 
+\index{PriorityShipping@{PriorityShipping}!getLevel@{getLevel}}
+\index{getLevel@{getLevel}!PriorityShipping@{PriorityShipping}}
+\doxysubsubsection{\texorpdfstring{getLevel()}{getLevel()}}
+{\footnotesize\ttfamily virtual int Priority\+Shipping\+::get\+Level (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Virtual method to get the shipping level according to the derived class. 
+
+\begin{DoxyReturn}{Returns}
+The shipping level of the package. 1\+: \doxylink{classStandard}{Standard}, 2\+: Express, 3\+: Priority. 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{classExpedited_aded13f160ce5e9683a8f3974fdceddab}{Expedited}}, \mbox{\hyperlink{classNoRush_aa4bbaa78f2259ae0162fdbb8b9bd9502}{No\+Rush}}, and \mbox{\hyperlink{classStandard_a86aaeac358eac32ae6c536a84fd532ce}{Standard}}.
+
+\Hypertarget{classPriorityShipping_a61f60d497af5ff354208b8a835933fbd}\label{classPriorityShipping_a61f60d497af5ff354208b8a835933fbd} 
+\index{PriorityShipping@{PriorityShipping}!set\_context@{set\_context}}
+\index{set\_context@{set\_context}!PriorityShipping@{PriorityShipping}}
+\doxysubsubsection{\texorpdfstring{set\_context()}{set\_context()}}
+{\footnotesize\ttfamily void Priority\+Shipping\+::set\+\_\+context (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The method to set the context of the shipping state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The package to be assigned. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/state/Priority\+Shipping.\+h\end{DoxyCompactItemize}

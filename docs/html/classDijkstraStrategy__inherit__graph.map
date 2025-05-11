@@ -1,0 +1,7 @@
+<map id="DijkstraStrategy" name="DijkstraStrategy">
+<area shape="rect" id="Node000001" title="this class inhertis from the PathStrategy class and is responsible for generating the dijkstra path t..." alt="" coords="5,152,133,177"/>
+<area shape="rect" id="Node000002" href="$classPathStrategy.html" title="this class inhertis from the IStrategy class and is represents a movement strategy where the entity s..." alt="" coords="16,79,123,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,118,72,152,67,152,67,118"/>
+<area shape="rect" id="Node000003" href="$classIStrategy.html" title="Strategy interface." alt="" coords="29,5,110,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="72,44,72,79,67,79,67,44"/>
+</map>

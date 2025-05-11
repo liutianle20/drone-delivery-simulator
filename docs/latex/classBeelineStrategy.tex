@@ -1,0 +1,79 @@
+\doxysection{Beeline\+Strategy Class Reference}
+\hypertarget{classBeelineStrategy}{}\label{classBeelineStrategy}\index{BeelineStrategy@{BeelineStrategy}}
+
+
+this class inherits from the \doxylink{classIStrategy}{IStrategy} class and is responsible for generating the beeline that the drone will take.  
+
+
+
+
+{\ttfamily \#include $<$Beeline\+Strategy.\+h$>$}
+
+
+
+Inheritance diagram for Beeline\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{classBeelineStrategy__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Beeline\+Strategy\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{classBeelineStrategy__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBeelineStrategy_a450ec8127936df3127e017398cf6bddc}{Beeline\+Strategy}} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} des)
+\begin{DoxyCompactList}\small\item\em Construct a new Beeline Strategy object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classPathStrategy}{Path\+Strategy}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPathStrategy_a91b026397e2b781a78331fa513d75006}{Path\+Strategy}} (std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$ path=\{\})
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classPathStrategy}{Path\+Strategy} Strategy object. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPathStrategy_a820a326674caac78c6059a1ae0536c22}{move}} (\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}entity, double dt)
+\begin{DoxyCompactList}\small\item\em Move toward next position in the path. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classPathStrategy_abe6f2c369cb1df5e242ca234371b805d}{is\+Completed}} ()
+\begin{DoxyCompactList}\small\item\em Check if the trip is completed by seeing if index has reached the end of the path. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classPathStrategy}{Path\+Strategy}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classVector3}{Vector3}} $>$ {\bfseries path}
+\item 
+int {\bfseries index}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+this class inherits from the \doxylink{classIStrategy}{IStrategy} class and is responsible for generating the beeline that the drone will take. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBeelineStrategy_a450ec8127936df3127e017398cf6bddc}\label{classBeelineStrategy_a450ec8127936df3127e017398cf6bddc} 
+\index{BeelineStrategy@{BeelineStrategy}!BeelineStrategy@{BeelineStrategy}}
+\index{BeelineStrategy@{BeelineStrategy}!BeelineStrategy@{BeelineStrategy}}
+\doxysubsubsection{\texorpdfstring{BeelineStrategy()}{BeelineStrategy()}}
+{\footnotesize\ttfamily Beeline\+Strategy\+::\+Beeline\+Strategy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{des }\end{DoxyParamCaption})}
+
+
+
+Construct a new Beeline Strategy object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & Starting position \\
+\hline
+{\em destination} & End destination \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/strategy/Beeline\+Strategy.\+h\end{DoxyCompactItemize}

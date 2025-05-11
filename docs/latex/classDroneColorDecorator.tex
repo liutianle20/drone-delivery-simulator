@@ -1,0 +1,245 @@
+\doxysection{Drone\+Color\+Decorator Class Reference}
+\hypertarget{classDroneColorDecorator}{}\label{classDroneColorDecorator}\index{DroneColorDecorator@{DroneColorDecorator}}
+
+
+Adds visual color state to a \doxylink{classDrone}{Drone} for visual purposes.  
+
+
+
+
+{\ttfamily \#include $<$Drone\+Color\+Decorator.\+h$>$}
+
+
+
+Inheritance diagram for Drone\+Color\+Decorator\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=228pt]{classDroneColorDecorator__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Drone\+Color\+Decorator\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=228pt]{classDroneColorDecorator__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classDroneColorDecorator_a5431310f4070159f1cd3b75530c3ef49}{Drone\+Color\+Decorator}} (\mbox{\hyperlink{classDrone}{Drone}} \texorpdfstring{$\ast$}{*}d, double=0, double=0, double=0)
+\begin{DoxyCompactList}\small\item\em Wrap a \doxylink{classDrone}{Drone} with a \doxylink{classDroneColorDecorator}{Drone\+Color\+Decorator}. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classDroneColorDecorator_ac97352c8a3b328ab326b537b45be9a2a}{get\+Color}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current color of the drone. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDroneColorDecorator_a58d7ed3f9f663339b879fe78225a269d}{set\+Color}} (double h, double s, double l)
+\begin{DoxyCompactList}\small\item\em Sets the color values of the drone. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDroneColorDecorator_a51813c4557fad9cdb23b0110443e39da}{update}} (double dt)
+\begin{DoxyCompactList}\small\item\em Updates the drone\textquotesingle{}s internal state and color based on movement. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDroneColorDecorator_a3687029297d4101d2bde8cc38d10e4bc}{add\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an \doxylink{classIEntityObserver}{IEntity\+Observer} to be notified of updates. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDroneColorDecorator_a0bc5b81d7bc3a1d53e5871b744aa8daa}{remove\+IEntity\+Observer}} (const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an \doxylink{classIEntityObserver}{IEntity\+Observer} from the notification list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDroneColorDecorator_ae3c501ce1858bf1327b6aa4465ccf044}{notify\+IEntity\+Observers}} (const std\+::string \&msg, \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}sender)
+\begin{DoxyCompactList}\small\item\em Notifies all IEntity\+Observers with a message and sender. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classDroneDecorator}{Drone\+Decorator}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classDroneDecorator_aee79ecb5ad53da25f711d4033dc6b40e}{Drone\+Decorator}} (\mbox{\hyperlink{classDrone}{Drone}} \texorpdfstring{$\ast$}{*}d)
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classDroneDecorator}{Drone\+Decorator} wrapping the given \doxylink{classDrone}{Drone}. \end{DoxyCompactList}\item 
+virtual void {\bfseries get\+Next\+Delivery} ()
+\begin{DoxyCompactList}\small\item\em Delegates to the underlying \doxylink{classDrone}{Drone}\textquotesingle{}s \doxylink{classDroneDecorator_a0310bbf38790834d065182d75d4a3040}{get\+Next\+Delivery()}. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classPackage}{Package}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classDroneDecorator_a241bfb7e9d015852f1a3a40a076d8426}{get\+Package}} ()
+\begin{DoxyCompactList}\small\item\em Delegates to the underlying \doxylink{classDrone}{Drone}\textquotesingle{}s \doxylink{classDroneDecorator_a241bfb7e9d015852f1a3a40a076d8426}{get\+Package()}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator$<$ Drone $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classIEntityDecorator_a085a5a4f2a23ca5548bcf03ca40c4418}{IEntity\+Decorator}} (T \texorpdfstring{$\ast$}{*}e)
+\begin{DoxyCompactList}\small\item\em Constructs a decorator wrapping the given \doxylink{classIEntity}{IEntity} derived instantce. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a36850c22de2e68cf6eb3efce6c53ec58}{link\+Model}} (\mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Links this entity to a simulation model, giving it access to the model\textquotesingle{}s public variables and functions. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{classIEntityDecorator_aaf520f157b35ea9cb7a4befa4942e0aa}{get\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the ID of the entity. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntityDecorator_a902d6ade6cc1b209fc1302c55b927e0d}{get\+Position}} () const
+\begin{DoxyCompactList}\small\item\em Gets the position of the entity. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classIEntityDecorator_a43ef1b5777b112021f570269da3bdfc9}{get\+Direction}} () const
+\begin{DoxyCompactList}\small\item\em Gets the direction of the entity. \end{DoxyCompactList}\item 
+virtual const Json\+Object \& \mbox{\hyperlink{classIEntityDecorator_ab1c07cf430c2c86fe85117328965cff6}{get\+Details}} () const
+\begin{DoxyCompactList}\small\item\em Gets the details of the entity. \end{DoxyCompactList}\item 
+virtual std\+::string \mbox{\hyperlink{classIEntityDecorator_aaff427866c3e487ea7cb089a4cff9ea9}{get\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the name of the entity. \end{DoxyCompactList}\item 
+virtual double \mbox{\hyperlink{classIEntityDecorator_aae8d7ba8c75dbba2d247f015e89fdcd5}{get\+Speed}} () const
+\begin{DoxyCompactList}\small\item\em Gets the speed of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_ab212603572c8024a39503c71d1758c91}{set\+Position}} (\mbox{\hyperlink{classVector3}{Vector3}} pos\+\_\+)
+\begin{DoxyCompactList}\small\item\em Sets the position of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_abda8debf7e36898e0955fbea3390527e}{set\+Direction}} (\mbox{\hyperlink{classVector3}{Vector3}} dir\+\_\+)
+\begin{DoxyCompactList}\small\item\em Set the direction of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_af6315e655cb2442864a3f2e6908ce0d2}{set\+Color}} (std\+::string col\+\_\+)
+\begin{DoxyCompactList}\small\item\em Sets the color of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a92073d4210ca66b5989fac3557737f96}{rotate}} (double angle)
+\begin{DoxyCompactList}\small\item\em Rotate the entity around y axis. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_af701400587eff3c5608891cdcaf75656}{add\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Adds an observer to receive notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a4ab63bbc36449d777d080fdf56beb016}{remove\+Observer}} (const \mbox{\hyperlink{classIObserver}{IObserver}} \texorpdfstring{$\ast$}{*}o)
+\begin{DoxyCompactList}\small\item\em Removes an observer so it no longer receives notifications. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classIEntityDecorator_a154bc0472131ac6634e1293de6f76066}{notify\+Observers}} (const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em Notifies all registered observers with a message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classIEntityDecorator}{IEntity\+Decorator$<$ Drone $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+T \texorpdfstring{$\ast$}{*} {\bfseries sub}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Adds visual color state to a \doxylink{classDrone}{Drone} for visual purposes. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classDroneColorDecorator_a5431310f4070159f1cd3b75530c3ef49}\label{classDroneColorDecorator_a5431310f4070159f1cd3b75530c3ef49} 
+\index{DroneColorDecorator@{DroneColorDecorator}!DroneColorDecorator@{DroneColorDecorator}}
+\index{DroneColorDecorator@{DroneColorDecorator}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{DroneColorDecorator()}{DroneColorDecorator()}}
+{\footnotesize\ttfamily Drone\+Color\+Decorator\+::\+Drone\+Color\+Decorator (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classDrone}{Drone}} \texorpdfstring{$\ast$}{*}}]{d,  }\item[{double}]{ = {\ttfamily 0},  }\item[{double}]{ = {\ttfamily 0},  }\item[{double}]{ = {\ttfamily 0} }\end{DoxyParamCaption})}
+
+
+
+Wrap a \doxylink{classDrone}{Drone} with a \doxylink{classDroneColorDecorator}{Drone\+Color\+Decorator}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em d} & The drone to decorate \\
+\hline
+{\em h} & hue value. \\
+\hline
+{\em s} & saturation value. \\
+\hline
+{\em l} & lightness value. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classDroneColorDecorator_a3687029297d4101d2bde8cc38d10e4bc}\label{classDroneColorDecorator_a3687029297d4101d2bde8cc38d10e4bc} 
+\index{DroneColorDecorator@{DroneColorDecorator}!addIEntityObserver@{addIEntityObserver}}
+\index{addIEntityObserver@{addIEntityObserver}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{addIEntityObserver()}{addIEntityObserver()}}
+{\footnotesize\ttfamily void Drone\+Color\+Decorator\+::add\+IEntity\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Adds an \doxylink{classIEntityObserver}{IEntity\+Observer} to be notified of updates. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the observer. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntityDecorator_ab810224e23cdadc5c6e6f840d38c45c9}{IEntity\+Decorator$<$ Drone $>$}}.
+
+\Hypertarget{classDroneColorDecorator_ac97352c8a3b328ab326b537b45be9a2a}\label{classDroneColorDecorator_ac97352c8a3b328ab326b537b45be9a2a} 
+\index{DroneColorDecorator@{DroneColorDecorator}!getColor@{getColor}}
+\index{getColor@{getColor}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{getColor()}{getColor()}}
+{\footnotesize\ttfamily std\+::string Drone\+Color\+Decorator\+::get\+Color (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Gets the current color of the drone. 
+
+\begin{DoxyReturn}{Returns}
+A string representing the drone\textquotesingle{}s color. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntityDecorator_a7b584374aedda9ae2e0a2ff7fbe36e20}{IEntity\+Decorator$<$ Drone $>$}}.
+
+\Hypertarget{classDroneColorDecorator_ae3c501ce1858bf1327b6aa4465ccf044}\label{classDroneColorDecorator_ae3c501ce1858bf1327b6aa4465ccf044} 
+\index{DroneColorDecorator@{DroneColorDecorator}!notifyIEntityObservers@{notifyIEntityObservers}}
+\index{notifyIEntityObservers@{notifyIEntityObservers}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{notifyIEntityObservers()}{notifyIEntityObservers()}}
+{\footnotesize\ttfamily void Drone\+Color\+Decorator\+::notify\+IEntity\+Observers (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{msg,  }\item[{\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Notifies all IEntity\+Observers with a message and sender. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The message to send. \\
+\hline
+{\em sender} & The \doxylink{classIEntity}{IEntity} that triggered the notification. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntityDecorator_a34747313c88aa46e2feb5a6ee0a92538}{IEntity\+Decorator$<$ Drone $>$}}.
+
+\Hypertarget{classDroneColorDecorator_a0bc5b81d7bc3a1d53e5871b744aa8daa}\label{classDroneColorDecorator_a0bc5b81d7bc3a1d53e5871b744aa8daa} 
+\index{DroneColorDecorator@{DroneColorDecorator}!removeIEntityObserver@{removeIEntityObserver}}
+\index{removeIEntityObserver@{removeIEntityObserver}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{removeIEntityObserver()}{removeIEntityObserver()}}
+{\footnotesize\ttfamily void Drone\+Color\+Decorator\+::remove\+IEntity\+Observer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classIEntityObserver}{IEntity\+Observer}} \texorpdfstring{$\ast$}{*}}]{o }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Removes an \doxylink{classIEntityObserver}{IEntity\+Observer} from the notification list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Pointer to the observer. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntityDecorator_a1d1e2b4305cc23f71586e672e278c3f0}{IEntity\+Decorator$<$ Drone $>$}}.
+
+\Hypertarget{classDroneColorDecorator_a58d7ed3f9f663339b879fe78225a269d}\label{classDroneColorDecorator_a58d7ed3f9f663339b879fe78225a269d} 
+\index{DroneColorDecorator@{DroneColorDecorator}!setColor@{setColor}}
+\index{setColor@{setColor}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{setColor()}{setColor()}}
+{\footnotesize\ttfamily void Drone\+Color\+Decorator\+::set\+Color (\begin{DoxyParamCaption}\item[{double}]{h,  }\item[{double}]{s,  }\item[{double}]{l }\end{DoxyParamCaption})}
+
+
+
+Sets the color values of the drone. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em h} & Hue value. \\
+\hline
+{\em s} & Saturation value. \\
+\hline
+{\em l} & Lightness value. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classDroneColorDecorator_a51813c4557fad9cdb23b0110443e39da}\label{classDroneColorDecorator_a51813c4557fad9cdb23b0110443e39da} 
+\index{DroneColorDecorator@{DroneColorDecorator}!update@{update}}
+\index{update@{update}!DroneColorDecorator@{DroneColorDecorator}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void Drone\+Color\+Decorator\+::update (\begin{DoxyParamCaption}\item[{double}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Updates the drone\textquotesingle{}s internal state and color based on movement. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & Delta time. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classIEntityDecorator_ac70aaaf7f4df241d476e1516920c19d8}{IEntity\+Decorator$<$ Drone $>$}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/entity/decorator/Drone\+Color\+Decorator.\+h\end{DoxyCompactItemize}

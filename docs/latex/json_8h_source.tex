@@ -1,0 +1,300 @@
+\doxysection{json.\+h}
+\hypertarget{json_8h_source}{}\label{json_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/util/json.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/util/json.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ UTIL\_JSON\_H\_}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ UTIL\_JSON\_H\_}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <initializer\_list>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}picojson.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }JsonObject;}
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }JsonArray;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classJsonValue}{JsonValue}}\ \{}
+\DoxyCodeLine{00020\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \mbox{\hyperlink{classJsonValue_aba2587eefca1ad50f946b0202bda7767}{JsonValue}}()\ :\ v()\ \{\}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00030\ \ \ \mbox{\hyperlink{classJsonValue_a2d7247fb598a73e869860ad2761592d0}{JsonValue}}(picojson::value\ val)\ :\ v(std::move(val))\ \{\}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00036\ \ \ \mbox{\hyperlink{classJsonValue_a1d750ede997f52ad5d14b017defee161}{JsonValue}}(\textcolor{keywordtype}{double}\ d)\ :\ v(d)\ \{\}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00042\ \ \ \mbox{\hyperlink{classJsonValue_a4cef343451fd40dc75e16b85cac05c99}{JsonValue}}(\textcolor{keywordtype}{int}\ i)\ :\ v(static\_cast<double>(i))\ \{\}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00048\ \ \ \mbox{\hyperlink{classJsonValue_a93b339fa11278516bae0d59474eb63ad}{JsonValue}}(\textcolor{keyword}{const}\ std::string\&\ s)\ :\ v(s)\ \{\}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00054\ \ \ \mbox{\hyperlink{classJsonValue_a455c595b6d1990de28075dc85674acd0}{JsonValue}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ s)\ :\ v(s)\ \{\}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00060\ \ \ \mbox{\hyperlink{classJsonValue_a3e344ebc5c812a4486cbd11f981a5e6d}{JsonValue}}(\textcolor{keywordtype}{bool}\ b)\ :\ v(b)\ \{\}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00066\ \ \ \mbox{\hyperlink{classJsonValue_a757a47963e35343a77d0928521eddfc1}{JsonValue}}(\textcolor{keyword}{const}\ JsonObject\&\ o);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00072\ \ \ \mbox{\hyperlink{classJsonValue_a0fd64eab24f02b6899d13d8f7d75aa78}{JsonValue}}(\textcolor{keyword}{const}\ JsonArray\&\ a);}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \ \ \mbox{\hyperlink{classJsonValue_a74f1a775887186f223860164220678c0}{\string~JsonValue}}();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00083\ \ \ \mbox{\hyperlink{classJsonValue_ae833dcb93c1c5e1f67c31884ec3ab3eb}{JsonValue}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ other);}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00090\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_af4a50170bc70abc2169d68f02a702220}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ other);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00096\ \ \ \mbox{\hyperlink{classJsonValue_a4e4559eb88c75fa0a2e492708f34b4d8}{JsonValue}}(\mbox{\hyperlink{classJsonValue}{JsonValue}}\&\&\ other);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00103\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_a921eb0908b53660c9d651eec2217aecc}{operator=}}(\mbox{\hyperlink{classJsonValue}{JsonValue}}\&\&\ other)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00112\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ \mbox{\hyperlink{classJsonValue_a3e5b1bfbf47b31a77adc87435a120e1d}{fromReference}}(picojson::value\&\ v);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00117\ \ \ picojson::value\&\ \mbox{\hyperlink{classJsonValue_a571b1a9da9eb9602f3cbbead698a879d}{getValue}}()\ \{\ \textcolor{keywordflow}{return}\ isRef\ ?\ ref.get()\ :\ v;\ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00122\ \ \ \textcolor{keyword}{const}\ picojson::value\&\ \mbox{\hyperlink{classJsonValue_a5a5b841a43d3d0de9420e768802f8c5d}{getValue}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ isRef\ ?\ ref.get()\ :\ v;\ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \textcolor{comment}{//\ DOUBLE}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00129\ \ \ \textcolor{keyword}{operator}\ double()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ get<double>();\ \}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00135\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_ac7ecce1f706a028e5f308b9ef626e973}{operator=}}(\textcolor{keywordtype}{double}\ d)\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ set(d);}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00138\ \ \ \}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \textcolor{comment}{//\ FLOAT}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00145\ \ \ \textcolor{keyword}{operator}\ float()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(get<double>());\ \}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00151\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_a580234ad57caeccadc714837dd9cde2c}{operator=}}(\textcolor{keywordtype}{float}\ f)\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ set(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(f));}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00154\ \ \ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \textcolor{comment}{//\ INT}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00161\ \ \ \textcolor{keyword}{operator}\ int()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(get<double>());\ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00167\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_acb0ba0108589bd6d5616fe6c59479b4f}{operator=}}(\textcolor{keywordtype}{int}\ i)\ \{}
+\DoxyCodeLine{00168\ \ \ \ \ set(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(i));}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00170\ \ \ \}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \textcolor{comment}{//\ STRING}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00177\ \ \ \textcolor{keyword}{operator}\ std::string()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ get<std::string>();\ \}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00183\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_ab374046aed8dada420cdd715d2add9f1}{operator=}}(\textcolor{keyword}{const}\ std::string\&\ s)\ \{}
+\DoxyCodeLine{00184\ \ \ \ \ set(s);}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00186\ \ \ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00192\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_a46dab4e93f7118c2ff7df686dafd5df3}{operator=}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ s)\ \{}
+\DoxyCodeLine{00193\ \ \ \ \ set(s);}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00195\ \ \ \}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \ \ \textcolor{comment}{//\ BOOL}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00202\ \ \ \textcolor{keyword}{operator}\ bool()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ get<bool>();\ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00208\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_a0b231db8d979cceb93af2f7931c695ff}{operator=}}(\textcolor{keywordtype}{bool}\ b)\ \{}
+\DoxyCodeLine{00209\ \ \ \ \ set(b);}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00211\ \ \ \}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \textcolor{comment}{//\ JSON\ OBJECT}}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00218\ \ \ \textcolor{keyword}{operator}\ JsonObject()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00224\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_a6a36af1cacf350d3375243d23baa4536}{operator=}}(\textcolor{keyword}{const}\ JsonObject\&\ o);}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \ \ \textcolor{comment}{//\ JSON\ ARRAY}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00231\ \ \ \textcolor{keyword}{operator}\ JsonArray()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00237\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_a302cf9ee031375e8db9b4f689ce542c7}{operator=}}(\textcolor{keyword}{const}\ JsonArray\&\ a);}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00243\ \ \ std::string\ \mbox{\hyperlink{classJsonValue_ab5bc3a73f63fdb97c845c3e3c773367d}{toString}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classJsonValue_a571b1a9da9eb9602f3cbbead698a879d}{getValue}}().serialize();\ \}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00246\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00247\ \ \ T\ get()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classJsonValue_a571b1a9da9eb9602f3cbbead698a879d}{getValue}}().get<T>();}
+\DoxyCodeLine{00249\ \ \ \}}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00252\ \ \ \textcolor{keywordtype}{void}\ set(\textcolor{keyword}{const}\ T\&\ t)\ \{}
+\DoxyCodeLine{00253\ \ \ \ \ \mbox{\hyperlink{classJsonValue_a571b1a9da9eb9602f3cbbead698a879d}{getValue}}()\ =\ picojson::value(t);}
+\DoxyCodeLine{00254\ \ \ \}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \textcolor{keyword}{union\ }\{}
+\DoxyCodeLine{00257\ \ \ \ \ picojson::value\ v;}
+\DoxyCodeLine{00258\ \ \ \ \ std::reference\_wrapper<picojson::value>\ ref;}
+\DoxyCodeLine{00259\ \ \ \};}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \ \ \textcolor{keywordtype}{bool}\ isRef\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00262\ \};}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00268\ \textcolor{keyword}{class\ }JsonObject\ \{}
+\DoxyCodeLine{00269\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00273\ \ \ JsonObject()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00279\ \ \ JsonObject(picojson::object\ obj)\ :\ obj(std::move(obj))\ \{\}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00294\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ operator[](\textcolor{keyword}{const}\ std::string\&\ key)\ \{}
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classJsonValue_a3e5b1bfbf47b31a77adc87435a120e1d}{JsonValue::fromReference}}(obj[key]);}
+\DoxyCodeLine{00296\ \ \ \}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00310\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ operator[](\textcolor{keyword}{const}\ std::string\&\ key)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ obj.at(key);\ \}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00315\ \ \ picojson::object\&\ getObject()\ \{\ \textcolor{keywordflow}{return}\ obj;\ \}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00320\ \ \ \textcolor{keyword}{const}\ picojson::object\&\ getObject()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ obj;\ \}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00326\ \ \ std::string\ toString()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ picojson::value(obj).serialize();\ \}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00333\ \ \ \textcolor{keywordtype}{bool}\ contains(\textcolor{keyword}{const}\ std::string\&\ key)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{keywordflow}{return}\ obj.find(key)\ !=\ obj.end();}
+\DoxyCodeLine{00335\ \ \ \}}
+\DoxyCodeLine{00336\ }
+\DoxyCodeLine{00340\ \ \ std::vector<std::string>\ getKeys()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00342\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00343\ \ \ picojson::object\ obj;}
+\DoxyCodeLine{00344\ \};}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00350\ \textcolor{keyword}{class\ }JsonArray\ \{}
+\DoxyCodeLine{00351\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00355\ \ \ JsonArray()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00361\ \ \ JsonArray(picojson::array\ arr)\ :\ arr(std::move(arr))\ \{\}}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00371\ \ \ JsonArray(\textcolor{keyword}{const}\ std::initializer\_list<JsonValue>\ ls)\ \{}
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ val\ :\ ls)\ push(val);}
+\DoxyCodeLine{00373\ \ \ \}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00379\ \ \ \textcolor{keyword}{explicit}\ JsonArray(\textcolor{keywordtype}{int}\ size)\ :\ arr(size)\ \{\}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00384\ \ \ picojson::array\&\ getArray()\ \{\ \textcolor{keywordflow}{return}\ arr;\ \}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00389\ \ \ \textcolor{keyword}{const}\ picojson::array\&\ getArray()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ arr;\ \}}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00395\ \ \ std::string\ toString()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ picojson::value(arr).serialize();\ \}}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00410\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ operator[](\textcolor{keywordtype}{int}\ idx)\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classJsonValue_a3e5b1bfbf47b31a77adc87435a120e1d}{JsonValue::fromReference}}(arr[idx]);\ \}}
+\DoxyCodeLine{00411\ }
+\DoxyCodeLine{00427\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ operator[](\textcolor{keywordtype}{int}\ idx)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ arr.at(idx);\ \}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00436\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ at(\textcolor{keywordtype}{int}\ idx)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ arr.at(idx);\ \}}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00447\ \ \ \textcolor{keywordtype}{void}\ push(\textcolor{keyword}{const}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ val)\ \{\ arr.push\_back(val.\mbox{\hyperlink{classJsonValue_a571b1a9da9eb9602f3cbbead698a879d}{getValue}}());\ \}}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00452\ \ \ \textcolor{keywordtype}{int}\ size()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ arr.size();\ \}}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00458\ \ \ \textcolor{keywordtype}{void}\ resize(\textcolor{keywordtype}{int}\ size)\ \{\ arr.resize(size);\ \}}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00460\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00461\ \ \ picojson::array\ arr;}
+\DoxyCodeLine{00462\ \};}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue_a74f1a775887186f223860164220678c0}{JsonValue::\string~JsonValue}}()\ \{}
+\DoxyCodeLine{00465\ \ \ \textcolor{keywordflow}{if}\ (!isRef)\ \{}
+\DoxyCodeLine{00466\ \ \ \ \ v.\string~value();}
+\DoxyCodeLine{00467\ \ \ \}}
+\DoxyCodeLine{00468\ \}}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00470\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue_aba2587eefca1ad50f946b0202bda7767}{JsonValue::JsonValue}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ other)\ \{}
+\DoxyCodeLine{00471\ \ \ isRef\ =\ other.isRef;}
+\DoxyCodeLine{00472\ \ \ \textcolor{keywordflow}{if}\ (isRef)\ \{}
+\DoxyCodeLine{00473\ \ \ \ \ ref\ =\ other.ref;}
+\DoxyCodeLine{00474\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00475\ \ \ \ \ v\ =\ other.v;}
+\DoxyCodeLine{00476\ \ \ \}}
+\DoxyCodeLine{00477\ \}}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_af4a50170bc70abc2169d68f02a702220}{JsonValue::operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ other)\ \{}
+\DoxyCodeLine{00480\ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&other)\ \{}
+\DoxyCodeLine{00481\ \ \ \ \ isRef\ =\ other.isRef;}
+\DoxyCodeLine{00482\ \ \ \ \ \textcolor{keywordflow}{if}\ (isRef)\ \{}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ ref\ =\ other.ref;}
+\DoxyCodeLine{00484\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ v\ =\ other.v;}
+\DoxyCodeLine{00486\ \ \ \ \ \}}
+\DoxyCodeLine{00487\ \ \ \}}
+\DoxyCodeLine{00488\ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00489\ \}}
+\DoxyCodeLine{00490\ }
+\DoxyCodeLine{00491\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue_aba2587eefca1ad50f946b0202bda7767}{JsonValue::JsonValue}}(\mbox{\hyperlink{classJsonValue}{JsonValue}}\&\&\ other)\ \{}
+\DoxyCodeLine{00492\ \ \ isRef\ =\ other.isRef;}
+\DoxyCodeLine{00493\ \ \ \textcolor{keywordflow}{if}\ (isRef)\ \{}
+\DoxyCodeLine{00494\ \ \ \ \ ref\ =\ other.ref;}
+\DoxyCodeLine{00495\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00496\ \ \ \ \ v\ =\ std::move(other.v);}
+\DoxyCodeLine{00497\ \ \ \}}
+\DoxyCodeLine{00498\ \}}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00500\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_af4a50170bc70abc2169d68f02a702220}{JsonValue::operator=}}(\mbox{\hyperlink{classJsonValue}{JsonValue}}\&\&\ other)\ \textcolor{keyword}{noexcept}\ \{}
+\DoxyCodeLine{00501\ \ \ isRef\ =\ other.isRef;}
+\DoxyCodeLine{00502\ \ \ \textcolor{keywordflow}{if}\ (isRef)\ \{}
+\DoxyCodeLine{00503\ \ \ \ \ ref\ =\ other.ref;}
+\DoxyCodeLine{00504\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00505\ \ \ \ \ v\ =\ std::move(other.v);}
+\DoxyCodeLine{00506\ \ \ \}}
+\DoxyCodeLine{00507\ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00508\ \}}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00510\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ \mbox{\hyperlink{classJsonValue_a3e5b1bfbf47b31a77adc87435a120e1d}{JsonValue::fromReference}}(picojson::value\&\ v)\ \{}
+\DoxyCodeLine{00511\ \ \ \mbox{\hyperlink{classJsonValue}{JsonValue}}\ val;}
+\DoxyCodeLine{00512\ \ \ val.ref\ =\ v;}
+\DoxyCodeLine{00513\ \ \ val.isRef\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00514\ \ \ \textcolor{keywordflow}{return}\ val;}
+\DoxyCodeLine{00515\ \}}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00517\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_af4a50170bc70abc2169d68f02a702220}{JsonValue::operator=}}(\textcolor{keyword}{const}\ JsonObject\&\ o)\ \{}
+\DoxyCodeLine{00518\ \ \ set(o.getObject());}
+\DoxyCodeLine{00519\ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00520\ \}}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00522\ \textcolor{keyword}{inline}\ JsonValue::operator\ JsonObject()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00523\ \ \ \textcolor{keywordflow}{return}\ \{get<picojson::object>()\};}
+\DoxyCodeLine{00524\ \}}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ \mbox{\hyperlink{classJsonValue_af4a50170bc70abc2169d68f02a702220}{JsonValue::operator=}}(\textcolor{keyword}{const}\ JsonArray\&\ a)\ \{}
+\DoxyCodeLine{00527\ \ \ set(a.getArray());}
+\DoxyCodeLine{00528\ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00529\ \}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \textcolor{keyword}{inline}\ JsonValue::operator\ JsonArray()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00532\ \ \ \textcolor{keywordflow}{return}\ \{get<picojson::array>()\};}
+\DoxyCodeLine{00533\ \}}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue_aba2587eefca1ad50f946b0202bda7767}{JsonValue::JsonValue}}(\textcolor{keyword}{const}\ JsonObject\&\ o)\ :\ v(o.getObject())\ \{\}}
+\DoxyCodeLine{00536\ }
+\DoxyCodeLine{00537\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{classJsonValue_aba2587eefca1ad50f946b0202bda7767}{JsonValue::JsonValue}}(\textcolor{keyword}{const}\ JsonArray\&\ a)\ :\ v(a.getArray())\ \{\}}
+\DoxyCodeLine{00538\ }
+\DoxyCodeLine{00539\ \textcolor{keyword}{inline}\ std::vector<std::string>\ JsonObject::getKeys()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00540\ \ \ std::vector<std::string>\ keys;}
+\DoxyCodeLine{00541\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ kv\ :\ obj)\ \{}
+\DoxyCodeLine{00542\ \ \ \ \ keys.push\_back(kv.first);}
+\DoxyCodeLine{00543\ \ \ \}}
+\DoxyCodeLine{00544\ \ \ \textcolor{keywordflow}{return}\ keys;}
+\DoxyCodeLine{00545\ \}}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00550\ \textcolor{keyword}{inline}\ std::ostream\&\ operator<<(std::ostream\&\ os,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classJsonValue}{JsonValue}}\&\ val)\ \{}
+\DoxyCodeLine{00551\ \ \ os\ <<\ val.\mbox{\hyperlink{classJsonValue_ab5bc3a73f63fdb97c845c3e3c773367d}{toString}}();}
+\DoxyCodeLine{00552\ \ \ \textcolor{keywordflow}{return}\ os;}
+\DoxyCodeLine{00553\ \}}
+\DoxyCodeLine{00554\ }
+\DoxyCodeLine{00558\ \textcolor{keyword}{inline}\ std::ostream\&\ operator<<(std::ostream\&\ os,\ \textcolor{keyword}{const}\ JsonObject\&\ obj)\ \{}
+\DoxyCodeLine{00559\ \ \ os\ <<\ obj.toString();}
+\DoxyCodeLine{00560\ \ \ \textcolor{keywordflow}{return}\ os;}
+\DoxyCodeLine{00561\ \}}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00566\ \textcolor{keyword}{inline}\ std::ostream\&\ operator<<(std::ostream\&\ os,\ \textcolor{keyword}{const}\ JsonArray\&\ array)\ \{}
+\DoxyCodeLine{00567\ \ \ os\ <<\ array.toString();}
+\DoxyCodeLine{00568\ \ \ \textcolor{keywordflow}{return}\ os;}
+\DoxyCodeLine{00569\ \}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ UTIL\_JSON\_H\_}}
+
+\end{DoxyCode}

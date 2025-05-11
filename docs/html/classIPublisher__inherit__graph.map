@@ -1,0 +1,23 @@
+<map id="IPublisher" name="IPublisher">
+<area shape="rect" id="Node000001" title="Interface for entities that can publish notifications to observers." alt="" coords="339,5,426,31"/>
+<area shape="rect" id="Node000002" href="$classDataCollection.html" title="Collects data for a run of the simulation." alt="" coords="207,79,326,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,40,287,81,284,76,351,35"/>
+<area shape="rect" id="Node000003" href="$classIEntity.html" title="Represents an entity in a physical system." alt="" coords="351,79,415,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="385,44,385,79,380,79,380,44"/>
+<area shape="rect" id="Node000011" href="$classShippingQueue.html" title="The data structure that manages the shipping queue for packages." alt="" coords="439,79,559,104"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="414,35,481,76,478,81,411,40"/>
+<area shape="rect" id="Node000004" href="$classDrone.html" title="Represents a drone in a physical system. Drones move using euler integration based on a specified vel..." alt="" coords="5,152,67,177"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="338,107,338,107,208,130,79,155,67,157,66,152,78,149,207,125,337,101,337,101"/>
+<area shape="rect" id="Node000005" href="$classHelicopter.html" title=" " alt="" coords="91,152,181,177"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="338,108,176,155,175,149,337,103"/>
+<area shape="rect" id="Node000006" href="$classHuman.html" title=" " alt="" coords="205,152,275,177"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="349,112,265,154,262,149,346,108"/>
+<area shape="rect" id="Node000007" href="$classIEntityDecorator.html" title="Generic decorator for any class derived from IEntity." alt="" coords="299,152,466,177"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="385,118,385,152,380,152,380,118"/>
+<area shape="rect" id="Node000008" href="$classPackage.html" title=" " alt="" coords="491,152,568,177"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="419,107,506,149,504,154,417,112"/>
+<area shape="rect" id="Node000009" href="$classRobot.html" title="Represents a robot in a physical system." alt="" coords="593,152,653,177"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="429,103,593,152,592,157,427,109"/>
+<area shape="rect" id="Node000010" href="$classSkyReaper.html" title="An adversarial entity that pursues drones and attempts to decrypt their packages. Moves in euler spac..." alt="" coords="677,152,768,177"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="429,102,677,152,676,157,428,107"/>
+</map>

@@ -1,0 +1,30 @@
+\doxysection{Weather\+Control.\+h}
+\hypertarget{WeatherControl_8h_source}{}\label{WeatherControl_8h_source}\index{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/WeatherControl.h@{/home/liu02786/csci-\/3081w-\/s25/team-\/010-\/28-\/finalproject/service/include/simulationmodel/WeatherControl.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ WEATHER\_CONTROL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ WEATHER\_CONTROL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}math/vector3.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classWeatherControl}{WeatherControl}}\ \{}
+\DoxyCodeLine{00017\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classWeatherControl}{WeatherControl}}*\ \mbox{\hyperlink{classWeatherControl_ab6028252bb3edc5ac75780367d0867a4}{getInstance}}();}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWeatherControl_a4c61b3b01dce37f3b50ebeecc29543fe}{update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classWeatherControl_aba0830a3705112a5f8efb69c3f417c27}{getWindVector}}()\ \{\ \textcolor{keywordflow}{return}\ windVector;\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00038\ \ \ \mbox{\hyperlink{classWeatherControl}{WeatherControl}}();}
+\DoxyCodeLine{00039\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classWeatherControl}{WeatherControl}}*\ instance;}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{double}\ timeSinceUpdate\ =\ 0;}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{double}\ updateInterval\ =\ 1;}
+\DoxyCodeLine{00042\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ windVector\ =\ \{0,\ 0,\ 0\};}
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
