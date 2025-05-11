@@ -1,4 +1,5 @@
 #include "ShippingQueue.h"
+
 #include <iostream>
 
 void ShippingQueue::addPackage(Package* package) {
@@ -16,29 +17,33 @@ void ShippingQueue::addPackage(Package* package) {
 
 void ShippingQueue::removePackage(Package* package) {
   if (package->getPriority() == 1) {
-    noRush.erase(std::remove(noRush.begin(), noRush.end(), package), noRush.end());
+    noRush.erase(std::remove(noRush.begin(), noRush.end(), package),
+                 noRush.end());
     notifyObservers(package->getName() + " is removed from No Rush Queue");
   } else if (package->getPriority() == 2) {
-    standard.erase(std::remove(standard.begin(), standard.end(), package), standard.end());
+    standard.erase(std::remove(standard.begin(), standard.end(), package),
+                   standard.end());
     notifyObservers(package->getName() + " is removed from Standard Queue");
   } else if (package->getPriority() == 3) {
-    expedited.erase(std::remove(expedited.begin(), expedited.end(), package), expedited.end());
+    expedited.erase(std::remove(expedited.begin(), expedited.end(), package),
+                    expedited.end());
     notifyObservers(package->getName() + " is removed from Expedited Queue");
   }
 }
 
-void ShippingQueue::changePriority(Package* package, PriorityShipping* newPriority) {
-    if (package->getPriority() == newPriority->getLevel()) {
-        // No need to change priority
-        return;
-    }
-    removePackage(package);
-    package->changePriority(newPriority);
-    addPackage(package);
+void ShippingQueue::changePriority(Package* package,
+                                   PriorityShipping* newPriority) {
+  if (package->getPriority() == newPriority->getLevel()) {
+    // No need to change priority
+    return;
+  }
+  removePackage(package);
+  package->changePriority(newPriority);
+  addPackage(package);
 }
 
 Package* ShippingQueue::getNextDelivery() {
-	Package* nextDelivery = nullptr;
+  Package* nextDelivery = nullptr;
   if (!expedited.empty()) {
     nextDelivery = expedited.front();
   } else if (!standard.empty()) {

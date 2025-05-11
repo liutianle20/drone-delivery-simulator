@@ -7,12 +7,12 @@
 #include "AstarStrategy.h"
 #include "BeelineStrategy.h"
 #include "BfsStrategy.h"
+#include "DataCollection.h"
 #include "DfsStrategy.h"
 #include "DijkstraStrategy.h"
 #include "Package.h"
 #include "SimulationModel.h"
 #include "WeatherControl.h"
-#include "DataCollection.h"
 
 Drone::Drone(const JsonObject& obj) : IEntity(obj) { available = true; }
 
@@ -30,11 +30,13 @@ void Drone::getNextDelivery() {
       model->getShippingQueue();
 
       std::string message = "";
-      // check for encrypted package 
-      if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(package)) {
+      // check for encrypted package
+      if (auto* encrypted =
+              dynamic_cast<PackageEncryptionDecorator*>(package)) {
         std::string encryption = encrypted->getEncryptionName();
         // display additional encryption information
-        message = getName() + " heading to: " + package->getName() + " with " + encryption;
+        message = getName() + " heading to: " + package->getName() + " with " +
+                  encryption;
       } else {
         message = getName() + " heading to: " + package->getName();
       }
@@ -73,15 +75,16 @@ void Drone::update(double dt) {
   std::string skyreaperMessage = "SkyReaperProximityAlert: ";
   notifyIEntityObservers(skyreaperMessage, this);
   // engaged with skyreaper logic
-  if (engaged){
-    if (conflictEnded && !losePackage){
-      std::string message = getName() + " kept this safe: " + package->getName();
+  if (engaged) {
+    if (conflictEnded && !losePackage) {
+      std::string message =
+          getName() + " kept this safe: " + package->getName();
       notifyObservers(message);
       engaged = false;
       conflictEnded = false;
       losePackage = false;
     }
-    if (conflictEnded && losePackage){
+    if (conflictEnded && losePackage) {
       std::string message = getName() + " lost package: " + package->getName();
       notifyObservers(message);
       delete toFinalDestination;
@@ -90,8 +93,8 @@ void Drone::update(double dt) {
       conflictEnded = false;
       losePackage = false;
       // tell simulation model the package should be deleted
-      
-      auto *encrypted = dynamic_cast<PackageEncryptionDecorator *>(getPackage());
+
+      auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(getPackage());
       encrypted->confiscated = true;
       package = nullptr;
       available = true;

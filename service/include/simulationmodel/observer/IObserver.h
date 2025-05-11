@@ -8,7 +8,7 @@
  */
 class IObserver {
  public:
-   /**
+  /**
    * @brief Receives notifications with a sender entity.
    * @param msg The notification message
    */

@@ -17,8 +17,10 @@ class PriorityShipping {
    */
   PriorityShipping(Package* p) : package(p) {}
   /**
-   * @brief Virtual method to get the shipping level according to the derived class.
-   * @return The shipping level of the package. 1: Standard, 2: Express, 3: Priority.
+   * @brief Virtual method to get the shipping level according to the derived
+   * class.
+   * @return The shipping level of the package. 1: Standard, 2: Express, 3:
+   * Priority.
    */
   virtual int getLevel() = 0;
   /**

@@ -10,12 +10,12 @@
  */
 class DroneDecorator : public IEntityDecorator<Drone> {
  public:
-   /**
+  /**
    * @brief Constructs a DroneDecorator wrapping the given Drone.
    * @param d The Drone to decorate.
    */
   DroneDecorator(Drone* d) : IEntityDecorator(d) {}
-    /**
+  /**
    * @brief Delegates to the underlying Drone's getNextDelivery().
    */
   virtual void getNextDelivery() { return sub->getNextDelivery(); };

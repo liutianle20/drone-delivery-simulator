@@ -11,20 +11,20 @@
  */
 class IPublisher {
  public:
-   /**
+  /**
    * @brief Adds an observer to receive notifications.
    * @param o Pointer to the IObserver to add.
    */
   virtual void addObserver(const IObserver* o);
-    /**
+  /**
    * @brief Removes an observer so it no longer receives notifications.
    * @param o Pointer to the IObserver to remove.
    */
   virtual void removeObserver(const IObserver* o);
   /**
- * @brief Notifies all registered observers with a message
- * @param message The notification message.
- */
+   * @brief Notifies all registered observers with a message
+   * @param message The notification message.
+   */
   virtual void notifyObservers(const std::string& message);
 
  private:

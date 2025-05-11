@@ -8,7 +8,7 @@
  * @brief The Standard shipping state for a package.
  */
 class Standard : public PriorityShipping {
-public:
+ public:
   /**
    * @brief Constructor that assigns a package to the Standard shipping state.
    * @param p The package to be assigned.
@@ -19,7 +19,7 @@ public:
    * @return 2: Standard.
    */
   int getLevel() override {
-    return 2; // Standard shipping level
+    return 2;  // Standard shipping level
   }
 };
 #endif

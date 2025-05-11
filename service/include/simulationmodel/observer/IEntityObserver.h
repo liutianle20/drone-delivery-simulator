@@ -15,7 +15,8 @@ class IEntityObserver {
    * @param msg The notification message
    * @param sender The notifying entity
    */
-  virtual void notifyWithSender(const std::string& message, IEntity* sender) const = 0;
+  virtual void notifyWithSender(const std::string& message,
+                                IEntity* sender) const = 0;
 };
 
 #endif

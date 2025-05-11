@@ -2,16 +2,18 @@
 #define SHIIPPINGQUEUE_H
 
 #include <vector>
-#include "observer/IPublisher.h"
-#include "PriorityShipping.h"
+
 #include "Package.h"
+#include "PriorityShipping.h"
+#include "observer/IPublisher.h"
 #include "util/json.h"
 
 /**
  * @class ShippingQueue
  * @brief The data structure that manages the shipping queue for packages.
- * 
- * The ShippingQueue object has e queues, representing shipping queue in 3 different states.
+ *
+ * The ShippingQueue object has e queues, representing shipping queue in 3
+ * different states.
  */
 class ShippingQueue : public IPublisher {
  public:
@@ -20,7 +22,8 @@ class ShippingQueue : public IPublisher {
    */
   ShippingQueue() = default;
   /**
-   * @brief Changes the priority of a package to a new priority, removing it from the old queue and adding it to the new one.
+   * @brief Changes the priority of a package to a new priority, removing it
+   * from the old queue and adding it to the new one.
    * @param package The package to change the priority of.
    * @param newPriority The new priority shipping state for the package.
    */
@@ -36,7 +39,8 @@ class ShippingQueue : public IPublisher {
    */
   void removePackage(Package* package);
   /**
-   * @brief Gets the next package to be delivered based on priority. The drone calls this method to acqure the next package to deliver.
+   * @brief Gets the next package to be delivered based on priority. The drone
+   * calls this method to acqure the next package to deliver.
    */
   Package* getNextDelivery();
   /**

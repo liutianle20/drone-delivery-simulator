@@ -50,7 +50,7 @@ void Package::setPriority(PriorityShipping* priority) {
     notifyObservers(getName() + " is set to Standard");
   } else if (priority->getLevel() == 3) {
     notifyObservers(getName() + " is set to Expedited");
-  } 
+  }
 }
 
 void Package::changePriority(PriorityShipping* newPriority) {

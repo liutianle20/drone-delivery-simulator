@@ -4,8 +4,8 @@
 #include <vector>
 
 #include "Graph.h"
-#include "IPublisher.h"
 #include "IEntityPublisher.h"
+#include "IPublisher.h"
 #include "math/vector3.h"
 #include "util/json.h"
 
@@ -20,7 +20,7 @@ class SimulationModel;
  * in the physical system. Subclasses of IEntity can override the `Update`
  * function to implement their own movement behavior.
  */
-class IEntity : public IPublisher, public IEntityPublisher{
+class IEntity : public IPublisher, public IEntityPublisher {
  public:
   /**
    * @brief Constructor that assigns a unique ID to the entity.
@@ -118,7 +118,7 @@ class IEntity : public IPublisher, public IEntityPublisher{
   virtual void update(double dt) = 0;
 
   /**
-   * @brief Gets an enitity's durability. 
+   * @brief Gets an enitity's durability.
    * @return Durability, which is 100 by default.
    */
   virtual double getDurability() const { return 100.0; }

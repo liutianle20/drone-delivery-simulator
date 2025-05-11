@@ -1,5 +1,6 @@
-#include <random>
 #include "WeatherControl.h"
+
+#include <random>
 
 #define SIGMA 2
 #define WIND_BOUND 9
@@ -8,36 +9,34 @@ std::random_device rd;
 std::mt19937 gen(rd());
 std::normal_distribution<double> dist(0.0, SIGMA);
 
-WeatherControl::WeatherControl()
-  : timeSinceUpdate(0)
-{}
+WeatherControl::WeatherControl() : timeSinceUpdate(0) {}
 
 WeatherControl* WeatherControl::instance = nullptr;
 
 WeatherControl* WeatherControl::getInstance() {
-    if (instance == nullptr) {
-        instance = new WeatherControl();
-    }
+  if (instance == nullptr) {
+    instance = new WeatherControl();
+  }
 
-    return instance;
+  return instance;
 }
 
 void WeatherControl::update(double dt) {
-    timeSinceUpdate += dt;
+  timeSinceUpdate += dt;
 
-    if (timeSinceUpdate >= updateInterval) {
-        timeSinceUpdate = 0;
+  if (timeSinceUpdate >= updateInterval) {
+    timeSinceUpdate = 0;
 
-        // Random number generator
-        double deltaX = dist(gen);
-        double deltaZ = dist(gen);
+    // Random number generator
+    double deltaX = dist(gen);
+    double deltaZ = dist(gen);
 
-        // Update the wind vector
-        windVector = windVector + Vector3(deltaX, 0, deltaZ);
+    // Update the wind vector
+    windVector = windVector + Vector3(deltaX, 0, deltaZ);
 
-        // Bound wind vector
-        if (windVector.magnitude() > WIND_BOUND) {
-            windVector = windVector * (WIND_BOUND / windVector.magnitude());
-        }
+    // Bound wind vector
+    if (windVector.magnitude() > WIND_BOUND) {
+      windVector = windVector * (WIND_BOUND / windVector.magnitude());
     }
+  }
 }

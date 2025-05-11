@@ -7,7 +7,6 @@
 #include "IStrategy.h"
 #include "math/vector3.h"
 
-
 class Package;
 
 // Represents a drone in a physical system.
@@ -18,7 +17,7 @@ class Package;
  * @brief Represents a drone in a physical system. Drones move using euler
  * integration based on a specified velocity and direction.
  */
-class Drone : public IEntity{
+class Drone : public IEntity {
  public:
   /**
    * @brief Drones are created with a name
@@ -59,7 +58,6 @@ class Drone : public IEntity{
    */
   Drone& operator=(const Drone& drone) = delete;
 
-
   bool engaged = false;
   bool losePackage = false;
   bool conflictEnded = false;
@@ -72,7 +70,6 @@ class Drone : public IEntity{
   IStrategy* toPackage = nullptr;
   IStrategy* toFinalDestination = nullptr;
   // engaged: drone is being paused by SkyReaper
-  
 };
 
 #endif

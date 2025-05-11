@@ -3,8 +3,8 @@
 
 #include <vector>
 
-#include "SkyReaper.h"
 #include "IEntityFactory.h"
+#include "SkyReaper.h"
 
 /**
  *@brief SkyReaper Factory to produce SkyReaper class.

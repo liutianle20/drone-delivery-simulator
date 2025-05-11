@@ -1,20 +1,18 @@
 #include "SimulationModel.h"
 
+#include <cstdlib>
+#include <ctime>
+
 #include "DroneFactory.h"
 #include "Expedited.h"
 #include "HelicopterFactory.h"
 #include "HumanFactory.h"
 #include "NoRush.h"
+#include "PackageEncryptionDecorator.h"
 #include "PackageFactory.h"
 #include "RobotFactory.h"
-#include "Standard.h"
-#include "PackageEncryptionDecorator.h"
 #include "SkyReaperFactory.h"
-
-#include <cstdlib> 
-#include <ctime>
-
-
+#include "Standard.h"
 #include "WeatherControl.h"
 
 SimulationModel::SimulationModel(IController& controller)
@@ -53,11 +51,10 @@ IEntity* SimulationModel::createEntity(const JsonObject& entity) {
     myNewEntity->addObserver(this);
 
     // check if new entity is a drone
-    if (Drone* d = dynamic_cast<Drone*>(myNewEntity)){
-      
+    if (Drone* d = dynamic_cast<Drone*>(myNewEntity)) {
       // find sky reaper
       for (auto& [id, entity] : entities) {
-        if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)){
+        if (SkyReaper* s = dynamic_cast<SkyReaper*>(entity)) {
           std::cout << "added observer\n";
           d->addIEntityObserver(s);
         }
@@ -98,7 +95,8 @@ void SimulationModel::scheduleTrip(const JsonObject& details) {
 
   for (auto& [id, entity] : entities) {
     if (name + "_package" == entity->getName()) {
-      if (PackageEncryptionDecorator* p = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
+      if (PackageEncryptionDecorator* p =
+              dynamic_cast<PackageEncryptionDecorator*>(entity)) {
         if (p->requiresDelivery()) {
           package = p;
           break;
@@ -144,7 +142,7 @@ void SimulationModel::update(double dt) {
   dcm->IncrementUpdateCount();
   // Pass time difference onto weather
   WeatherControl::getInstance()->update(dt);
-  
+
   for (auto& [id, entity] : entities) {
     if (auto* encrypted = dynamic_cast<PackageEncryptionDecorator*>(entity)) {
       if (encrypted->confiscated) {
@@ -182,7 +180,8 @@ void SimulationModel::removeFromSim(int id) {
 
 void SimulationModel::notify(const std::string& message) const {
   // ignore messages meant for only skyreaper
-  if (message.size() >= 23 && message.substr(0,23) == "SkyReaperProximityAlert") {
+  if (message.size() >= 23 &&
+      message.substr(0, 23) == "SkyReaperProximityAlert") {
     return;
   }
   JsonObject details;
@@ -222,7 +221,6 @@ void SimulationModel::changePriority(const JsonObject& details) {
     return;
   }
 
-
   PriorityShipping* priorityShipping = nullptr;
   if (package) {
     if (priority == 1) {
@@ -239,5 +237,4 @@ void SimulationModel::changePriority(const JsonObject& details) {
     controller.sendEventToView("PriorityChanged", details);
     getShippingQueue();
   }
-
 }

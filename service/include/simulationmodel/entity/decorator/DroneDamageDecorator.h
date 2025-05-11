@@ -12,7 +12,7 @@
 /**
  * @class DroneDamageDecorator
  * @brief Emulates damage to a drone from the wind
- * 
+ *
  * A Drone wrapped in a DroneDamageDecorator will have simulated
  * damage, limiting it's max speed based on it's remaining durability.
  * If a Drone hits a durability of 0, it will "crash" and be removed
@@ -49,7 +49,10 @@ class DroneDamageDecorator : public DroneDecorator {
    */
   double getDurability() const override { return durability; }
 
-  void linkModel(SimulationModel* model) override { removeModel = model; DroneDecorator::linkModel(model); };
+  void linkModel(SimulationModel* model) override {
+    removeModel = model;
+    DroneDecorator::linkModel(model);
+  };
 };
 
 #endif
