@@ -25,12 +25,12 @@ void \mbox{\hyperlink{classJsonSession_a47b29526ba6c6138bfcef411f8d11b01}{receiv
 \begin{DoxyCompactList}\small\item\em Receive a command from the web server. \end{DoxyCompactList}\item 
 virtual void \mbox{\hyperlink{classJsonSession_ad14ac95cfca415460db03218beb9f717}{receive\+Command}} (const std\+::string \&cmd, const Json\+Object \&data, Json\+Object \&return\+Value)=0
 \begin{DoxyCompactList}\small\item\em Handles specific commands from the web server. \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classJSONSession}{JSONSession}}}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classJSONSessionLegacy}{JSONSession}}}
 \begin{DoxyCompactItemize}
 \item 
 virtual void {\bfseries send\+JSON} (picojson\+::value \&val)
 \item 
-void \mbox{\hyperlink{classJSONSession_a5ff662b749312174e5ca478caef45c87}{receive\+Message}} (const std\+::string \&msg)
+void \mbox{\hyperlink{classJSONSessionLegacy_a5ff662b749312174e5ca478caef45c87}{receive\+Message}} (const std\+::string \&msg)
 \end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classWebServerBase_1_1Session}{Web\+Server\+Base\+::\+Session}}}
 \begin{DoxyCompactItemize}
@@ -82,7 +82,7 @@ Receive a command from the web server.
 \end{DoxyParams}
 
 
-Reimplemented from \mbox{\hyperlink{classJSONSession}{JSONSession}}.
+Reimplemented from \mbox{\hyperlink{classJSONSessionLegacy}{JSONSession}}.
 
 
 

@@ -81,7 +81,7 @@ Inheritance diagram for JsonSession:</div>
 <div class="center"><img src="classJsonSession__inherit__graph.png" border="0" usemap="#aJsonSession_inherit__map" alt="Inheritance graph"/></div>
 <map name="aJsonSession_inherit__map" id="aJsonSession_inherit__map">
 <area shape="rect" title=" " alt="" coords="47,152,146,177"/>
-<area shape="rect" href="classJSONSession.html" title=" " alt="" coords="45,79,149,104"/>
+<area shape="rect" href="classJSONSessionLegacy.html" title=" " alt="" coords="45,79,149,104"/>
 <area shape="poly" title=" " alt="" coords="99,118,99,152,94,152,94,118"/>
 <area shape="rect" href="classWebServerBase_1_1Session.html" title=" " alt="" coords="5,5,188,31"/>
 <area shape="poly" title=" " alt="" coords="99,44,99,79,94,79,94,44"/>
@@ -93,7 +93,7 @@ Collaboration diagram for JsonSession:</div>
 <div class="center"><img src="classJsonSession__coll__graph.png" border="0" usemap="#aJsonSession_coll__map" alt="Collaboration graph"/></div>
 <map name="aJsonSession_coll__map" id="aJsonSession_coll__map">
 <area shape="rect" title=" " alt="" coords="47,152,146,177"/>
-<area shape="rect" href="classJSONSession.html" title=" " alt="" coords="45,79,149,104"/>
+<area shape="rect" href="classJSONSessionLegacy.html" title=" " alt="" coords="45,79,149,104"/>
 <area shape="poly" title=" " alt="" coords="99,118,99,152,94,152,94,118"/>
 <area shape="rect" href="classWebServerBase_1_1Session.html" title=" " alt="" coords="5,5,188,31"/>
 <area shape="poly" title=" " alt="" coords="99,44,99,79,94,79,94,44"/>
@@ -108,12 +108,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad14ac95cfca415460db03218beb9f717" id="r_ad14ac95cfca415460db03218beb9f717"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJsonSession.html#ad14ac95cfca415460db03218beb9f717">receiveCommand</a> (const std::string &amp;cmd, const JsonObject &amp;data, JsonObject &amp;returnValue)=0</td></tr>
 <tr class="memdesc:ad14ac95cfca415460db03218beb9f717"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles specific commands from the web server.  <br /></td></tr>
 <tr class="separator:ad14ac95cfca415460db03218beb9f717"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classJSONSession"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classJSONSession')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classJSONSession.html">JSONSession</a></td></tr>
-<tr class="memitem:ada27ba1bbd164393777c9d6773555542 inherit pub_methods_classJSONSession" id="r_ada27ba1bbd164393777c9d6773555542"><td class="memItemLeft" align="right" valign="top">
+<tr class="inherit_header pub_methods_classJSONSessionLegacy"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classJSONSessionLegacy')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classJSONSessionLegacy.html">JSONSession</a></td></tr>
+<tr class="memitem:ada27ba1bbd164393777c9d6773555542 inherit pub_methods_classJSONSessionLegacy" id="r_ada27ba1bbd164393777c9d6773555542"><td class="memItemLeft" align="right" valign="top">
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>sendJSON</b> (picojson::value &amp;val)</td></tr>
-<tr class="separator:ada27ba1bbd164393777c9d6773555542 inherit pub_methods_classJSONSession"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5ff662b749312174e5ca478caef45c87 inherit pub_methods_classJSONSession" id="r_a5ff662b749312174e5ca478caef45c87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJSONSession.html#a5ff662b749312174e5ca478caef45c87">receiveMessage</a> (const std::string &amp;msg)</td></tr>
-<tr class="separator:a5ff662b749312174e5ca478caef45c87 inherit pub_methods_classJSONSession"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="separator:ada27ba1bbd164393777c9d6773555542 inherit pub_methods_classJSONSessionLegacy"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ff662b749312174e5ca478caef45c87 inherit pub_methods_classJSONSessionLegacy" id="r_a5ff662b749312174e5ca478caef45c87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJSONSessionLegacy.html#a5ff662b749312174e5ca478caef45c87">receiveMessage</a> (const std::string &amp;msg)</td></tr>
+<tr class="separator:a5ff662b749312174e5ca478caef45c87 inherit pub_methods_classJSONSessionLegacy"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classWebServerBase_1_1Session"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classWebServerBase_1_1Session')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classWebServerBase_1_1Session.html">WebServerBase::Session</a></td></tr>
 <tr class="memitem:a4cbed3fbf643fb4f501fb11e2f28ed41 inherit pub_methods_classWebServerBase_1_1Session" id="r_a4cbed3fbf643fb4f501fb11e2f28ed41"><td class="memItemLeft" align="right" valign="top">
 virtual int&#160;</td><td class="memItemRight" valign="bottom"><b>getId</b> () const</td></tr>
@@ -213,7 +213,7 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onWrite</b> (
   </dd>
 </dl>
 
-<p>Reimplemented from <a class="el" href="classJSONSession.html">JSONSession</a>.</p>
+<p>Reimplemented from <a class="el" href="classJSONSessionLegacy.html">JSONSession</a>.</p>
 
 </div>
 </div>

@@ -76,7 +76,7 @@
 \DoxyCodeLine{00075\ \textcolor{comment}{//\ JSON\ support}}
 \DoxyCodeLine{00076\ \textcolor{preprocessor}{\#include\ "{}picojson.h"{}}}
 \DoxyCodeLine{00077\ }
-\DoxyCodeLine{00078\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classJSONSession}{JSONSession}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classWebServerBase_1_1Session}{WebServerBase::Session}}\ \{}
+\DoxyCodeLine{00078\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classJSONSessionLegacy}{JSONSession}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classWebServerBase_1_1Session}{WebServerBase::Session}}\ \{}
 \DoxyCodeLine{00079\ \ \textcolor{keyword}{public}:}
 \DoxyCodeLine{00080\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ receiveJSON(picojson::value\&\ val)\ \{\}}
 \DoxyCodeLine{00081\ }
@@ -102,7 +102,7 @@
 \DoxyCodeLine{00101\ }
 \DoxyCodeLine{00102\ \textcolor{preprocessor}{\#include\ "{}util/json.h"{}}}
 \DoxyCodeLine{00103\ }
-\DoxyCodeLine{00104\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classJsonSession}{JsonSession}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classJSONSession}{JSONSession}}\ \{}
+\DoxyCodeLine{00104\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classJsonSession}{JsonSession}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classJSONSessionLegacy}{JSONSession}}\ \{}
 \DoxyCodeLine{00105\ \ \textcolor{keyword}{public}:}
 \DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classJsonSession_a47b29526ba6c6138bfcef411f8d11b01}{receiveJSON}}(picojson::value\&\ val)\ \{}
 \DoxyCodeLine{00111\ \ \ \ \ JsonObject\ data\ =\ \mbox{\hyperlink{classJsonValue}{JsonValue}}(val);}
