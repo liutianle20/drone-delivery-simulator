@@ -4,9 +4,7 @@ Team 010-28, Ryan Hendrickson (hend1037), Brady Higgins (higgi567), Tianle Liu (
 
 ## Video
 
-https://github.umn.edu/umn-csci-3081w-s25/team-010-28-finalproject/assets/27972/b4d94496-88fd-4f37-bece-2290af0378d2
-
-[Link to video on YouTube](https://youtu.be/t_7yx8oC22c)
+[![Watch the drone delivery simulator demo on YouTube](https://i.ytimg.com/vi/t_7yx8oC22c/hqdefault.jpg)](https://youtu.be/t_7yx8oC22c)
 
 ## Overview
 
@@ -16,6 +14,23 @@ This project is a simulation of the University of Minnesota campus where drones 
   - Ciphered Mail & Interception: drones carry encrypted packages and a hostile "Sky Reaper" drone tries to capture and decrypt them. 
   - Shipping Priority: allows users to set a package priority upon scheduling a trip, and change that priority at any point before the package is picked up. 
   - Data Collection Manager: records statistics of the entities in the system and saves them as a csv file for future analysis. 
+
+### File Structure
+
+```text
+.
+├── assets/           Demo video and project diagrams
+├── dependencies/     Bundled third-party headers and libraries
+├── docs/             Generated HTML and LaTeX documentation
+├── service/          C++ simulation backend
+│   ├── include/      Backend headers
+│   └── src/          Backend implementation
+├── web/              Web interface
+│   ├── public/       Campus scene and static assets
+│   └── src/          TypeScript source
+├── Dockerfile        Container build
+└── Makefile          Build and run targets
+```
 
 ## Instructions
 
