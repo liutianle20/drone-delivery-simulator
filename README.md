@@ -4,7 +4,9 @@ Team 010-28, Ryan Hendrickson (hend1037), Brady Higgins (higgi567), Tianle Liu (
 
 ## Video
 
-[![Watch the drone delivery simulator demo on YouTube](https://i.ytimg.com/vi/t_7yx8oC22c/hqdefault.jpg)](https://youtu.be/t_7yx8oC22c)
+https://github.com/user-attachments/assets/7bf99cd8-00f8-4a80-bc6d-d191cf66197f
+
+[Watch on YouTube](https://youtu.be/t_7yx8oC22c)
 
 ## Overview
 
